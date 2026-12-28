@@ -96,8 +96,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     [hidden] { display: none !important; }
   </style>
-  <link rel="stylesheet" href="../compartido/demo.css?v=4">
-  <link rel="stylesheet" href="../compartido/tema.css?v=4">
+  <link rel="stylesheet" href="../compartido/demo.css?v=5">
+  <link rel="stylesheet" href="../compartido/tema.css?v=5">
   <link rel="icon" href="../compartido/marca.svg">
 </head>
 <body data-tema="marca" data-pagina="chofer_inicio" class="bg-dark-surface text-dark-on-surface font-body antialiased">
@@ -108,7 +108,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <header class="sol-border flex items-center justify-between gap-2 border-b-2 border-dark-on-surface pb-3">
         <div>
           <div class="font-headline text-headline-lg-mobile" data-design-text-token="headline-lg-mobile">Hola, D. Rojas</div>
-          <div class="sol-muted text-body-md font-semibold text-dark-on-surface-muted font-mono">C-06 / B-04</div>
+          <div class="sol-muted text-body-md font-semibold text-dark-on-surface-muted font-mono" id="chofer-equipo">C-06 / B-04</div>
         </div>
         <div class="flex items-center gap-2">
           <button type="button" data-accion="modo-sol" class="sol-card min-h-[40px] px-2.5 rounded border-2 border-dark-on-surface bg-dark-surface-card text-label-sm font-bold flex items-center gap-1">
@@ -176,5 +176,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <button type="button" data-accion="simular-senal" class="underline font-semibold">Simular sin señal</button>
     </footer>
   </div>
-  <script src="../compartido/demo.js?v=4"></script>
+  <script src="../compartido/datos.js?v=5"></script>
+  <script src="../compartido/demo.js?v=5"></script>
 </body></html>

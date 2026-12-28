@@ -96,8 +96,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     [hidden] { display: none !important; }
   </style>
-  <link rel="stylesheet" href="../compartido/demo.css?v=4">
-  <link rel="stylesheet" href="../compartido/tema.css?v=4">
+  <link rel="stylesheet" href="../compartido/demo.css?v=5">
+  <link rel="stylesheet" href="../compartido/tema.css?v=5">
   <link rel="icon" href="../compartido/marca.svg">
 </head>
 <body data-tema="plata" data-pagina="cobranzas" class="bg-dark-surface text-dark-on-surface font-body antialiased">
@@ -130,6 +130,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="flex flex-col gap-0.5">
               <a href="../cobranzas/code.html" data-tema="plata" class="flex items-center gap-2.5 px-3 py-2 rounded bg-primary-container text-on-primary-container text-label-lg"><span class="material-symbols-outlined text-[18px]">payments</span><span>Cobranzas</span></a>
               <a href="../liquidaci_n/code.html" data-tema="plata" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface hover:bg-dark-surface-subtle text-body-md font-medium"><span class="material-symbols-outlined text-[18px] text-dark-on-surface-muted">description</span><span>Liquidación</span></a>
+            </div>
+          </div>
+        <div>
+            <div class="px-3 mb-1.5 text-label-sm text-dark-on-surface-muted">Sistema</div>
+            <div class="flex flex-col gap-0.5">
+              <a href="../ajustes/code.html" data-tema="marca" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface hover:bg-dark-surface-subtle text-body-md font-medium"><span class="material-symbols-outlined text-[18px] text-dark-on-surface-muted">settings</span><span>Ajustes</span></a>
             </div>
           </div>
         </nav>
@@ -171,11 +177,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <h2 class="font-headline text-headline-md text-dark-on-surface"><span class="material-symbols-outlined" aria-hidden="true">apartment</span><span class="titulo">Deuda por empresa</span></h2>
               <p class="text-body-sm text-dark-on-surface-muted">Plazo pactado contra días reales de pago, separado en al día y vencida</p>
             </div>
-            <div class="text-right font-mono text-body-sm">
+            <div class="flex items-center gap-4 flex-wrap"><a href="../ajustes/code.html#empresas" class="aj-enlace"><span class="material-symbols-outlined" aria-hidden="true">settings</span>Editar empresas</a><div class="text-right font-mono text-body-sm">
               <span class="text-dark-on-surface-muted">Al día: </span><strong data-kpi="aldia" class="text-dark-on-surface">$50,9 M</strong>
               <span class="mx-2 text-dark-outline">|</span>
               <span class="text-status-red">Vencido: <strong data-kpi="vencido">$8,8 M</strong></span>
-            </div>
+            </div></div>
           </div>
 
           <table class="w-full text-left border-collapse text-body-sm">
@@ -370,5 +376,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </main>
     </div>
   </div>
-  <script src="../compartido/demo.js?v=4"></script>
+  <script src="../compartido/datos.js?v=5"></script>
+  <script src="../compartido/demo.js?v=5"></script>
 </body></html>

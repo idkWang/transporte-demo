@@ -96,8 +96,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     [hidden] { display: none !important; }
   </style>
-  <link rel="stylesheet" href="../compartido/demo.css?v=4">
-  <link rel="stylesheet" href="../compartido/tema.css?v=4">
+  <link rel="stylesheet" href="../compartido/demo.css?v=5">
+  <link rel="stylesheet" href="../compartido/tema.css?v=5">
   <link rel="icon" href="../compartido/marca.svg">
 </head>
 <body data-tema="marca" data-pagina="panel_escritorio" class="bg-dark-surface text-dark-on-surface font-body antialiased">
@@ -155,6 +155,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="material-symbols-outlined text-[18px] text-dark-on-surface-muted">description</span>
                 <span data-design-text-token="body-md">Liquidación</span>
               </a>
+            </div>
+          </div>
+        <div>
+            <div class="px-3 mb-1.5 text-label-sm text-dark-on-surface-muted">Sistema</div>
+            <div class="flex flex-col gap-0.5">
+              <a href="../ajustes/code.html" data-tema="marca" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface hover:bg-dark-surface-subtle text-body-md font-medium"><span class="material-symbols-outlined text-[18px] text-dark-on-surface-muted">settings</span><span>Ajustes</span></a>
             </div>
           </div>
         </nav>
@@ -259,13 +265,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <a href="../cobranzas/code.html?cheques=rechazado" class="px-2.5 py-1 rounded border border-dark-outline bg-dark-surface-subtle text-label-sm text-dark-on-surface hover:border-primary shrink-0">Ver cheque</a>
               </div>
 
-              <div class="py-2.5 flex items-center justify-between gap-2">
+              <div data-venc class="py-2.5 flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2 min-w-0">
                   <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-status-amber-bg text-status-amber text-label-sm shrink-0">
                     <span class="material-symbols-outlined text-[13px]">event</span>
-                    <span>VTV</span>
+                    <span data-v="doc">VTV</span>
                   </span>
-                  <span class="font-semibold text-dark-on-surface truncate">Vence la VTV de C-07 en 4 días (28/06)</span>
+                  <span class="font-semibold text-dark-on-surface truncate" data-v="frase">Vence la VTV de C-07 en 4 días (28/06)</span>
                 </div>
                 <a href="../flota/code.html" class="px-2.5 py-1 rounded border border-dark-outline bg-dark-surface-subtle text-label-sm text-dark-on-surface hover:border-primary shrink-0">Ver flota</a>
               </div>
@@ -303,15 +309,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <a href="../combustible/code.html" class="px-2.5 py-1 rounded border border-dark-outline bg-dark-surface-subtle text-label-sm text-dark-on-surface hover:border-primary shrink-0">Ver C-03</a>
               </div>
 
-              <div class="py-2.5 flex items-center justify-between gap-2">
+              <div data-cist-fila class="py-2.5 flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2 min-w-0">
                   <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-status-amber-bg text-status-amber text-label-sm shrink-0">
                     <span class="material-symbols-outlined text-[13px]">propane_tank</span>
                     <span>Cisterna</span>
                   </span>
-                  <span class="font-semibold text-dark-on-surface truncate">Cisterna al 22% (2.200 de 10.000 L)</span>
+                  <span class="font-semibold text-dark-on-surface truncate" data-cist="resumen">Cisterna al 22% (2.200 de 10.000 L)</span>
                 </div>
-                <button type="button" data-accion="pedir-gasoil" class="px-2.5 py-1 rounded border border-dark-outline bg-dark-surface-subtle text-label-sm text-status-amber hover:border-status-amber shrink-0">Copiar pedido 5.000 L</button>
+                <button type="button" data-accion="pedir-gasoil" data-cist="pedido" class="px-2.5 py-1 rounded border border-dark-outline bg-dark-surface-subtle text-label-sm text-status-amber hover:border-status-amber shrink-0">Copiar pedido 5.000 L</button>
               </div>
 
               <div class="pt-2.5 pb-1 flex items-center justify-between gap-2">
@@ -547,5 +553,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </main>
     </div>
   </div>
-  <script src="../compartido/demo.js?v=4"></script>
+  <script src="../compartido/datos.js?v=5"></script>
+  <script src="../compartido/demo.js?v=5"></script>
 </body></html>

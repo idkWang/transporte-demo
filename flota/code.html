@@ -96,8 +96,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     [hidden] { display: none !important; }
   </style>
-  <link rel="stylesheet" href="../compartido/demo.css?v=4">
-  <link rel="stylesheet" href="../compartido/tema.css?v=4">
+  <link rel="stylesheet" href="../compartido/demo.css?v=5">
+  <link rel="stylesheet" href="../compartido/tema.css?v=5">
   <link rel="icon" href="../compartido/marca.svg">
 </head>
 <body data-tema="flota" data-pagina="flota" class="bg-dark-surface text-dark-on-surface font-body antialiased">
@@ -132,6 +132,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <a href="../liquidaci_n/code.html" data-tema="plata" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface hover:bg-dark-surface-subtle text-body-md font-medium"><span class="material-symbols-outlined text-[18px] text-dark-on-surface-muted">description</span><span>Liquidación</span></a>
             </div>
           </div>
+        <div>
+            <div class="px-3 mb-1.5 text-label-sm text-dark-on-surface-muted">Sistema</div>
+            <div class="flex flex-col gap-0.5">
+              <a href="../ajustes/code.html" data-tema="marca" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface hover:bg-dark-surface-subtle text-body-md font-medium"><span class="material-symbols-outlined text-[18px] text-dark-on-surface-muted">settings</span><span>Ajustes</span></a>
+            </div>
+          </div>
         </nav>
       </div>
       <div class="p-4 border-t border-dark-outline bg-dark-surface-subtle">
@@ -149,7 +155,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="flex items-center gap-3">
           <h1 class="font-headline text-headline-md text-dark-on-surface">Flota</h1>
           <span class="text-dark-outline">|</span>
-          <span class="text-body-sm text-dark-on-surface-muted">8 camiones · 7 bateas · Documentación, cubiertas y mantenimiento</span>
+          <span id="flota-resumen" class="text-body-sm text-dark-on-surface-muted">8 camiones · 7 bateas · Documentación, cubiertas y mantenimiento</span>
         </div>
       </header>
 
@@ -157,8 +163,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Camiones -->
         <section class="bloque bg-dark-surface-card border border-dark-outline rounded overflow-hidden" data-tema="flota">
           <div class="cabecera px-5 py-4 border-b border-dark-outline flex items-center justify-between">
-            <h2 class="font-headline text-headline-md text-dark-on-surface"><span class="material-symbols-outlined" aria-hidden="true">local_shipping</span><span class="titulo">Camiones (C-01 a C-08)</span></h2>
-            <span class="text-body-sm text-dark-on-surface-muted">VTV, RUTA, Seguro y servicio</span>
+            <h2 class="font-headline text-headline-md text-dark-on-surface"><span class="material-symbols-outlined" aria-hidden="true">local_shipping</span><span class="titulo">Camiones</span></h2>
+            <a href="../ajustes/code.html#camiones" class="aj-enlace"><span class="material-symbols-outlined" aria-hidden="true">settings</span>Editar camiones</a>
           </div>
           <table class="w-full text-left border-collapse text-body-sm">
             <thead>
@@ -171,23 +177,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <th class="px-4 py-2.5">Estado</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-dark-outline">
-              <tr><td class="px-4 py-2.5 font-mono font-semibold">C-01 · AE412KP</td><td class="px-4 py-2.5">Scania R450</td><td class="px-4 py-2.5 text-right font-mono">18/09</td><td class="px-4 py-2.5 text-right font-mono">78% vida útil</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">en 4.200 km</td><td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded-sm bg-status-green-bg text-status-green text-label-sm">Al día</span></td></tr>
-              <tr><td class="px-4 py-2.5 font-mono font-semibold">C-02 · AD901MT</td><td class="px-4 py-2.5">Volvo FH 460</td><td class="px-4 py-2.5 text-right font-mono">12/08</td><td class="px-4 py-2.5 text-right font-mono">65% vida útil</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">en 6.100 km</td><td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded-sm bg-status-green-bg text-status-green text-label-sm">Al día</span></td></tr>
-              <tr class="bg-status-amber-bg/50"><td class="px-4 py-2.5 font-mono font-semibold">C-03 · AC774LP</td><td class="px-4 py-2.5">Scania R450</td><td class="px-4 py-2.5 text-right font-mono">02/07</td><td class="px-4 py-2.5 text-right font-mono">45% vida útil</td><td class="px-4 py-2.5 text-right font-mono font-semibold text-status-amber">Revisar inyectores</td><td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded-sm bg-status-amber-bg text-status-amber text-label-sm">Atención</span></td></tr>
-              <tr><td class="px-4 py-2.5 font-mono font-semibold">C-04 · AF102BR</td><td class="px-4 py-2.5">Iveco Stralis</td><td class="px-4 py-2.5 text-right font-mono">28/10</td><td class="px-4 py-2.5 text-right font-mono">82% vida útil</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">en 8.900 km</td><td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded-sm bg-status-green-bg text-status-green text-label-sm">Al día</span></td></tr>
-              <tr><td class="px-4 py-2.5 font-mono font-semibold">C-05 · AE881QW</td><td class="px-4 py-2.5">Mercedes Actros</td><td class="px-4 py-2.5 text-right font-mono">14/11</td><td class="px-4 py-2.5 text-right font-mono">70% vida útil</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">en 3.500 km</td><td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded-sm bg-status-green-bg text-status-green text-label-sm">Al día</span></td></tr>
-              <tr><td class="px-4 py-2.5 font-mono font-semibold">C-06 · AF330ZX</td><td class="px-4 py-2.5">Volvo FH 460</td><td class="px-4 py-2.5 text-right font-mono">05/09</td><td class="px-4 py-2.5 text-right font-mono">90% vida útil</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">en 9.400 km</td><td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded-sm bg-status-green-bg text-status-green text-label-sm">Al día</span></td></tr>
-              <tr class="bg-status-red-bg/40"><td class="px-4 py-2.5 font-mono font-semibold">C-07 · AD519TR</td><td class="px-4 py-2.5">Iveco Stralis</td><td class="px-4 py-2.5 text-right font-mono font-semibold text-status-red">28/06 (4 días)</td><td class="px-4 py-2.5 text-right font-mono">52% vida útil</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">en 1.800 km</td><td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded-sm bg-status-red-bg text-status-red text-label-sm">Vence VTV</span></td></tr>
-              <tr><td class="px-4 py-2.5 font-mono font-semibold">C-08 · AG014MN</td><td class="px-4 py-2.5">Scania R450</td><td class="px-4 py-2.5 text-right font-mono">20/12</td><td class="px-4 py-2.5 text-right font-mono">95% vida útil</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">en 11.200 km</td><td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded-sm bg-status-green-bg text-status-green text-label-sm">Al día</span></td></tr>
-            </tbody>
+            <tbody id="flota-camiones" class="divide-y divide-dark-outline"></tbody>
           </table>
         </section>
 
         <!-- Bateas -->
         <section class="bloque bg-dark-surface-card border border-dark-outline rounded overflow-hidden" data-tema="ruta">
-          <div class="cabecera px-5 py-4 border-b border-dark-outline">
-            <h2 class="font-headline text-headline-md text-dark-on-surface"><span class="material-symbols-outlined" aria-hidden="true">rv_hookup</span><span class="titulo">Bateas (B-01 a B-07)</span></h2>
+          <div class="cabecera px-5 py-4 border-b border-dark-outline flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-dark-on-surface"><span class="material-symbols-outlined" aria-hidden="true">rv_hookup</span><span class="titulo">Bateas y acoplados</span></h2>
+            <a href="../ajustes/code.html#bateas" class="aj-enlace"><span class="material-symbols-outlined" aria-hidden="true">settings</span>Editar bateas</a>
           </div>
           <table class="w-full text-left border-collapse text-body-sm">
             <thead>
@@ -199,15 +197,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <th class="px-4 py-2.5">Mantenimiento</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-dark-outline">
-              <tr><td class="px-4 py-2.5 font-mono font-semibold">B-01 · AE118BV</td><td class="px-4 py-2.5">Hermann 3 ejes</td><td class="px-4 py-2.5 text-right font-mono">14/10</td><td class="px-4 py-2.5 text-right font-mono">72%</td><td class="px-4 py-2.5 text-status-green font-medium">Sin novedades</td></tr>
-              <tr><td class="px-4 py-2.5 font-mono font-semibold">B-02 · AD402CW</td><td class="px-4 py-2.5">Vulcano 3 ejes</td><td class="px-4 py-2.5 text-right font-mono">09/08</td><td class="px-4 py-2.5 text-right font-mono">60%</td><td class="px-4 py-2.5 text-status-green font-medium">Sin novedades</td></tr>
-              <tr><td class="px-4 py-2.5 font-mono font-semibold">B-03 · AF221KL</td><td class="px-4 py-2.5">Randon 3 ejes</td><td class="px-4 py-2.5 text-right font-mono">22/11</td><td class="px-4 py-2.5 text-right font-mono">85%</td><td class="px-4 py-2.5 text-status-green font-medium">Sin novedades</td></tr>
-              <tr><td class="px-4 py-2.5 font-mono font-semibold">B-04 · AE905RT</td><td class="px-4 py-2.5">Hermann 3 ejes</td><td class="px-4 py-2.5 text-right font-mono">30/09</td><td class="px-4 py-2.5 text-right font-mono">80%</td><td class="px-4 py-2.5 text-status-green font-medium">Sin novedades</td></tr>
-              <tr><td class="px-4 py-2.5 font-mono font-semibold">B-05 · AC610GH</td><td class="px-4 py-2.5">Vulcano 2+1</td><td class="px-4 py-2.5 text-right font-mono">19/07</td><td class="px-4 py-2.5 text-right font-mono">48%</td><td class="px-4 py-2.5 text-status-amber font-medium">Rotar eje trasero</td></tr>
-              <tr><td class="px-4 py-2.5 font-mono font-semibold">B-06 · AD812NM</td><td class="px-4 py-2.5">Randon 3 ejes</td><td class="px-4 py-2.5 text-right font-mono">11/09</td><td class="px-4 py-2.5 text-right font-mono">76%</td><td class="px-4 py-2.5 text-status-green font-medium">Sin novedades</td></tr>
-              <tr><td class="px-4 py-2.5 font-mono font-semibold">B-07 · AF740PL</td><td class="px-4 py-2.5">Hermann 3 ejes</td><td class="px-4 py-2.5 text-right font-mono">03/12</td><td class="px-4 py-2.5 text-right font-mono">91%</td><td class="px-4 py-2.5 text-status-green font-medium">Sin novedades</td></tr>
-            </tbody>
+            <tbody id="flota-bateas" class="divide-y divide-dark-outline"></tbody>
           </table>
         </section>
 
@@ -231,7 +221,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <th class="px-4 py-2.5 text-right">Margen neto</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-dark-outline">
+            <tbody id="flota-margen" class="divide-y divide-dark-outline">
               <tr><td class="px-4 py-2.5 font-mono font-semibold">C-06 · Volvo FH 460</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">25</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">$7.420.000</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">$2.310.000</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">$3.810.000</td><td class="px-4 py-2.5 text-right font-mono font-bold tabular-nums text-status-green">$1.300.000 (18%)</td></tr>
               <tr><td class="px-4 py-2.5 font-mono font-semibold">C-01 · Scania R450</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">24</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">$7.100.000</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">$2.220.000</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">$3.670.000</td><td class="px-4 py-2.5 text-right font-mono font-bold tabular-nums text-status-green">$1.210.000 (17%)</td></tr>
               <tr><td class="px-4 py-2.5 font-mono font-semibold">C-08 · Scania R450</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">24</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">$6.980.000</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">$2.240.000</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">$3.610.000</td><td class="px-4 py-2.5 text-right font-mono font-bold tabular-nums text-status-green">$1.130.000 (16%)</td></tr>
@@ -246,5 +236,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </main>
     </div>
   </div>
-  <script src="../compartido/demo.js?v=4"></script>
+  <script src="../compartido/datos.js?v=5"></script>
+  <script src="../compartido/demo.js?v=5"></script>
 </body></html>

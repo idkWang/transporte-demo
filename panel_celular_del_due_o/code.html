@@ -96,8 +96,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     [hidden] { display: none !important; }
   </style>
-  <link rel="stylesheet" href="../compartido/demo.css?v=4">
-  <link rel="stylesheet" href="../compartido/tema.css?v=4">
+  <link rel="stylesheet" href="../compartido/demo.css?v=5">
+  <link rel="stylesheet" href="../compartido/tema.css?v=5">
   <link rel="icon" href="../compartido/marca.svg">
 </head>
 <body data-tema="marca" data-pagina="panel_celular_del_due_o" class="bg-dark-surface text-dark-on-surface font-body antialiased">
@@ -126,6 +126,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <a href="../liquidaci_n/code.html" class="px-3 py-2 rounded text-dark-on-surface text-body-md">Liquidación</a>
       <a href="../zafra/code.html" class="px-3 py-2 rounded text-dark-on-surface text-body-md">Zafra</a>
       <a href="../flota/code.html" class="px-3 py-2 rounded text-dark-on-surface text-body-md">Flota</a>
+      <a href="../ajustes/code.html" class="px-3 py-2 rounded text-dark-on-surface text-body-md">Ajustes</a>
     </nav>
 
     <main class="p-4 flex flex-col gap-4">
@@ -133,7 +134,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <section aria-label="Resumen de hoy" class="bg-primary-tint border border-primary/40 rounded p-3.5 flex flex-col gap-2">
         <div class="flex items-center justify-between text-label-sm">
           <span class="font-semibold text-on-primary-tint">Resumen de hoy · 24/06</span>
-          <span class="font-mono text-primary font-semibold">8 camiones</span>
+          <span class="font-mono text-primary font-semibold" data-camiones>8 camiones</span>
         </div>
         <div class="grid grid-cols-3 gap-2 text-center pt-1">
           <div>
@@ -198,15 +199,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="font-mono font-semibold tabular-nums text-status-red">$1.150.000</span>
           </a>
 
-          <a href="../flota/code.html" class="py-2.5 flex items-start justify-between gap-2">
+          <a data-venc href="../flota/code.html" class="py-2.5 flex items-start justify-between gap-2">
             <div class="flex flex-col gap-0.5">
               <span class="text-label-sm text-status-amber inline-flex items-center gap-1">
                 <span class="material-symbols-outlined text-[13px]">event</span>
-                <span>Vence VTV</span>
+                <span data-v="titulo">Vence VTV</span>
               </span>
-              <span class="font-semibold text-dark-on-surface">C-07 (28/06)</span>
+              <span class="font-semibold text-dark-on-surface" data-v="quien">C-07 (28/06)</span>
             </div>
-            <span class="font-mono font-semibold tabular-nums text-status-amber">4 días</span>
+            <span class="font-mono font-semibold tabular-nums text-status-amber" data-v="dias">4 días</span>
           </a>
 
           <a data-pendiente="Áridos del Valle" href="../cobranzas/code.html" class="py-2.5 flex items-start justify-between gap-2">
@@ -242,15 +243,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="font-mono font-semibold tabular-nums text-status-amber">+$680.000</span>
           </a>
 
-          <a href="../combustible/code.html" class="py-2.5 flex items-start justify-between gap-2">
+          <a data-cist-fila href="../combustible/code.html" class="py-2.5 flex items-start justify-between gap-2">
             <div class="flex flex-col gap-0.5">
               <span class="text-label-sm text-status-amber inline-flex items-center gap-1">
                 <span class="material-symbols-outlined text-[13px]">propane_tank</span>
                 <span>Cisterna propia</span>
               </span>
-              <span class="font-semibold text-dark-on-surface">2.200 de 10.000 L</span>
+              <span class="font-semibold text-dark-on-surface" data-cist="litros">2.200 de 10.000 L</span>
             </div>
-            <span class="font-mono font-semibold tabular-nums text-status-amber">22%</span>
+            <span class="font-mono font-semibold tabular-nums text-status-amber" data-cist="pct">22%</span>
           </a>
 
           <a data-liq-link href="../liquidaci_n/code.html?cliente=Áridos del Valle&amp;periodo=2" class="pt-2.5 flex items-start justify-between gap-2">
@@ -311,5 +312,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
     </main>
   </div>
-  <script src="../compartido/demo.js?v=4"></script>
+  <script src="../compartido/datos.js?v=5"></script>
+  <script src="../compartido/demo.js?v=5"></script>
 </body></html>

@@ -96,8 +96,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     [hidden] { display: none !important; }
   </style>
-  <link rel="stylesheet" href="../compartido/demo.css?v=4">
-  <link rel="stylesheet" href="../compartido/tema.css?v=4">
+  <link rel="stylesheet" href="../compartido/demo.css?v=5">
+  <link rel="stylesheet" href="../compartido/tema.css?v=5">
   <link rel="icon" href="../compartido/marca.svg">
 </head>
 <body data-tema="marca" data-pagina="chofer_cargar_gasoil" class="bg-dark-surface text-dark-on-surface font-body antialiased">
@@ -127,7 +127,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <label class="flex flex-col gap-1.5">
         <span class="text-body-lg font-bold text-dark-on-surface">Lugar de carga</span>
-        <input name="lugar" type="text" value="Cisterna propia" class="min-h-[56px] rounded border-2 border-dark-on-surface bg-dark-surface-card text-body-lg font-semibold text-dark-on-surface px-3">
+        <select name="lugar" class="min-h-[56px] rounded border-2 border-dark-on-surface bg-dark-surface-card text-body-lg font-semibold text-dark-on-surface px-3"><option>Cisterna propia</option></select>
+        <input id="otro-lugar" name="otro" type="text" placeholder="¿Dónde cargaste?" aria-label="Otro lugar de carga" hidden class="min-h-[56px] rounded border-2 border-dark-on-surface bg-dark-surface-card text-body-lg font-semibold text-dark-on-surface px-3">
       </label>
 
       <div class="grid grid-cols-2 gap-3">
@@ -163,5 +164,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </button>
     </form>
   </div>
-  <script src="../compartido/demo.js?v=4"></script>
+  <script src="../compartido/datos.js?v=5"></script>
+  <script src="../compartido/demo.js?v=5"></script>
 </body></html>

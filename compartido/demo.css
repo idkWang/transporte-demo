@@ -12,6 +12,7 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 
 .demo-ventana { width: min(440px, calc(100vw - 32px)); max-height: calc(100vh - 32px); margin: auto; padding: 0; overflow: auto; border: 1px solid #43546F; border-radius: 6px; background: #141D2E; color: #EDF2FA; font: 400 14px/20px "Reddit Sans", sans-serif; }
 .demo-ventana::backdrop { background: rgb(0 0 0 / .6); }
+.demo-ventana small { font-weight: 400; font-size: 12px; line-height: 16px; }
 .demo-ventana form { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
 .demo-ventana h2 { font: 700 18px/24px "Archivo", sans-serif; }
 .demo-ventana label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: 13px; color: #A8B5CB; }
