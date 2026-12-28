@@ -15,6 +15,15 @@ body[data-tema] > div.min-h-screen { background: none; }
 body[data-tema]:not(.modo-sol)::before { content: ""; position: fixed; inset: 0 0 auto; height: 5px; z-index: 70; background: repeating-linear-gradient(90deg, #E5383B 0 44px, #F4F6FA 44px 88px); }
 body[data-tema]:not(.modo-sol) { padding-top: 5px; }
 
+/* Cartel de datos de ejemplo: queda fijo arriba y también sale impreso */
+.aviso-ejemplo { position: sticky; top: 5px; z-index: 45; height: 28px; padding: 0 12px; overflow: hidden; white-space: nowrap; text-align: center; font: 400 13px/28px "Reddit Sans", sans-serif; background: var(--marca-2); color: #0B1220; }
+.aviso-ejemplo strong { font-weight: 700; }
+.modo-sol .aviso-ejemplo { top: 0; }
+@media (max-width: 400px) { .aviso-ejemplo { font-size: 12px; padding: 0 6px; } }
+/* Esta pantalla tiene márgenes en el body: el cartel sale hasta los bordes */
+[data-pagina^="estados"] .aviso-ejemplo { margin: -32px -32px 24px; }
+body[data-tema] > div.min-h-screen { min-height: calc(100vh - 33px); }
+
 /* Marca */
 .marca-logo { width: 34px; height: 34px; flex: none; color: var(--texto); }
 .marca-logo svg { width: 100%; height: 100%; display: block; }
@@ -25,7 +34,7 @@ body[data-tema]:not(.modo-sol) { padding-top: 5px; }
 
 /* Menú: cada destino con el color de su tema */
 aside { background: #0F1829 !important; }
-@media (min-width: 1024px) { aside { position: sticky; top: 5px; height: calc(100vh - 5px); min-height: 0 !important; overflow-y: auto; } }
+@media (min-width: 1024px) { aside { position: sticky; top: 33px; height: calc(100vh - 33px); min-height: 0 !important; overflow-y: auto; } }
 aside > div:first-child > div:first-child { height: 76px; }
 aside nav a[data-tema] .material-symbols-outlined { color: var(--t); }
 aside nav a[data-tema].bg-primary-container { background: linear-gradient(90deg, color-mix(in srgb, var(--t) 34%, transparent), color-mix(in srgb, var(--t) 10%, transparent)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--t) 45%, transparent); }
@@ -122,9 +131,10 @@ body[data-tema].modo-sol { background-image: none; }
 [data-pagina^="panel_celular"] .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 [data-pagina^="panel_celular"] .kpi { min-height: 128px; padding: 14px; }
 [data-pagina^="panel_celular"] .kpi-valor { font-size: 26px; line-height: 32px; }
-[data-pagina^="panel_celular"] header { top: 5px; }
+[data-pagina^="panel_celular"] header { top: 33px; }
 
 @media print {
+  .aviso-ejemplo { position: static; border: 1px solid #000; }
   body[data-tema]::before { display: none; }
   .titulo, h1 { -webkit-text-fill-color: currentColor; }
 }
