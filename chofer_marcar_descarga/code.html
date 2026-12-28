@@ -120,13 +120,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- Resumen del viaje activo (sin importes) -->
       <section class="sol-card bg-dark-surface-card border-2 border-dark-on-surface rounded p-4 flex flex-col gap-2">
         <div class="flex items-center justify-between text-label-sm font-mono font-bold">
-          <span>VIAJE #1484 · C-06 / B-04</span>
-          <span>24/06</span>
+          <span id="v-numero">Viaje #1484 · C-06 / B-04</span>
+          <span id="v-fecha">24/06</span>
         </div>
-        <div class="font-headline text-headline-md">Acopio El Ceibal · Soja</div>
+        <div id="v-destino" class="font-headline text-headline-md">Acopio El Ceibal · Soja</div>
         <div class="pt-2 border-t border-dark-outline flex items-center justify-between text-body-lg font-mono font-bold">
           <span class="sol-muted text-dark-on-surface-muted font-body text-body-md">Peso en origen:</span>
-          <span>30,20 t</span>
+          <span id="v-origen">30,20 t</span>
         </div>
       </section>
 
@@ -168,5 +168,5 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </footer>
   </div>
   <script src="../compartido/datos.js?v=5"></script>
-  <script src="../compartido/demo.js?v=5"></script>
+  <script src="../compartido/demo.js?v=6"></script>
 </body></html>

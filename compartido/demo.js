@@ -183,19 +183,32 @@
   }
   pintarDeuda();
 
-  // ---------- viaje 1484: en viaje hasta que el chofer confirma la descarga ----------
+  // ---------- viajes: en viaje hasta que el chofer confirma la descarga ----------
+  // Nada se pisa: una corrección se agrega al final y vale la última versión. Así, mientras una corrección
+  // espera señal en el teléfono, la oficina sigue viendo la anterior. conCola: incluir lo que falta enviar.
+  const idDe = { viajes: x => x.n, descargas: x => x.n ?? 1484, gasoil: (x, i) => x.id ?? 'g' + i };
+  const vigentes = (k, conCola) => {
+    const m = new Map();
+    leer(k, []).forEach((x, i) => { if (conCola || !x.enCola) m.set(idDe[k](x, i), { ...x, id: idDe[k](x, i) }); });
+    return [...m.values()].filter(x => !x.anulado);
+  };
+  const descargaDe = (n, conCola) => vigentes('descargas', conCola).find(x => x.id === n) || null;
+  const viajesNuevos = conCola => vigentes('viajes', conCola);
   const ORIGEN = 30.20, TOLERANCIA = GRAL.tolerancia, TARIFA_1484 = 32000;
   const VALOR_KG = GRAL.valorKg;                        // $ por kg faltante
-  const descarga = leer('descargas', []).filter(x => !x.enCola).pop() || null;
+  const V1484 = { n: 1484, empresa: 'Acopio El Ceibal', carga: 'Soja', origen: 'Campo San José', camion: 'C-06', batea: 'B-04', chofer: 'D. Rojas', toneladas: ORIGEN, tarifa: TARIFA_1484, fecha: HOY };
+  const descarga = descargaDe(1484);
   const faltante = !!descarga && descarga.kg < -TOLERANCIA;
   const importe1484 = Math.round((descarga ? descarga.destino : ORIGEN) * TARIFA_1484);
   const kilos = n => (n > 0 ? '+' : '') + nf(n) + ' kg';
   const liquidados = () => new Set(Object.values(leer('emitidas', {})).flatMap(e => e.viajes));
-  const estado1484 = () => liquidados().has(1484) ? 'Liquidado' : !descarga ? 'En viaje' : faltante ? 'Revisar dif.' : 'Descargado';
+  const estadoDe = n => { const d = descargaDe(n); return liquidados().has(n) ? 'Liquidado' : !d ? 'En viaje' : d.kg < -TOLERANCIA ? 'Revisar dif.' : 'Descargado'; };
+  const estado1484 = () => estadoDe(1484);
   const CHIP = { 'En viaje': 'bg-status-amber-bg text-status-amber', 'Descargado': 'bg-primary-tint text-primary', 'Revisar dif.': 'bg-status-red-bg text-status-red', 'Liquidado': 'bg-dark-surface-subtle text-dark-on-surface' };
   const pendientesDeLiquidar = () => {
     const ya = liquidados();
-    return [{ n: 1484, cliente: 'Acopio El Ceibal', importe: descarga ? importe1484 : 0 }, { n: 1483, cliente: 'Áridos del Valle', importe: 245685 }, { n: 1482, cliente: 'Cereales Don Luis', importe: 942720 }]
+    return [{ n: 1484, cliente: 'Acopio El Ceibal', importe: descarga ? importe1484 : 0 }, { n: 1483, cliente: 'Áridos del Valle', importe: 245685 }, { n: 1482, cliente: 'Cereales Don Luis', importe: 942720 },
+      ...viajesNuevos().map(v => ({ n: v.n, cliente: v.empresa, importe: Math.round((descargaDe(v.n)?.destino || 0) * (v.tarifa || 0)) }))]
       .filter(v => v.importe && !ya.has(v.n));
   };
 
@@ -223,27 +236,32 @@
     });
     const lista = $('[data-pendientes]').closest('section').querySelector('.divide-y');
     lista.lastElementChild.hidden = !pend.length;
-    if (faltante) {                                     // mismo formato que el renglón del 1482, arriba de todo
-      const base = [...lista.children].find(x => x.textContent.includes('1482')), fila = base.cloneNode(true);
+    const conFaltante = [V1484, ...viajesNuevos()].map(v => ({ ...v, d: descargaDe(v.n) })).filter(v => v.d && v.d.kg < -TOLERANCIA);
+    const base = [...lista.children].find(x => x.textContent.includes('1482'));
+    conFaltante.forEach(v => {                          // mismo formato que el renglón del 1482, arriba de todo
+      const fila = base.cloneNode(true);
       const cambiar = nodo => nodo.childNodes.forEach(h => {
         if (h.nodeType !== 3) return cambiar(h);
-        h.textContent = h.textContent.replace('1482', '1484').replace(corto('Cereales Don Luis'), () => corto('Acopio El Ceibal')).replace('-640 kg', kilos(descarga.kg)).replace('640 kg', `${nf(-descarga.kg)} kg`);
+        h.textContent = h.textContent.replace('1482', v.n).replace(corto('Cereales Don Luis'), () => corto(v.empresa)).replace('-640 kg', kilos(v.d.kg)).replace('640 kg', `${nf(-v.d.kg)} kg`);
       });
       cambiar(fila);
-      (fila.matches('a') ? fila : $('a', fila)).href = '../detalle_de_viaje_1484/code.html';
+      (fila.matches('a') ? fila : $('a', fila)).href = v.n === 1484 ? '../detalle_de_viaje_1484/code.html' : `../viajes/code.html?viaje=${v.n}`;
       lista.prepend(fila);
-    }
+    });
     $('[data-pendientes]').textContent = [...lista.children].filter(x => !x.hidden).length;
     if (!$('[data-fugas]')) return;
-    const pon = (k, v) => { $(k).textContent = v; }, merma = 115200 + (faltante ? -descarga.kg * VALOR_KG : 0);
-    if (faltante) pon('[data-fugas="faltantes"]', `4 viajes con merma anormal · incluye #1484 (${kilos(descarga.kg)}) y #1482 (-640 kg)`);
+    const pon = (k, v) => { $(k).textContent = v; }, merma = 115200 + conFaltante.reduce((a, v) => a - v.d.kg * VALOR_KG, 0);
+    if (conFaltante.length) { const u = conFaltante.at(-1); pon('[data-fugas="faltantes"]', `${3 + conFaltante.length} viajes con merma anormal · incluye #${u.n} (${kilos(u.d.kg)}) y #1482 (-640 kg)`); }
     pon('[data-fugas="faltantes-monto"]', pesos(merma));
     pon('[data-fugas="total"]', pesos(680000 + merma + monto));
-    if (descarga) {
-      const camiones = (carril, l) => { const c = $(`[data-ruta="${carril}"]`); c.innerHTML = l.map(x => `<span class="camion">${x}</span>`).join(''); c.parentElement.style.setProperty('--n', l.length); };
-      pon('[data-ruta="viaje-n"]', 'En viaje (4)'); camiones('viaje', ['C-01', 'C-02', 'C-05', 'C-08']);
-      pon('[data-ruta="descarga-n"]', 'En descarga (3)'); camiones('descarga', ['C-04', 'C-06', 'C-07']);
-    }
+    const donde = { 'C-01': 'viaje', 'C-02': 'viaje', 'C-05': 'viaje', 'C-08': 'viaje', 'C-04': 'descarga', 'C-07': 'descarga' };
+    const enTaller = 'C-03';                             // el taller no depende de los viajes
+    [V1484, ...viajesNuevos()].forEach((v, i, todos) => { if (v.camion !== enTaller) donde[v.camion] = todos.some(x => x.camion === v.camion && !descargaDe(x.n)) ? 'viaje' : 'descarga'; });
+    [['viaje', 'En viaje'], ['descarga', 'En descarga']].forEach(([k, rotulo]) => {
+      const l = Object.keys(donde).filter(c => donde[c] === k).sort(), c = $(`[data-ruta="${k}"]`);
+      pon(`[data-ruta="${k}-n"]`, `${rotulo} (${l.length})`);
+      c.innerHTML = l.map(x => `<span class="camion">${esc(x)}</span>`).join(''); c.parentElement.style.setProperty('--n', Math.max(l.length, 1));
+    });
   }
   if (pagina.startsWith('panel_')) pintarPanel();
 
@@ -270,9 +288,12 @@
     if (pagina === 'ajustes' && e.key !== PRE + 'ajustes') return;   // no perder lo que se está escribiendo
     let ult = null;
     try { ult = JSON.parse(e.newValue)?.pop(); } catch { /* sin detalle */ }
-    if (ult && !ult.enCola && e.key === PRE + 'descargas') avisarLuego(`El chofer descargó el viaje #1484: ${kilos(ult.kg)}`);
-    else if (ult?.delChofer && !ult.enCola) avisarLuego(`El chofer cargó el viaje #${ult.n}`);
-    else if (ult && !ult.enCola && e.key === PRE + 'gasoil') avisarLuego(`El chofer cargó ${nf(ult.litros)} L de gasoil`);
+    if (ult?.por === 'chofer' && !ult.enCola) {
+      const verbo = ult.anulado ? 'anuló' : ult.corrige ? 'corrigió' : '';
+      if (e.key === PRE + 'descargas') avisarLuego(`El chofer ${verbo ? verbo + ' la descarga del' : 'descargó el'} viaje #${ult.n}: ${kilos(ult.kg)}`);
+      else if (e.key === PRE + 'viajes') avisarLuego(`El chofer ${verbo || 'cargó'} el viaje #${ult.n}`);
+      else if (e.key === PRE + 'gasoil') avisarLuego(`El chofer ${verbo ? verbo + ' una carga:' : 'cargó'} ${nf(ult.litros)} L de gasoil`);
+    }
     location.reload();
   });
 
@@ -321,7 +342,7 @@
       i.click();
     },
     'modo-sol'() { const a = !document.body.classList.contains('modo-sol'); guardar('modoSol', a); modoSol(a); },
-    'simular-faltante'() { $('#input-destino').value = '29,56'; diferencia(); },
+    'simular-faltante'() { $('#input-destino').value = nf(viajeADescargar.toneladas - .64, 2); diferencia(); },
     'simular-senal'() {
       if (!hayInternet()) return avisar('El teléfono no tiene conexión', true);
       if (leer('sinSenal', false)) recuperarSenal(); else { guardar('sinSenal', true); location.href = '../chofer_sin_se_al/code.html'; }
@@ -336,19 +357,21 @@
   // ---------- viajes ----------
   const filtros = ['fecha', 'empresa', 'camion', 'estado'];
   // La tarifa queda guardada con el viaje: si después cambia en Ajustes, este no se toca.
-  const tarifaDe = f => { const e = buscar('empresas', f.empresa); return e && e.carga === f.carga ? e.tarifa : 0; };
-  // Los del chofer aparecen en oficina recién cuando salieron de la cola.
-  const viajesNuevos = () => leer('viajes', []).filter(v => !v.enCola);
+  const tarifaDe = f => {                               // si no es su carga habitual, vale la última que se puso para esa misma carga
+    const e = buscar('empresas', f.empresa);
+    return e && e.carga === f.carga ? e.tarifa : viajesNuevos(true).filter(v => v.empresa === f.empresa && v.carga === f.carga && v.tarifa).at(-1)?.tarifa || 0;
+  };
   function pintarViajesNuevos() {
     $$('#viajes-tbody tr[data-nuevo]').forEach(tr => tr.remove());
     viajesNuevos().forEach(v => {
-      const tr = document.createElement('tr');
-      Object.assign(tr.dataset, { nuevo: '', fecha: v.fecha, empresa: v.empresa, camion: v.camion, estado: 'En viaje' });
+      const tr = document.createElement('tr'), d = descargaDe(v.n), est = estadoDe(v.n), falta = !!d && d.kg < -TOLERANCIA;
+      Object.assign(tr.dataset, { nuevo: '', fecha: v.fecha, empresa: v.empresa, camion: v.camion, estado: est });
+      tr.className = est === 'Revisar dif.' ? 'bg-status-red-bg/40 hover:bg-status-red-bg/60' : 'hover:bg-dark-surface';
       const c = 'px-3 py-3', m = c + ' text-right font-mono tabular-nums';
       tr.innerHTML = `<td class="${c} font-mono font-semibold">${v.n}</td><td class="${c} font-mono tabular-nums">${esc(v.fecha)}</td><td class="${c} font-medium">${esc(nom(v.empresa))}</td>
         <td class="${c}">${esc(nom(v.carga))} · ${esc(v.origen)}</td><td class="${c} font-mono">${esc(v.camion)} / ${esc(v.batea)}</td><td class="${c}">${esc(nom(v.chofer))}</td>
-        <td class="${m}">${nf(v.toneladas, 2)}</td><td class="${m} text-dark-on-surface-muted">—</td><td class="${m} text-dark-on-surface-muted">—</td><td class="${m} ${v.tarifa ? 'font-semibold' : 'text-dark-on-surface-muted'}">${v.tarifa ? pesos(v.toneladas * v.tarifa) : 'A tarifar'}</td>
-        <td class="${c}"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-status-amber-bg text-status-amber text-label-sm">En viaje</span></td>`;
+        <td class="${m}">${nf(v.toneladas, 2)}</td><td class="${m} ${d ? '' : 'text-dark-on-surface-muted'}">${d ? nf(d.destino, 2) : '—'}</td><td class="${m} ${falta ? 'text-status-red' : 'text-dark-on-surface-muted'}">${d ? kilos(d.kg) : '—'}</td><td class="${m} ${v.tarifa ? 'font-semibold' : 'text-dark-on-surface-muted'}">${v.tarifa ? pesos((d ? d.destino : v.toneladas) * v.tarifa) : 'A tarifar'}</td>
+        <td class="${c}"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm text-label-sm ${CHIP[est]}">${est}</span></td>`;
       $('#viajes-tbody').prepend(tr);
     });
     $('#viajes-titulo').textContent = `${184 + viajesNuevos().length} viajes del 1 al 24 de junio`;
@@ -378,7 +401,15 @@
     const tr = $$('#viajes-tbody tr').find(r => r.cells[0].textContent.trim() === n);
     if (!tr) return;
     const rot = $$('thead th', tr.closest('table')).map(t => t.textContent.trim());
-    ventana('Viaje #' + n, ficha([...tr.cells].slice(1).map((c, i) => [rot[i + 1], c.textContent.trim()])));
+    const v = viajesNuevos().find(x => x.n === +n), filas = [...tr.cells].slice(1).map((c, i) => [rot[i + 1], c.textContent.trim()]);
+    if (v && (v.corrige || descargaDe(v.n)?.corrige)) filas.push(['Corregido por el chofer', 'Sí']);
+    if (!v || v.tarifa) return ventana('Viaje #' + n, ficha(filas));
+    ventana('Viaje #' + n, ficha(filas) + campo('tarifa', 'Tarifa por tonelada ($)', 'inputmode="decimal" placeholder="32.000"') + '<p class="demo-nota">Esa carga no es la habitual de la empresa. Sin tarifa no se puede liquidar.</p>', f => {
+      const tarifa = numero(f.tarifa);
+      if (!(tarifa > 0)) return 'Escribí la tarifa, por ejemplo 32.000.';
+      const { id, ...viaje } = v;
+      if (agregar('viajes', { ...viaje, tarifa, por: 'oficina' })) { pintarViajesNuevos(); avisar(`Tarifa del viaje #${n} guardada`); }
+    }, 'Guardar tarifa');
   }
   function filtrarViajes() {
     const sel = Object.fromEntries(filtros.map(f => [f, $('#f-' + f).value]));
@@ -402,7 +433,7 @@
         const err = errorViaje(f);
         if (err) return err;
         const n = proximoNumero();
-        if (agregar('viajes', { ...f, n, tarifa: tarifaDe(f), toneladas: toneladas(f.toneladas), fecha: HOY })) { pintarViajesNuevos(); avisar(`Viaje #${n} cargado`); }
+        if (agregar('viajes', { ...f, n, tarifa: tarifaDe(f), toneladas: toneladas(f.toneladas), fecha: HOY, por: 'oficina' })) { pintarViajesNuevos(); avisar(`Viaje #${n} cargado`); }
       }, 'Cargar viaje');
     habituales($('form', d));
   }
@@ -462,52 +493,70 @@
   }
   // Viajes ya cargados, con la tarifa que tenían al cargarse.
   const LOTES = {
-    'Ingenio Norte': { tarifa: 9000, concepto: 'Flete de caña a ingenio', viajes: {
+    'Ingenio Norte': { carga: 'Caña', tarifa: 9000, concepto: 'Flete de caña a ingenio', viajes: {
       1: lote(42, [1, 15], 1303, 1413, [{ n: 1414, dia: 15, t: 28 }, { n: 1407, dia: 14, t: 28.4 }, { n: 1392, dia: 12, t: 27.6 }, { n: 1376, dia: 10, t: 28 }]),
       2: lote(28, [16, 23], 1418, 1478) } },
-    'Acopio El Ceibal': { tarifa: 32000, concepto: 'Flete de soja a acopio', viajes: { 1: [], 2: descarga ? [{ n: 1484, dia: 24, t: descarga.destino }] : [] } },
-    'Áridos del Valle': { tarifa: 8250, concepto: 'Flete de áridos', viajes: { 1: [], 2: [{ n: 1483, dia: 24, t: 29.78 }] } },
-    'Cereales Don Luis': { tarifa: 32000, concepto: 'Flete de soja a acopio', viajes: { 1: [], 2: [{ n: 1482, dia: 23, t: 29.46 }] } },
+    'Acopio El Ceibal': { carga: 'Soja', tarifa: 32000, concepto: 'Flete de soja a acopio', viajes: { 1: [], 2: descarga ? [{ n: 1484, dia: 24, t: descarga.destino }] : [] } },
+    'Áridos del Valle': { carga: 'Ripio', tarifa: 8250, concepto: 'Flete de áridos', viajes: { 1: [], 2: [{ n: 1483, dia: 24, t: 29.78 }] } },
+    'Cereales Don Luis': { carga: 'Soja', tarifa: 32000, concepto: 'Flete de soja a acopio', viajes: { 1: [], 2: [{ n: 1482, dia: 23, t: 29.46 }] } },
   };
-  const CLIENTES = Object.fromEntries(CAT.empresas.filter(e => LOTES[e.id] || !e.baja).map(e =>
-    [e.id, { razon: e.razon, plazo: e.plazo, ...(LOTES[e.id] || { tarifa: e.tarifa, concepto: 'Flete de ' + nom(e.carga).toLowerCase(), viajes: { 1: [], 2: [] } }) }]));
+  // Un viaje nuevo se puede liquidar cuando está descargado y tiene tarifa.
+  const descargados = id => viajesNuevos().filter(v => v.empresa === id && descargaDe(v.n));
+  const CLIENTES = Object.fromEntries(CAT.empresas.filter(e => LOTES[e.id] || !e.baja || descargados(e.id).length).map(e => {
+    const l = LOTES[e.id] || { carga: e.carga, tarifa: e.tarifa, viajes: { 1: [], 2: [] } };
+    const nuevos = descargados(e.id).filter(v => v.tarifa).map(v => ({ n: v.n, dia: 24, t: descargaDe(v.n).destino, tarifa: v.tarifa, carga: v.carga }));
+    return [e.id, { ...l, razon: e.razon, plazo: e.plazo, viajes: { 1: l.viajes[1], 2: [...nuevos.reverse(), ...l.viajes[2]] } }];
+  }));
   const vencePago = (per, plazo) => { const d = new Date(2026, 5, per === '1' ? 15 : 24); d.setDate(d.getDate() + plazo); return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`; };
   const YA_EMITIDAS = { 'Ingenio Norte|1': { numero: '0014-00089', fecha: '16/06' } };
   const emitidas = () => ({ ...YA_EMITIDAS, ...leer('emitidas', {}) });
   const liqClave = () => $('#liq-cliente').value + '|' + $('#liq-periodo').value;
   const liqProximo = () => '0014-' + String(90 + Object.keys(leer('emitidas', {})).length).padStart(5, '0');
+  // Un período puede tener más de una liquidación: lo que se descarga después de emitir entra en la siguiente.
+  let viendo = null;                                    // liquidación emitida que se está mirando
   function liqEstado() {
-    const cli = $('#liq-cliente').value, per = $('#liq-periodo').value, c = CLIENTES[cli];
-    const marcados = new Set($$('#liq-tbody input:checked').map(i => +i.value));
-    const sel = c.viajes[per].filter(v => marcados.has(v.n));
-    const t = Math.round(sel.reduce((a, v) => a + v.t, 0) * 1000) / 1000;
-    return { cli, per, c, sel, t, total: Math.round(t * c.tarifa), emi: emitidas()[liqClave()] };
+    const cli = $('#liq-cliente').value, per = $('#liq-periodo').value, c = CLIENTES[cli], k = liqClave(), todas = emitidas();
+    const hechas = Object.keys(todas).filter(x => x === k || x.startsWith(k + '|')), del = c.viajes[per];
+    const ya = new Set(hechas.flatMap(x => todas[x].viajes || del.map(v => v.n))), pend = del.filter(v => !ya.has(v.n));
+    const ver = viendo || (!pend.length && hechas.at(-1)) || null, emi = ver && todas[ver];
+    const filas = emi ? del.filter(v => !emi.viajes || emi.viajes.includes(v.n)) : pend;
+    const marcados = new Set($$('#liq-tbody input:checked').map(i => +i.value)), sel = filas.filter(v => marcados.has(v.n));
+    const t = Math.round(sel.reduce((a, v) => a + v.t, 0) * 1000) / 1000, tar = v => v.tarifa || c.tarifa;
+    return { cli, per, c, k, hechas, todas, pend, ver, emi, filas, sel, t, tar, total: Math.round(sel.reduce((a, v) => a + v.t * tar(v), 0)) };
   }
   function pintarLote() {
-    const c = CLIENTES[$('#liq-cliente').value], per = $('#liq-periodo').value, emi = emitidas()[liqClave()];
-    const marcado = v => !emi?.viajes || emi.viajes.includes(v.n);
-    $('#liq-tbody').innerHTML = c.viajes[per].map(v => `<tr>
-      <td class="px-3 py-2.5"><input type="checkbox" value="${v.n}" ${marcado(v) ? 'checked' : ''} ${emi ? 'disabled' : ''} aria-label="Viaje ${v.n}" class="rounded border-dark-outline-strong text-primary"></td>
+    const { filas, emi, tar } = liqEstado();
+    $('#liq-tbody').innerHTML = filas.map(v => `<tr>
+      <td class="px-3 py-2.5"><input type="checkbox" value="${v.n}" checked ${emi ? 'disabled' : ''} aria-label="Viaje ${v.n}" class="rounded border-dark-outline-strong text-primary"></td>
       <td class="px-3 py-2.5 font-mono font-semibold">#${v.n}</td><td class="px-3 py-2.5 font-mono">${String(v.dia).padStart(2, '0')}/06</td>
-      <td class="px-3 py-2.5 text-right font-mono tabular-nums">${nf(v.t, 2)}</td><td class="px-4 py-2.5 text-right font-mono font-semibold tabular-nums">${pesos(v.t * c.tarifa)}</td></tr>`).join('');
+      <td class="px-3 py-2.5 text-right font-mono tabular-nums">${nf(v.t, 2)}</td><td class="px-4 py-2.5 text-right font-mono font-semibold tabular-nums">${pesos(v.t * tar(v))}</td></tr>`).join('');
     pintarTotales();
   }
   function pintarTotales() {
-    const { cli, per, c, sel, t, total, emi } = liqEstado(), todos = c.viajes[per].length;
+    const { cli, per, c, hechas, todas, pend, ver, emi, filas, sel, t, tar, total } = liqEstado(), todos = filas.length;
+    const tarifas = [...new Set((sel.length ? sel : filas).map(tar))], cargas = [...new Set(sel.map(v => v.carga || c.carga))];
+    const precio = tarifas.length > 1 ? 'Varias' : pesos(tarifas[0] ?? c.tarifa);
     const perTxt = $('#liq-periodo').selectedOptions[0].textContent, plural = n => `${n} viaje${n === 1 ? '' : 's'}`;
     const pon = (id, v) => { $('#liq-' + id).textContent = v; };
     $$('#liq-tbody tr').forEach(tr => tr.classList.toggle('bg-primary-tint/50', $('input', tr).checked));
     pon('titulo', `${nom(cli)} · ${perTxt}`);
     pon('resumen', `${plural(sel.length)} seleccionado${sel.length === 1 ? '' : 's'} · ${nf(t, 2)} t`);
-    pon('tarifa', `${pesos(c.tarifa)} / t`);
-    pon('pie', todos ? `${sel.length} de ${plural(todos)} del período` : 'No hay viajes de este cliente en el período');
-    if (!todos && cli === 'Acopio El Ceibal' && per === '2') pon('pie', 'El viaje #1484 aparece acá cuando el chofer confirma la descarga');
+    pon('tarifa', tarifas.length > 1 ? 'Varias tarifas' : precio + ' / t');
+    const sinTarifa = per === '2' ? descargados(cli).filter(v => !v.tarifa).length : 0, enCamino = per === '2' ? [V1484, ...viajesNuevos()].filter(v => v.empresa === cli && !descargaDe(v.n)).length : 0;
+    const enlace = (clave, txt) => `<button type="button" data-ver="${esc(clave)}" class="font-semibold text-primary hover:underline">${txt}</button>`;
+    $('#liq-pie').innerHTML = [
+      emi ? `Liquidación ${emi.numero} emitida el ${emi.fecha}` : todos ? `${sel.length} de ${plural(todos)} sin liquidar` : 'No hay viajes para liquidar en el período',
+      enCamino && `${plural(enCamino)} en camino: ${enCamino === 1 ? 'aparece acá cuando el chofer lo descarga' : 'aparecen acá cuando se descargan'}`,
+      sinTarifa && `<a href="../viajes/code.html" class="font-semibold text-status-amber hover:underline">${plural(sinTarifa)} sin tarifa: ${sinTarifa === 1 ? 'cargala' : 'cargalas'} desde Viajes</a>`,
+      emi && pend.length && enlace('', `Liquidar ${pend.length === 1 ? 'el viaje que falta' : `los ${pend.length} que faltan`}`),
+      ...hechas.filter(x => x !== ver).map(x => enlace(x, `Ver ${todas[x].numero}, ya emitida`)),
+    ].filter(Boolean).map(x => `<div>${x}</div>`).join('');
     pon('archivo', `LIQ-2026-06${per === '1' ? '15' : '24'}.pdf`);
     pon('quincena', `Liquidación de fletes · Quincena ${per}`);
     pon('numero', 'N° ' + (emi ? emi.numero : liqProximo() + ' (borrador)'));
     pon('fecha', 'Fecha: ' + (emi ? emi.fecha : HOY));
     pon('doc-cliente', emi?.razon ?? c.razon); pon('doc-periodo', perTxt);
-    pon('concepto', `${c.concepto} (${plural(sel.length)})`); pon('cantidad', nf(t, Number.isInteger(t) ? 0 : 2) + ' t'); pon('doc-tarifa', pesos(c.tarifa));
+    pon('concepto', `${c.concepto && cargas.every(x => x === c.carga) ? c.concepto : 'Flete de ' + (cargas.length ? cargas : [c.carga]).map(x => nom(x).toLowerCase()).join(' y ')} (${plural(sel.length)})`); pon('cantidad', nf(t, Number.isInteger(t) ? 0 : 2) + ' t'); pon('doc-tarifa', precio);
     pon('subtotal', pesos(total)); pon('total', pesos(total));
     const plazo = emi?.plazo ?? c.plazo;
     pon('vencimiento', `Vencimiento pactado: ${plazo} días (${vencePago(per, plazo)})`);
@@ -518,16 +567,17 @@
     b.firstElementChild.textContent = emi ? 'print' : 'check'; b.lastElementChild.textContent = emi ? 'Imprimir o guardar PDF' : 'Emitir liquidación';
   }
   function emitir() {
-    const { cli, c, sel, total, emi } = liqEstado();
+    const { cli, c, k, hechas, sel, total, emi } = liqEstado();
     if (emi) return window.print();
+    const clave = hechas.length ? `${k}|${hechas.length + 1}` : k;
     ventana('Emitir liquidación', ficha([['Cliente', nom(cli)], ['Viajes', sel.length], ['Total', pesos(total)], ['Número', liqProximo()]]), () => {
       const num = liqProximo();
-      if (guardar('emitidas', { ...leer('emitidas', {}), [liqClave()]: { numero: num, fecha: HOY, razon: c.razon, plazo: c.plazo, viajes: sel.map(v => v.n) } })) { pintarLote(); avisar(`Liquidación ${num} emitida. Ya podés imprimirla.`); }
+      if (guardar('emitidas', { ...leer('emitidas', {}), [clave]: { numero: num, fecha: HOY, razon: c.razon, plazo: c.plazo, viajes: sel.map(v => v.n) } })) { viendo = clave; pintarLote(); avisar(`Liquidación ${num} emitida. Ya podés imprimirla.`); }
     }, 'Emitir');
   }
   function exportarCierre() {
-    const { cli, per, c, sel, t, total } = liqEstado(), dec = n => nf(n, 2).replace(/\./g, '');
-    const filas = [['Cliente', 'Viaje', 'Fecha', 'Toneladas', 'Tarifa', 'Importe'], ...sel.map(v => [nom(cli), v.n, `${String(v.dia).padStart(2, '0')}/06/2026`, dec(v.t), c.tarifa, Math.round(v.t * c.tarifa)]), ['TOTAL', '', '', dec(t), '', total]];
+    const { cli, per, sel, t, tar, total } = liqEstado(), dec = n => nf(n, 2).replace(/\./g, '');
+    const filas = [['Cliente', 'Viaje', 'Fecha', 'Toneladas', 'Tarifa', 'Importe'], ...sel.map(v => [nom(cli), v.n, `${String(v.dia).padStart(2, '0')}/06/2026`, dec(v.t), tar(v), Math.round(v.t * tar(v))]), ['TOTAL', '', '', dec(t), '', total]];
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob(['\ufeff' + filas.map(f => f.join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8' }));
     a.download = `cierre-${nom(cli).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-')}-q${per}.csv`;
@@ -539,7 +589,8 @@
     $('#liq-empresa').textContent = [GRAL.cuit && 'CUIT ' + GRAL.cuit, GRAL.domicilio, GRAL.telefono, GRAL.mail].filter(Boolean).join(' · ');
     if (params.get('cliente') in CLIENTES) $('#liq-cliente').value = params.get('cliente');
     if (params.get('periodo') === '2') $('#liq-periodo').value = '2';
-    $('#liq-cliente').onchange = $('#liq-periodo').onchange = pintarLote;
+    $('#liq-cliente').onchange = $('#liq-periodo').onchange = () => { viendo = null; pintarLote(); };
+    $('#liq-pie').onclick = e => { const b = e.target.closest('[data-ver]'); if (b) { viendo = b.dataset.ver || null; pintarLote(); } };
     $('#liq-tbody').onchange = pintarTotales;
     $('#liq-todos').onchange = e => { $$('#liq-tbody input').forEach(i => { i.checked = e.target.checked; }); pintarTotales(); };
     pintarLote();
@@ -547,7 +598,7 @@
 
   // ---------- cargas de gasoil del chofer, vistas en oficina ----------
   if (pagina === 'combustible') {
-    leer('gasoil', []).filter(g => !g.enCola).forEach(g => {
+    vigentes('gasoil').forEach(g => {
       const tr = document.createElement('tr');
       tr.innerHTML = `<td class="py-2.5 font-mono">${esc(g.fecha)}</td><td class="py-2.5 font-mono font-semibold">${esc(g.camion)}</td><td class="py-2.5">${esc(nom(g.lugar))}</td>
         <td class="py-2.5 text-right font-mono tabular-nums">${nf(g.odometro)} km</td><td class="py-2.5 text-right font-mono font-semibold tabular-nums">${nf(g.litros)} L</td>
@@ -577,7 +628,7 @@
   const hayInternet = () => navigator.onLine;
   const sinSenal = () => !hayInternet() || leer('sinSenal', false);
   const COLAS = ['viajes', 'gasoil', 'descargas'];
-  const enCola = () => COLAS.flatMap(k => leer(k, []).filter(x => x.enCola).map(x => ({ ...x, tipo: k })));
+  const enCola = () => COLAS.flatMap(k => [...new Map(leer(k, []).map((x, i) => [idDe[k](x, i), x])).values()].filter(x => x.enCola).map(x => ({ ...x, tipo: k })));
   function vaciarCola() {
     const n = enCola().length;
     if (n) COLAS.forEach(k => guardar(k, leer(k, []).map(({ enCola: _, ...x }) => x)));
@@ -603,15 +654,15 @@
   }
   function guardarChofer(clave, dato, texto) {
     const cola = sinSenal();
-    if (!agregar(clave, { ...dato, fecha: HOY, ...(cola && { enCola: true }) })) return;
+    if (!agregar(clave, { fecha: HOY, ...dato, por: 'chofer', ...(cola && { enCola: true }) })) return;
     avisarLuego(cola ? `${texto}. Se envía cuando vuelva la señal.` : `${texto}. Ya se ve en la oficina.`);
     location.href = cola ? '../chofer_sin_se_al/code.html' : '../chofer_inicio/code.html';
   }
   function diferencia() {
-    const destino = toneladas($('#input-destino').value), kg = Math.round((destino - ORIGEN) * 1000);
+    const destino = toneladas($('#input-destino').value), kg = Math.round((destino - viajeADescargar.toneladas) * 1000);
     let color = 'green', icono = 'check_circle', titulo = 'Diferencia dentro de tolerancia', sub = 'Merma normal de balanza', valor = (kg > 0 ? '+' : '') + nf(kg) + ' kg', error;
-    if (isNaN(destino)) { color = 'amber'; icono = 'scale'; titulo = 'Cargá el peso de la balanza'; sub = 'En toneladas, por ejemplo 30,16'; valor = '—'; error = 'Falta el peso de la balanza.'; }
-    else if (Math.abs(kg) > 5000) { color = 'red'; icono = 'warning'; titulo = 'Revisá el número'; sub = 'Está muy lejos del peso en origen (30,20 t)'; valor = '—'; error = 'El peso no parece correcto. Revisalo antes de confirmar.'; }
+    if (isNaN(destino)) { color = 'amber'; icono = 'scale'; titulo = 'Cargá el peso de la balanza'; sub = `En toneladas, por ejemplo ${nf(viajeADescargar.toneladas - .04, 2)}`; valor = '—'; error = 'Falta el peso de la balanza.'; }
+    else if (Math.abs(kg) > 5000) { color = 'red'; icono = 'warning'; titulo = 'Revisá el número'; sub = `Está muy lejos del peso en origen (${nf(viajeADescargar.toneladas, 2)} t)`; valor = '—'; error = 'El peso no parece correcto. Revisalo antes de confirmar.'; }
     else if (kg < -TOLERANCIA) { color = 'red'; icono = 'warning'; titulo = `Faltante mayor a ${TOLERANCIA} kg`; sub = 'La oficina lo va a revisar'; }
     else if (kg > TOLERANCIA) { color = 'amber'; icono = 'warning'; titulo = 'Pesa más que en origen'; sub = 'Revisá el ticket antes de confirmar'; }
     const caja = $('#box-diferencia'), ic = $('#icon-diferencia'), val = $('#valor-diferencia');
@@ -637,15 +688,67 @@
   }
   // Listas de la app del chofer, con su equipo habitual ya elegido
   const YO = buscar('choferes', 'D. Rojas');
+  const misViajes = [V1484, ...viajesNuevos(true)].filter(v => v.chofer === YO.id).map(v => ({ ...v, d: descargaDe(v.n, true) }));
+  const enCurso = misViajes.filter(v => !v.d), hechos = misViajes.filter(v => v.d), ultimo = hechos.at(-1);
+  const sePuedeCorregir = n => !liquidados().has(n);
+  const equipo = v => [v.camion, v.batea].filter(Boolean).join(' / ');
+  const volver = () => location.replace('../chofer_inicio/code.html');
+  let viajeADescargar = null, viajeACorregir = null, cargaACorregir = null;
+  // Orígenes para elegir con un toque: primero los que ya usó para esa empresa.
+  const CONOCIDOS = { 'Ingenio Norte': ['Finca La Cruz', 'Finca Santa Rosa'], 'Acopio El Ceibal': ['Campo San José'], 'Áridos del Valle': ['Cantera Río Seco'], 'Agro Las Lomas': ['Estancia El Tala'], 'Cereales Don Luis': ['Lote Las Toscas'] };
+  const origenesDe = emp => [...new Set([...viajesNuevos(true).filter(v => v.empresa === emp).map(v => v.origen).reverse(), ...(CONOCIDOS[emp] || [])])].slice(0, 3);
+  // Último odómetro conocido de cada camión, sin contar la carga que se está corrigiendo
+  const ultimoOdometro = c => vigentes('gasoil', true).filter(g => g.camion === c && g.id !== cargaACorregir?.id).at(-1)?.odometro ?? { 'C-03': 418920, 'C-06': 302140, 'C-07': 287450 }[c];
   if (['chofer_nuevo_viaje', 'chofer_cargar_gasoil'].includes(pagina)) {
     const form = $('form[data-form]'), llenar = (n, ops, v) => { form.elements[n].innerHTML = opcionesHtml(ops, v); };
     llenar('camion', activos('camiones'), YO.camion);
     if (pagina === 'chofer_nuevo_viaje') {
-      llenar('empresa', activos('empresas'), 'Acopio El Ceibal'); llenar('carga', activos('cargas')); llenar('batea', activos('bateas'), YO.batea);
+      const editar = +params.get('corregir');
+      viajeACorregir = editar ? enCurso.find(v => v.n === editar && v.n !== 1484) : null;
+      if (editar && !viajeACorregir) return volver();
+      const modelo = viajeACorregir || (params.has('repetir') && ultimo) || null, op = (k, id) => { const a = activos(k); return modelo && !a.some(x => x[0] === id) && viajeACorregir ? [...a, [id, nom(id)]] : a; };
+      llenar('empresa', op('empresas', modelo?.empresa), 'Acopio El Ceibal'); llenar('carga', op('cargas', modelo?.carga)); llenar('batea', op('bateas', modelo?.batea), YO.batea);
+      if (viajeACorregir) llenar('camion', op('camiones', modelo.camion));
       habituales(form);
+      const chips = () => {
+        $('#origenes').innerHTML = origenesDe(form.elements.empresa.value).map(o => `<button type="button" class="min-h-[44px] px-4 rounded-full border-2 border-dark-on-surface bg-dark-surface-card text-body-md font-bold">${esc(o)}</button>`).join('');
+        $$('#origenes button').forEach(b => { b.onclick = () => { form.elements.origen.value = b.textContent; errorChofer(form); }; });
+      };
+      form.elements.empresa.addEventListener('change', () => { form.elements.origen.value = ''; chips(); }); chips();
+      if (modelo) {
+        ['empresa', 'carga', 'camion', 'batea', 'origen'].forEach(k => { form.elements[k].value = modelo[k]; });
+        const completo = ['empresa', 'carga', 'camion', 'batea'].every(k => form.elements[k].value);
+        ['empresa', 'carga', 'camion', 'batea'].forEach(k => { if (!form.elements[k].value) form.elements[k].selectedIndex = 0; });
+        chips();
+        if (!viajeACorregir && completo) {              // repetir: solo falta pesar
+          $('h1').textContent = 'Repetir viaje';
+          $('#datos-viaje').hidden = true; $('#resumen-viaje').hidden = false;
+          $('#resumen-texto').innerHTML = `<div class="font-headline text-headline-md">${esc(nom(modelo.empresa))}</div><div class="text-body-lg">${esc(nom(modelo.carga))} · Desde ${esc(modelo.origen)}</div><div class="font-mono text-body-md font-bold">${esc(equipo(modelo))}</div>`;
+          $('#cambiar-datos').onclick = () => { $('#datos-viaje').hidden = false; $('#resumen-viaje').hidden = true; };
+          form.elements.toneladas.focus();
+        }
+      }
+      if (viajeACorregir) {
+        $('h1').textContent = `Corregir #${viajeACorregir.n}`; form.elements.toneladas.value = nf(viajeACorregir.toneladas, 2);
+        $('[type=submit] span:last-child', form).textContent = 'Guardar corrección';
+        const b = $('#anular-viaje'); b.hidden = !viajeACorregir.delChofer;
+        b.onclick = () => ventana(`Anular viaje #${viajeACorregir.n}`, '<p>Usalo si lo cargaste por error o el viaje no se hizo.</p>', () => { const { id, d, ...v } = viajeACorregir; guardarChofer('viajes', { ...v, anulado: true }, `Viaje #${v.n} anulado`); }, 'Anular viaje');
+      }
     } else {
       llenar('lugar', ['Cisterna propia', ...CAT.proveedores.filter(p => p.rubro === 'Gasoil' && !p.baja).map(p => [p.id, p.nombre]), ['otro', 'Otro lugar']]);
       form.elements.lugar.onchange = e => { $('#otro-lugar').hidden = e.target.value !== 'otro'; };
+      const ayuda = () => { const u = ultimoOdometro(form.elements.camion.value); $('#odometro-anterior').textContent = u ? `Última vez: ${nf(u)} km` : 'Primera carga de este camión'; form.elements.odometro.placeholder = u ? nf(u) : ''; };
+      form.elements.camion.addEventListener('change', ayuda);
+      if (params.has('corregir')) {
+        const g = cargaACorregir = vigentes('gasoil', true).find(x => String(x.id) === params.get('corregir'));
+        if (!g) return volver();
+        $('h1').textContent = 'Corregir gasoil'; $('[type=submit] span:last-child', form).textContent = 'Guardar corrección';
+        if (![...form.elements.camion.options].some(o => o.value === g.camion)) form.elements.camion.add(new Option(g.camion, g.camion));
+        form.elements.camion.value = g.camion; form.elements.litros.value = nf(g.litros); form.elements.odometro.value = nf(g.odometro);
+        if ([...form.elements.lugar.options].some(o => o.value === g.lugar)) form.elements.lugar.value = g.lugar;
+        else { form.elements.lugar.value = 'otro'; $('#otro-lugar').hidden = false; $('#otro-lugar').value = g.lugar; }
+      }
+      ayuda();
     }
   }
   if (pagina === 'chofer_inicio') {
@@ -656,14 +759,38 @@
       s.innerHTML = '<span class="material-symbols-outlined text-[14px]">wifi_off</span><span>Sin señal</span>';
       if (hayInternet()) $('[data-accion="simular-senal"]').textContent = 'Simular que vuelve la señal';
     }
-    const ult = leer('viajes', []).filter(v => v.delChofer).pop(), des = leer('descargas', []).pop();
-    if (des) {
-      $('#viaje-actual').innerHTML = `<div class="font-headline text-headline-md">Viaje #1484 descargado</div><div class="text-body-lg">${esc(nom('Acopio El Ceibal'))} · ${nf(des.destino, 2)} t (${nf(des.kg)} kg)</div>` +
-        (ult ? `<div class="pt-2 border-t border-dark-outline text-body-lg">Último viaje cargado: #${ult.n} · ${esc(nom(ult.empresa))} · ${nf(ult.toneladas, 2)} t</div>` : '<div class="text-body-md text-dark-on-surface-muted">Cuando vuelvas a cargar, tocá Nuevo viaje.</div>');
-      $('#link-descarga').hidden = true;
-    }
+    const v = enCurso[0], otro = enCurso[1], ton = n => nf(n, 2) + ' t';
+    const fila = (a, b) => `<div class="pt-2 border-t border-dark-outline flex items-center justify-between text-body-lg font-mono font-bold"><span class="font-body">${a}</span><span>${b}</span></div>`;
+    $('#viaje-actual').innerHTML = v
+      ? `<div class="flex items-center justify-between"><span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm bg-status-amber-bg text-status-amber text-label-sm font-bold"><span class="material-symbols-outlined text-[15px]">local_shipping</span><span>En viaje · #${v.n}</span></span>
+          ${v.n === 1484 ? `<span class="font-mono text-body-sm font-semibold">${v.fecha}</span>` : `<a href="../chofer_nuevo_viaje/code.html?corregir=${v.n}" class="min-h-[44px] px-3 inline-flex items-center underline text-body-md font-bold">Corregir</a>`}</div>
+        <div><div class="font-headline text-headline-lg-mobile">${esc(nom(v.empresa))}</div><div class="text-body-lg mt-0.5">${esc(nom(v.carga))} · Desde ${esc(v.origen)}</div></div>${fila('Carga en origen:', ton(v.toneladas))}
+        ${otro ? `<div class="text-body-md text-dark-on-surface-muted">Después: #${otro.n} a ${esc(nom(otro.empresa))}</div>` : ''}`
+      : `<div class="font-headline text-headline-md">No tenés ningún viaje en curso</div><div class="text-body-lg text-dark-on-surface-muted">Cuando termines de cargar el camión, anotá el viaje acá abajo.</div>`;
+    const boton = (href, icono, texto, sub, principal) => `<a href="../${href}" class="min-h-[64px] w-full px-5 py-3 rounded flex items-center justify-between gap-3 text-body-lg font-bold ${principal ? 'bg-primary-container text-on-primary-container' : 'sol-card bg-dark-surface-card border-2 border-dark-on-surface text-dark-on-surface'}">
+      <span class="flex items-center gap-3 min-w-0"><span class="material-symbols-outlined text-[26px] shrink-0 ${principal ? '' : 'text-primary'}">${icono}</span><span class="min-w-0"><span class="block">${texto}</span>${sub ? `<span class="block text-body-md font-medium">${esc(sub)}</span>` : ''}</span></span><span class="material-symbols-outlined text-[24px] shrink-0">arrow_forward</span></a>`;
+    $('#acciones').innerHTML = (v ? boton(`chofer_marcar_descarga/code.html?viaje=${v.n}`, 'check_circle', 'Marcar descarga', '', true)
+      : (ultimo ? boton('chofer_nuevo_viaje/code.html?repetir=1', 'replay', 'Repetir último viaje', `${nom(ultimo.empresa)} · ${ultimo.origen}`, true) : '') + boton('chofer_nuevo_viaje/code.html', 'add_road', ultimo ? 'Cargar otro viaje' : 'Cargar viaje', '', !ultimo))
+      + boton('chofer_cargar_gasoil/code.html', 'local_gas_station', 'Cargar gasoil', '');
+    // Lo último que cargó, por si se equivocó
+    const carga = vigentes('gasoil', true).filter(g => g.por === 'chofer').at(-1), lista = [];
+    if (ultimo) lista.push([`Descarga #${ultimo.n} · ${ton(ultimo.d.destino)}`, `${nom(ultimo.empresa)} · ${kilos(ultimo.d.kg)}`, sePuedeCorregir(ultimo.n) && `chofer_marcar_descarga/code.html?corregir=${ultimo.n}`, ultimo.d.enCola]);
+    if (carga) lista.push([`Gasoil · ${nf(carga.litros)} L`, `${nom(carga.lugar)} · ${carga.camion}`, `chofer_cargar_gasoil/code.html?corregir=${encodeURIComponent(carga.id)}`, carga.enCola]);
+    $('#ultimos').hidden = !lista.length;
+    $('#ultimos div').innerHTML = lista.map(([a, b, href, cola]) => `<div class="py-2 flex items-center justify-between gap-3"><div class="min-w-0"><div class="text-body-lg font-bold">${esc(a)}</div><div class="text-body-md text-dark-on-surface-muted">${esc(b)}${cola ? ' · Sin enviar' : ''}</div></div>${href ? `<a href="../${href}" class="min-h-[44px] px-3 inline-flex items-center underline text-body-md font-bold shrink-0">Corregir</a>` : '<span class="text-body-md text-dark-on-surface-muted shrink-0">Ya liquidado</span>'}</div>`).join('');
+    // La oficina puede asignarle un viaje mientras mira esta pantalla
+    addEventListener('storage', e => { if (['viajes', 'ajustes', 'emitidas'].some(k => e.key === PRE + k)) location.reload(); });
   }
-  if (pagina === 'chofer_marcar_descarga') { $('#input-destino').oninput = diferencia; diferencia(); }
+  if (pagina === 'chofer_marcar_descarga') {
+    const corregir = +params.get('corregir');
+    viajeADescargar = corregir ? hechos.find(v => v.n === corregir && sePuedeCorregir(v.n)) : enCurso.find(v => v.n === +params.get('viaje')) || enCurso[0];
+    if (!viajeADescargar) return volver();
+    const v = viajeADescargar, pon = (id, x) => { $('#v-' + id).textContent = x; };
+    pon('numero', `Viaje #${v.n} · ${equipo(v)}`); pon('fecha', v.fecha); pon('destino', `${nom(v.empresa)} · ${nom(v.carga)}`); pon('origen', nf(v.toneladas, 2) + ' t');
+    $('#input-destino').placeholder = nf(v.toneladas - .04, 2);
+    if (corregir) { $('h1').textContent = 'Corregir descarga'; $('#input-destino').value = nf(v.d.destino, 2); $('[type=submit] span:last-child').textContent = 'Guardar corrección'; }
+    $('#input-destino').oninput = diferencia; diferencia();
+  }
   if (pagina === 'chofer_cargar_gasoil') {
     const bs = $$('[data-lleno]');
     const elegir = el => bs.forEach(b => {
@@ -671,7 +798,7 @@
       b.setAttribute('aria-pressed', a);
       b.className = 'min-h-[56px] rounded text-body-lg font-bold border-2 ' + (a ? 'bg-primary-container text-on-primary-container border-primary' : 'bg-dark-surface-card text-dark-on-surface border-dark-on-surface');
     });
-    bs.forEach(b => { b.onclick = () => elegir(b); }); elegir(bs[0]);
+    bs.forEach(b => { b.onclick = () => elegir(b); }); elegir(bs[cargaACorregir && !cargaACorregir.lleno ? 1 : 0]);
   }
   if (pagina === 'chofer_sin_se_al') {
     const c = enCola();
@@ -679,9 +806,15 @@
     $('#cola-lista').innerHTML = c.map(x => {
       const [a, b] = x.tipo === 'viajes' ? [`Nuevo viaje · ${nom(x.empresa)}`, `${nom(x.carga)} · ${nf(x.toneladas, 2)} t · ${x.camion} / ${x.batea}`]
         : x.tipo === 'gasoil' ? [`Carga de gasoil · ${nf(x.litros)} L`, `${nom(x.lugar)} · ${x.lleno ? 'Tanque lleno' : 'Carga parcial'}`]
-        : ['Descarga · Viaje #1484', `${nf(x.destino, 2)} t · ${nf(x.kg)} kg`];
-      return `<div class="py-2.5 flex items-center justify-between gap-2"><div><div class="font-bold text-dark-on-surface">${esc(a)}</div><div class="text-body-sm text-dark-on-surface-muted">${esc(b)}</div></div><span class="px-2 py-1 rounded-sm bg-status-amber-bg text-status-amber text-label-sm font-bold shrink-0">En cola</span></div>`;
+        : [`Descarga · Viaje #${x.n ?? 1484}`, `${nf(x.destino, 2)} t · ${kilos(x.kg)}`];
+      return `<div class="py-2.5 flex items-center justify-between gap-2"><div><div class="font-bold text-dark-on-surface">${x.anulado ? 'Anulado: ' : x.corrige ? 'Corrección: ' : ''}${esc(a)}</div><div class="text-body-sm text-dark-on-surface-muted">${esc(b)}</div></div><span class="px-2 py-1 rounded-sm bg-status-amber-bg text-status-amber text-label-sm font-bold shrink-0">En cola</span></div>`;
     }).join('') || '<div class="py-2.5 text-dark-on-surface-muted">No hay nada pendiente. Lo que cargues sin señal aparece acá.</div>';
+  }
+  // Un odómetro raro no se bloquea (el dato anterior pudo estar mal), pero se pregunta una vez.
+  function dudaOdometro(camion, km) {
+    const u = ultimoOdometro(camion);
+    if (!u) return '';
+    return km <= u ? `La última vez marcaba ${nf(u)} km y ahora pusiste menos.` : km - u > 5000 ? `Son ${nf(km - u)} km desde la última carga.` : '';
   }
   $$('form[data-form]').forEach(form => {
     form.addEventListener('input', () => errorChofer(form));
@@ -691,17 +824,24 @@
       let error;
       if (form.dataset.form === 'viaje') {
         error = errorViaje(f);
-        if (!error) guardarChofer('viajes', { ...f, n: proximoNumero(), tarifa: tarifaDe(f), toneladas: toneladas(f.toneladas), chofer: 'D. Rojas', delChofer: true }, 'Viaje guardado');
+        const dato = { ...f, toneladas: toneladas(f.toneladas) };
+        if (!error && viajeACorregir) {                 // conserva su tarifa si no cambió ni la empresa ni la carga
+          const { id, d, ...v } = viajeACorregir, igual = v.empresa === f.empresa && v.carga === f.carga;
+          guardarChofer('viajes', { ...v, ...dato, tarifa: igual ? v.tarifa : tarifaDe(f), corrige: true }, `Viaje #${v.n} corregido`);
+        } else if (!error) guardarChofer('viajes', { ...dato, n: proximoNumero(), tarifa: tarifaDe(f), chofer: YO.id, delChofer: true }, 'Viaje guardado');
       } else if (form.dataset.form === 'gasoil') {
         const litros = numero(f.litros), odometro = numero(f.odometro);
         if (f.lugar === 'otro') f.lugar = f.otro.trim();
         if (!f.lugar) error = 'Falta el lugar de carga.';
         else if (!(litros > 0 && litros <= 1500)) error = 'Revisá los litros: tienen que estar entre 1 y 1.500.';
         else if (!(odometro >= 1000)) error = 'Revisá el odómetro: escribí los kilómetros completos.';
-        else guardarChofer('gasoil', { camion: f.camion, lugar: f.lugar, litros, odometro, lleno: $('[data-lleno]').getAttribute('aria-pressed') === 'true', foto }, 'Carga de gasoil guardada');
+        else if (dudaOdometro(f.camion, odometro) && form.dataset.confirmado !== f.camion + odometro) {
+          form.dataset.confirmado = f.camion + odometro; error = `${dudaOdometro(f.camion, odometro)} Si está bien, tocá Guardar otra vez.`;
+        }
+        else guardarChofer('gasoil', { id: cargaACorregir?.id ?? 'g' + Date.now(), ...(cargaACorregir && { corrige: true }), camion: f.camion, lugar: f.lugar, litros, odometro, lleno: $('[data-lleno]').getAttribute('aria-pressed') === 'true', foto: foto || cargaACorregir?.foto || null }, cargaACorregir ? 'Gasoil corregido' : 'Carga de gasoil guardada');
       } else {
         const d = diferencia(); error = d.error;
-        if (!error) guardarChofer('descargas', { destino: d.destino, kg: d.kg, foto }, 'Descarga guardada');
+        if (!error) guardarChofer('descargas', { n: viajeADescargar.n, destino: d.destino, kg: d.kg, foto: foto || viajeADescargar.d?.foto || null, ...(viajeADescargar.d && { corrige: true }) }, viajeADescargar.d ? 'Descarga corregida' : 'Descarga guardada');
       }
       errorChofer(form, error);
     };

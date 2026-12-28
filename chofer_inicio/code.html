@@ -144,7 +144,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
 
       <!-- Tres acciones principales >= 56px de alto -->
-      <section aria-label="Acciones rápidas" class="flex flex-col gap-3.5">
+      <section id="acciones" aria-label="Acciones rápidas" class="flex flex-col gap-3.5">
         <a id="link-descarga" href="../chofer_marcar_descarga/code.html" class="min-h-[64px] w-full px-5 py-3 rounded bg-primary-container text-on-primary-container flex items-center justify-between text-body-lg font-bold">
           <span class="flex items-center gap-3">
             <span class="material-symbols-outlined text-[26px]">check_circle</span>
@@ -169,6 +169,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="material-symbols-outlined text-[24px]">arrow_forward</span>
         </a>
       </section>
+
+      <!-- Lo último que cargó, por si hay que corregirlo -->
+      <section id="ultimos" hidden aria-label="Lo último que cargaste">
+        <h2 class="font-headline text-title-md mb-1">Lo último que cargaste</h2>
+        <div class="divide-y divide-dark-outline"></div>
+      </section>
     </div>
 
     <footer class="sol-border pt-3 border-t border-dark-outline flex items-center justify-between text-body-sm sol-muted text-dark-on-surface-muted">
@@ -177,5 +183,5 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </footer>
   </div>
   <script src="../compartido/datos.js?v=5"></script>
-  <script src="../compartido/demo.js?v=5"></script>
+  <script src="../compartido/demo.js?v=6"></script>
 </body></html>
