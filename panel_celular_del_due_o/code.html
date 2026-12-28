@@ -96,7 +96,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     [hidden] { display: none !important; }
   </style>
-  <link rel="stylesheet" href="../compartido/demo.css">
+  <link rel="stylesheet" href="../compartido/demo.css?v=2">
 </head>
 <body data-pagina="panel_celular_del_due_o" class="bg-dark-surface text-dark-on-surface font-body antialiased">
   <div class="min-h-screen flex flex-col max-w-[390px] mx-auto bg-dark-surface">
@@ -252,15 +252,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="font-mono font-semibold tabular-nums text-status-amber">22%</span>
           </a>
 
-          <a href="../liquidaci_n/code.html?cliente=Acopio El Ceibal&amp;periodo=2" class="pt-2.5 flex items-start justify-between gap-2">
+          <a data-liq-link href="../liquidaci_n/code.html?cliente=Áridos del Valle&amp;periodo=2" class="pt-2.5 flex items-start justify-between gap-2">
             <div class="flex flex-col gap-0.5">
               <span class="text-label-sm text-status-green inline-flex items-center gap-1">
                 <span class="material-symbols-outlined text-[13px]">receipt_long</span>
                 <span>Sin liquidar</span>
               </span>
-              <span class="font-semibold text-dark-on-surface">3 viajes descargados</span>
+              <span class="font-semibold text-dark-on-surface"><span data-liq="viajes">2 viajes</span> descargados</span>
             </div>
-            <span class="font-mono font-semibold tabular-nums text-dark-on-surface">$2.153.525</span>
+            <span class="font-mono font-semibold tabular-nums text-dark-on-surface" data-liq="monto">$1.188.405</span>
           </a>
         </div>
       </section>
@@ -310,5 +310,5 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
     </main>
   </div>
-  <script src="../compartido/demo.js"></script>
+  <script src="../compartido/demo.js?v=2"></script>
 </body></html>

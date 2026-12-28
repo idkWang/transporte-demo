@@ -117,10 +117,86 @@
     $$('[data-pendiente]').forEach(el => {
       const v = d[el.dataset.pendiente].vencido;
       el.hidden = !v; $('[data-monto]', el).textContent = millones(v);
-      if (!v) $('[data-pendientes]').textContent = 6;
     });
   }
   pintarDeuda();
+
+  // ---------- viaje 1484: en viaje hasta que el chofer confirma la descarga ----------
+  const ORIGEN = 30.20, TOLERANCIA = 150, TARIFA_1484 = 32000;
+  const VALOR_KG = 90;                                  // $ por kg faltante, igual que en el resto de las mermas
+  const descarga = leer('descargas', []).filter(x => !x.enCola).pop() || null;
+  const faltante = !!descarga && descarga.kg < -TOLERANCIA;
+  const importe1484 = Math.round((descarga ? descarga.destino : ORIGEN) * TARIFA_1484);
+  const kilos = n => (n > 0 ? '+' : '') + nf(n) + ' kg';
+  const liquidados = () => new Set(Object.values(leer('emitidas', {})).flatMap(e => e.viajes));
+  const estado1484 = () => liquidados().has(1484) ? 'Liquidado' : !descarga ? 'En viaje' : faltante ? 'Revisar dif.' : 'Descargado';
+  const CHIP = { 'En viaje': 'bg-status-amber-bg text-status-amber', 'Descargado': 'bg-primary-tint text-primary', 'Revisar dif.': 'bg-status-red-bg text-status-red', 'Liquidado': 'bg-dark-surface-subtle text-dark-on-surface' };
+  const pendientesDeLiquidar = () => {
+    const ya = liquidados();
+    return [{ n: 1484, cliente: 'Acopio El Ceibal', importe: descarga ? importe1484 : 0 }, { n: 1483, cliente: 'Áridos del Valle', importe: 245685 }, { n: 1482, cliente: 'Cereales Don Luis', importe: 942720 }]
+      .filter(v => v.importe && !ya.has(v.n));
+  };
+
+  function pintarPanel() {
+    const pend = pendientesDeLiquidar(), monto = pend.reduce((a, v) => a + v.importe, 0);
+    $$('[data-liq="viajes"]').forEach(el => { el.textContent = `${pend.length} viaje${pend.length === 1 ? '' : 's'}`; });
+    $$('[data-liq="monto"]').forEach(el => { el.textContent = pesos(monto); });
+    $$('[data-liq-link]').forEach(a => {
+      if (pend.length) a.href = `../liquidaci_n/code.html?cliente=${encodeURIComponent(pend[0].cliente)}&periodo=2`;
+    });
+    const lista = $('[data-pendientes]').closest('section').querySelector('.divide-y');
+    lista.lastElementChild.hidden = !pend.length;
+    if (faltante) {                                     // mismo formato que el renglón del 1482, arriba de todo
+      const base = [...lista.children].find(x => x.textContent.includes('1482')), fila = base.cloneNode(true);
+      const cambiar = nodo => nodo.childNodes.forEach(h => {
+        if (h.nodeType !== 3) return cambiar(h);
+        h.textContent = h.textContent.replace('Faltan 640 kg en viaje 1482 (Don Luis)', `Faltan ${nf(-descarga.kg)} kg en viaje 1484 (El Ceibal)`)
+          .replace('Viaje 1482 · Don Luis', 'Viaje 1484 · El Ceibal').replace('-640 kg', kilos(descarga.kg));
+      });
+      cambiar(fila);
+      (fila.matches('a') ? fila : $('a', fila)).href = '../detalle_de_viaje_1484/code.html';
+      lista.prepend(fila);
+    }
+    $('[data-pendientes]').textContent = [...lista.children].filter(x => !x.hidden).length;
+    if (!$('[data-fugas]')) return;
+    const pon = (k, v) => { $(k).textContent = v; }, merma = 115200 + (faltante ? -descarga.kg * VALOR_KG : 0);
+    if (faltante) pon('[data-fugas="faltantes"]', `4 viajes con merma anormal · incluye #1484 (${kilos(descarga.kg)}) y #1482 (-640 kg)`);
+    pon('[data-fugas="faltantes-monto"]', pesos(merma));
+    pon('[data-fugas="total"]', pesos(680000 + merma + monto));
+    if (descarga) {
+      pon('[data-ruta="viaje-n"]', 'En viaje (4)'); pon('[data-ruta="viaje"]', 'C-01 · C-02 · C-05 · C-08');
+      pon('[data-ruta="descarga-n"]', 'En descarga (3)'); pon('[data-ruta="descarga"]', 'C-04 · C-06 · C-07');
+    }
+  }
+  if (pagina.startsWith('panel_')) pintarPanel();
+
+  if (pagina === 'detalle_de_viaje_1484') {
+    const pon = (id, v) => { $('#d-' + id).textContent = v; }, est = estado1484();
+    const comision = Math.round(importe1484 * .16 / 100) * 100, directo = importe1484 - 444000 - 18000 - comision, neto = directo - 190000;
+    const pct = n => `${pesos(n)} (${Math.round(n / importe1484 * 100)}%)`;
+    pon('estado', est); $('#d-estado').className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-sm text-label-sm ' + CHIP[est];
+    pon('rotulo', descarga ? 'Facturado' : 'Estimado con peso de origen');
+    pon('importe', pesos(importe1484)); pon('comision', '-' + pesos(comision)); pon('directo', pct(directo)); pon('neto', pct(neto));
+    $('#d-liquidar').hidden = !descarga || est === 'Liquidado';
+    pon('llegada', descarga ? 'Acopio El Ceibal (24/06)' : 'Acopio El Ceibal (en camino)');
+    pon('destino', descarga ? nf(descarga.destino, 2) + ' t' : '—'); pon('dif', descarga ? kilos(descarga.kg) : '—');
+    $('#d-caja').className = 'p-2.5 rounded ' + (!descarga ? 'bg-dark-surface-subtle' : faltante ? 'bg-status-red-bg text-status-red' : descarga.kg > TOLERANCIA ? 'bg-status-amber-bg text-status-amber' : 'bg-status-green-bg text-status-green');
+    const conEjemplo = descarga?.destino === 30.16;     // el ticket dibujado solo vale para ese peso
+    $('#d-ticket').hidden = !conEjemplo; $('#d-ticket-n').hidden = !conEjemplo; $('#d-ticket-nota').hidden = conEjemplo;
+    pon('ticket-nota', !descarga ? 'Todavía no hay ticket: el camión está en viaje.' : descarga.foto ? `El chofer adjuntó la foto ${descarga.foto}. En esta demostración la imagen no se guarda.` : 'El chofer confirmó la descarga sin adjuntar la foto del ticket.');
+    if (faltante) pon('carta', `La carta de porte dice 30,20 t y la balanza de destino ${nf(descarga.destino, 2)} t: faltan ${nf(-descarga.kg)} kg.`);
+  }
+
+  // Si el chofer carga algo en otra pestaña del mismo navegador, la oficina se actualiza sola.
+  if (!esChofer) addEventListener('storage', e => {
+    if (!['viajes', 'gasoil', 'descargas', 'cobros', 'emitidas'].some(k => e.key === PRE + k) || $('dialog[open]')) return;
+    let ult = null;
+    try { ult = JSON.parse(e.newValue)?.pop(); } catch { /* sin detalle */ }
+    if (ult && !ult.enCola && e.key === PRE + 'descargas') avisarLuego(`El chofer descargó el viaje #1484: ${kilos(ult.kg)}`);
+    else if (ult?.delChofer && !ult.enCola) avisarLuego(`El chofer cargó el viaje #${ult.n}`);
+    else if (ult && !ult.enCola && e.key === PRE + 'gasoil') avisarLuego(`El chofer cargó ${nf(ult.litros)} L de gasoil`);
+    location.reload();
+  });
 
   // ---------- acciones de los botones ----------
   const acciones = {
@@ -195,7 +271,19 @@
       $('#viajes-tbody').prepend(tr);
     });
     $('#viajes-titulo').textContent = `${184 + viajesNuevos().length} viajes del 1 al 24 de junio`;
-    prepararFilas(); filtrarViajes();
+    actualizarEstados(); prepararFilas(); filtrarViajes();
+  }
+  function actualizarEstados() {
+    const fila = n => $$('#viajes-tbody tr').find(r => r.cells[0].textContent.trim() === String(n));
+    const estado = (tr, est) => { tr.dataset.estado = est; const s = $('span', tr.cells[10]); s.textContent = est; s.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-sm text-label-sm ' + CHIP[est]; };
+    const tr = fila(1484);
+    tr.cells[7].textContent = descarga ? nf(descarga.destino, 2) : '—';
+    tr.cells[8].textContent = descarga ? kilos(descarga.kg) : '—';
+    tr.cells[8].classList.toggle('text-status-red', faltante); tr.cells[8].classList.toggle('text-dark-on-surface-muted', !faltante);
+    tr.cells[9].textContent = pesos(importe1484);
+    tr.className = faltante ? 'bg-status-red-bg/40 hover:bg-status-red-bg/60' : 'hover:bg-dark-surface';
+    estado(tr, estado1484());
+    [1482, 1483].filter(n => liquidados().has(n)).forEach(n => estado(fila(n), 'Liquidado'));
   }
   function prepararFilas() {
     $$('#viajes-tbody tr').forEach(tr => {
@@ -282,7 +370,7 @@
     'Ingenio Norte': { razon: 'Ingenio Norte S.A.', tarifa: 9000, concepto: 'Flete de caña a ingenio', plazo: 15, vence: { 1: '30/06', 2: '09/07' }, viajes: {
       1: lote(42, [1, 15], 1303, 1413, [{ n: 1414, dia: 15, t: 28 }, { n: 1407, dia: 14, t: 28.4 }, { n: 1392, dia: 12, t: 27.6 }, { n: 1376, dia: 10, t: 28 }]),
       2: lote(28, [16, 23], 1418, 1478) } },
-    'Acopio El Ceibal': { razon: 'Acopio El Ceibal', tarifa: 32000, concepto: 'Flete de soja a acopio', plazo: 30, vence: { 2: '24/07' }, viajes: { 1: [], 2: [{ n: 1484, dia: 24, t: 30.16 }] } },
+    'Acopio El Ceibal': { razon: 'Acopio El Ceibal', tarifa: 32000, concepto: 'Flete de soja a acopio', plazo: 30, vence: { 2: '24/07' }, viajes: { 1: [], 2: descarga ? [{ n: 1484, dia: 24, t: descarga.destino }] : [] } },
     'Áridos del Valle': { razon: 'Áridos del Valle', tarifa: 8250, concepto: 'Flete de áridos', plazo: 30, vence: { 2: '24/07' }, viajes: { 1: [], 2: [{ n: 1483, dia: 24, t: 29.78 }] } },
     'Cereales Don Luis': { razon: 'Cereales Don Luis', tarifa: 32000, concepto: 'Flete de soja a acopio', plazo: 7, vence: { 2: '01/07' }, viajes: { 1: [], 2: [{ n: 1482, dia: 23, t: 29.46 }] } },
   };
@@ -294,7 +382,7 @@
     const cli = $('#liq-cliente').value, per = $('#liq-periodo').value, c = CLIENTES[cli];
     const marcados = new Set($$('#liq-tbody input:checked').map(i => +i.value));
     const sel = c.viajes[per].filter(v => marcados.has(v.n));
-    const t = Math.round(sel.reduce((a, v) => a + v.t, 0) * 100) / 100;
+    const t = Math.round(sel.reduce((a, v) => a + v.t, 0) * 1000) / 1000;
     return { cli, per, c, sel, t, total: Math.round(t * c.tarifa), emi: emitidas()[liqClave()] };
   }
   function pintarLote() {
@@ -315,6 +403,7 @@
     pon('resumen', `${plural(sel.length)} seleccionado${sel.length === 1 ? '' : 's'} · ${nf(t, 2)} t`);
     pon('tarifa', `${pesos(c.tarifa)} / t`);
     pon('pie', todos ? `${sel.length} de ${plural(todos)} del período` : 'No hay viajes de este cliente en el período');
+    if (!todos && cli === 'Acopio El Ceibal' && per === '2') pon('pie', 'El viaje #1484 aparece acá cuando el chofer confirma la descarga');
     pon('archivo', `LIQ-2026-06${per === '1' ? '15' : '24'}.pdf`);
     pon('quincena', `Liquidación de fletes · Quincena ${per}`);
     pon('numero', 'N° ' + (emi ? emi.numero : liqProximo() + ' (borrador)'));
@@ -398,10 +487,9 @@
   function guardarChofer(clave, dato, texto) {
     const cola = sinSenal();
     if (!agregar(clave, { ...dato, fecha: HOY, ...(cola && { enCola: true }) })) return;
-    avisarLuego(cola ? `${texto}. Se envía cuando vuelva la señal.` : texto);
+    avisarLuego(cola ? `${texto}. Se envía cuando vuelva la señal.` : `${texto}. Ya se ve en la oficina.`);
     location.href = cola ? '../chofer_sin_se_al/code.html' : '../chofer_inicio/code.html';
   }
-  const ORIGEN = 30.20, TOLERANCIA = 150;
   function diferencia() {
     const destino = toneladas($('#input-destino').value), kg = Math.round((destino - ORIGEN) * 1000);
     let color = 'green', icono = 'check_circle', titulo = 'Diferencia dentro de tolerancia', sub = 'Merma normal de balanza', valor = (kg > 0 ? '+' : '') + nf(kg) + ' kg', error;
