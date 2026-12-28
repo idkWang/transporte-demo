@@ -2,7 +2,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
-  <title>Combustible — Transporte El Quebracho</title>
+  <title>Combustible — Transporte Arellano</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -15,7 +15,7 @@ globalThis.tailwind.config = {
         'on-primary': '#00174B',
         'primary-container': '#2563EB',
         'on-primary-container': '#FFFFFF',
-        'primary-tint': '#172240',
+        'primary-tint': '#16284D',
         'on-primary-tint': '#DBE1FF',
         'status-red': '#F87171',
         'status-red-bg': '#3B1219',
@@ -23,14 +23,14 @@ globalThis.tailwind.config = {
         'status-amber-bg': '#36250B',
         'status-green': '#34D399',
         'status-green-bg': '#0D3326',
-        'gasoil-series': '#7C8BA1',
-        'dark-surface': '#11131B',
-        'dark-surface-card': '#191B23',
-        'dark-surface-subtle': '#282A32',
-        'dark-on-surface': '#E1E2ED',
-        'dark-on-surface-muted': '#A7AABB',
-        'dark-outline': '#32343D',
-        'dark-outline-strong': '#434655',
+        'gasoil-series': '#FF9F43',
+        'dark-surface': '#0B1220',
+        'dark-surface-card': '#141D2E',
+        'dark-surface-subtle': '#1F2B41',
+        'dark-on-surface': '#EDF2FA',
+        'dark-on-surface-muted': '#A8B5CB',
+        'dark-outline': '#2A3850',
+        'dark-outline-strong': '#43546F',
       },
       borderRadius: {
         'sm': '4px',
@@ -90,58 +90,57 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Reddit+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&amp;family=Reddit+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     [hidden] { display: none !important; }
   </style>
-  <link rel="stylesheet" href="../compartido/demo.css?v=2">
+  <link rel="stylesheet" href="../compartido/demo.css?v=3">
+  <link rel="stylesheet" href="../compartido/tema.css?v=3">
+  <link rel="icon" href="../compartido/marca.svg">
 </head>
-<body data-pagina="combustible" class="bg-dark-surface text-dark-on-surface font-body antialiased">
+<body data-tema="gasoil" data-pagina="combustible" class="bg-dark-surface text-dark-on-surface font-body antialiased">
   <div class="min-h-screen flex">
     <aside class="w-[236px] shrink-0 bg-dark-surface-card border-r border-dark-outline flex flex-col justify-between min-h-screen">
       <div>
         <div class="px-5 h-16 border-b border-dark-outline flex items-center gap-3">
-          <div class="w-8 h-8 rounded bg-primary-container text-on-primary-container flex items-center justify-center font-headline font-bold text-body-md">EQ</div>
-          <div class="leading-tight">
-            <div class="font-headline text-title-md text-dark-on-surface">El Quebracho</div>
-            <div class="text-label-sm text-dark-on-surface-muted font-normal">Gestión de Cargas</div>
-          </div>
+          <div class="marca-logo"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M15.5 5h9L38 36H28.5L20 13 11.5 36H2z" fill="currentColor"/><path class="linea" d="M20 17v4M20 24.500v4.500M20 32.500v3.500" stroke-width="3" fill="none"/></svg></div>
+          <div class="marca-nombre"><span>Transporte</span><strong>Arellano</strong></div>
         </div>
         <nav class="p-3 flex flex-col gap-5" aria-label="Menú principal">
           <div>
-            <div class="px-3 mb-1.5 text-label-sm uppercase tracking-wider text-dark-on-surface-muted">Operación</div>
+            <div class="px-3 mb-1.5 text-label-sm text-dark-on-surface-muted">Operación</div>
             <div class="flex flex-col gap-0.5">
-              <a href="../panel_escritorio/code.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface hover:bg-dark-surface-subtle text-body-md font-medium">
+              <a href="../panel_escritorio/code.html" data-tema="marca" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface hover:bg-dark-surface-subtle text-body-md font-medium">
                 <span class="material-symbols-outlined text-[18px] text-dark-on-surface-muted">dashboard</span><span>Panel</span>
               </a>
-              <a href="../viajes/code.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface hover:bg-dark-surface-subtle text-body-md font-medium">
+              <a href="../viajes/code.html" data-tema="ruta" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface hover:bg-dark-surface-subtle text-body-md font-medium">
                 <span class="material-symbols-outlined text-[18px] text-dark-on-surface-muted">route</span><span>Viajes</span>
               </a>
-              <a href="../zafra/code.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface hover:bg-dark-surface-subtle text-body-md font-medium">
+              <a href="../zafra/code.html" data-tema="ruta" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface hover:bg-dark-surface-subtle text-body-md font-medium">
                 <span class="material-symbols-outlined text-[18px] text-dark-on-surface-muted">agriculture</span><span>Zafra</span>
               </a>
             </div>
           </div>
           <div>
-            <div class="px-3 mb-1.5 text-label-sm uppercase tracking-wider text-dark-on-surface-muted">Recursos</div>
+            <div class="px-3 mb-1.5 text-label-sm text-dark-on-surface-muted">Recursos</div>
             <div class="flex flex-col gap-0.5">
-              <a href="../combustible/code.html" class="flex items-center gap-2.5 px-3 py-2 rounded bg-primary-container text-on-primary-container text-label-lg">
+              <a href="../combustible/code.html" data-tema="gasoil" class="flex items-center gap-2.5 px-3 py-2 rounded bg-primary-container text-on-primary-container text-label-lg">
                 <span class="material-symbols-outlined text-[18px]">local_gas_station</span><span>Combustible</span>
               </a>
-              <a href="../flota/code.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface hover:bg-dark-surface-subtle text-body-md font-medium">
+              <a href="../flota/code.html" data-tema="flota" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface hover:bg-dark-surface-subtle text-body-md font-medium">
                 <span class="material-symbols-outlined text-[18px] text-dark-on-surface-muted">local_shipping</span><span>Flota</span>
               </a>
             </div>
           </div>
           <div>
-            <div class="px-3 mb-1.5 text-label-sm uppercase tracking-wider text-dark-on-surface-muted">Administración</div>
+            <div class="px-3 mb-1.5 text-label-sm text-dark-on-surface-muted">Administración</div>
             <div class="flex flex-col gap-0.5">
-              <a href="../cobranzas/code.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface hover:bg-dark-surface-subtle text-body-md font-medium">
+              <a href="../cobranzas/code.html" data-tema="plata" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface hover:bg-dark-surface-subtle text-body-md font-medium">
                 <span class="material-symbols-outlined text-[18px] text-dark-on-surface-muted">payments</span><span>Cobranzas</span>
               </a>
-              <a href="../liquidaci_n/code.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface hover:bg-dark-surface-subtle text-body-md font-medium">
+              <a href="../liquidaci_n/code.html" data-tema="plata" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface hover:bg-dark-surface-subtle text-body-md font-medium">
                 <span class="material-symbols-outlined text-[18px] text-dark-on-surface-muted">description</span><span>Liquidación</span>
               </a>
             </div>
@@ -172,13 +171,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <span class="font-mono text-body-sm font-semibold text-dark-on-surface">9.301 L · $18,6 M en junio</span>
       </header>
 
-      <main class="p-7 flex flex-col gap-6 max-w-[1160px]">
+      <main class="p-7 flex flex-col gap-6">
         <!-- Fila 1: Consumo por camión + Alerta C-03 y Cisterna -->
         <div class="grid grid-cols-12 gap-5">
-          <section class="col-span-7 bg-dark-surface-card border border-dark-outline rounded p-5">
-            <div class="flex items-center justify-between mb-4">
+          <section class="bloque col-span-7 bg-dark-surface-card border border-dark-outline rounded p-5" data-tema="gasoil">
+            <div class="cabecera flex items-center justify-between mb-4">
               <div>
-                <h2 class="font-headline text-headline-md text-dark-on-surface">Consumo por camión (L/100 km)</h2>
+                <h2 class="font-headline text-headline-md text-dark-on-surface"><span class="material-symbols-outlined" aria-hidden="true">speed</span><span class="titulo">Consumo por camión (L/100 km)</span></h2>
                 <p class="text-body-sm text-dark-on-surface-muted">Comparado contra su valor habitual</p>
               </div>
               <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm bg-status-amber-bg text-status-amber text-label-sm">
@@ -189,7 +188,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <table class="w-full text-body-sm">
               <thead>
-                <tr class="border-b border-dark-outline text-label-sm uppercase tracking-wider text-dark-on-surface-muted">
+                <tr class="border-b border-dark-outline text-label-sm text-dark-on-surface-muted">
                   <th class="py-2 text-left">Camión</th>
                   <th class="py-2 text-right">Habitual</th>
                   <th class="py-2 text-right">Actual (L/100 km)</th>
@@ -211,25 +210,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <div class="col-span-5 flex flex-col gap-5">
             <!-- Evolución del camión desviado C-03 -->
-            <section class="bg-dark-surface-card border border-dark-outline rounded p-5">
-              <h2 class="font-headline text-title-md text-dark-on-surface">Evolución de C-03 (últimas 5 cargas)</h2>
-              <p class="text-body-sm text-dark-on-surface-muted mb-3">Suba sostenida desde el 10/06 · +340 L ($680.000/mes)</p>
+            <section class="bloque bg-dark-surface-card border border-dark-outline rounded p-5" data-tema="alerta">
+              <div class="cabecera"><h2 class="font-headline text-title-md text-dark-on-surface"><span class="material-symbols-outlined" aria-hidden="true">trending_up</span><span class="titulo">Evolución de C-03 (últimas 5 cargas)</span></h2>
+              <p class="text-body-sm text-dark-on-surface-muted">Suba sostenida desde el 10/06 · +340 L ($680.000/mes)</p></div>
               <svg viewBox="0 0 360 125" class="w-full h-auto" role="img" aria-label="Evolución de consumo de C-03 en litros cada 100 km">
                 <line x1="32" y1="80" x2="345" y2="80" stroke="#34D399" stroke-dasharray="4 3" stroke-width="1.5"></line>
                 <text x="345" y="75" text-anchor="end" font-size="10" fill="#34D399" font-family="Source Code Pro">Habitual 37</text>
                 <polyline fill="none" stroke="#FBBF24" stroke-width="2.5" points="48,78 118,74 188,52 258,34 328,25"></polyline>
-                <circle cx="48" cy="78" r="3.5" fill="#FBBF24"></circle><text x="48" y="96" text-anchor="middle" font-size="10" fill="#A7AABB">04/06</text>
-                <circle cx="118" cy="74" r="3.5" fill="#FBBF24"></circle><text x="118" y="96" text-anchor="middle" font-size="10" fill="#A7AABB">10/06</text>
-                <circle cx="188" cy="52" r="3.5" fill="#FBBF24"></circle><text x="188" y="96" text-anchor="middle" font-size="10" fill="#A7AABB">15/06</text>
-                <circle cx="258" cy="34" r="3.5" fill="#FBBF24"></circle><text x="258" y="96" text-anchor="middle" font-size="10" fill="#A7AABB">20/06</text>
-                <circle cx="328" cy="25" r="4" fill="#FBBF24"></circle><text x="328" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#FBBF24" font-family="Source Code Pro">47</text><text x="328" y="96" text-anchor="middle" font-size="10" fill="#A7AABB">24/06</text>
+                <circle cx="48" cy="78" r="3.5" fill="#FBBF24"></circle><text x="48" y="96" text-anchor="middle" font-size="10" fill="#A8B5CB">04/06</text>
+                <circle cx="118" cy="74" r="3.5" fill="#FBBF24"></circle><text x="118" y="96" text-anchor="middle" font-size="10" fill="#A8B5CB">10/06</text>
+                <circle cx="188" cy="52" r="3.5" fill="#FBBF24"></circle><text x="188" y="96" text-anchor="middle" font-size="10" fill="#A8B5CB">15/06</text>
+                <circle cx="258" cy="34" r="3.5" fill="#FBBF24"></circle><text x="258" y="96" text-anchor="middle" font-size="10" fill="#A8B5CB">20/06</text>
+                <circle cx="328" cy="25" r="4" fill="#FBBF24"></circle><text x="328" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#FBBF24" font-family="Source Code Pro">47</text><text x="328" y="96" text-anchor="middle" font-size="10" fill="#A8B5CB">24/06</text>
               </svg>
             </section>
 
             <!-- Stock de cisterna propia -->
-            <section class="bg-status-amber-bg border border-status-amber/30 rounded p-5">
-              <div class="flex items-center justify-between">
-                <h2 class="font-headline text-title-md text-dark-on-surface">Cisterna propia</h2>
+            <section class="bloque bg-status-amber-bg border border-status-amber/30 rounded p-5" data-tema="gasoil">
+              <div class="cabecera flex items-center justify-between">
+                <h2 class="font-headline text-title-md text-dark-on-surface"><span class="material-symbols-outlined" aria-hidden="true">propane_tank</span><span class="titulo">Cisterna propia</span></h2>
                 <span class="inline-flex items-center gap-1 text-label-sm font-semibold text-status-amber">
                   <span class="material-symbols-outlined text-[15px]">warning</span>
                   <span>Stock bajo (22%)</span>
@@ -248,13 +247,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <!-- Fila 2: Últimas cargas con foto del ticket -->
-        <section class="bg-dark-surface-card border border-dark-outline rounded p-5">
-          <h2 class="font-headline text-headline-md text-dark-on-surface mb-4">Últimas cargas registradas (tanque lleno)</h2>
+        <section class="bloque bg-dark-surface-card border border-dark-outline rounded p-5" data-tema="ruta">
+          <div class="cabecera"><h2 class="font-headline text-headline-md text-dark-on-surface"><span class="material-symbols-outlined" aria-hidden="true">local_gas_station</span><span class="titulo">Últimas cargas registradas (tanque lleno)</span></h2></div>
           <div class="grid grid-cols-12 gap-5 items-start">
             <div class="col-span-8">
               <table class="w-full text-body-sm">
                 <thead>
-                  <tr class="border-b border-dark-outline text-label-sm uppercase tracking-wider text-dark-on-surface-muted">
+                  <tr class="border-b border-dark-outline text-label-sm text-dark-on-surface-muted">
                     <th class="py-2 text-left">Fecha</th>
                     <th class="py-2 text-left">Camión</th>
                     <th class="py-2 text-left">Lugar</th>
@@ -300,5 +299,5 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </main>
     </div>
   </div>
-  <script src="../compartido/demo.js?v=2"></script>
+  <script src="../compartido/demo.js?v=3"></script>
 </body></html>

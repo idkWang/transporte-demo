@@ -1,0 +1,130 @@
+/* Identidad Transporte Arellano.
+   Cada tema tiene un color y se repite en todo el sistema: ruta, plata, gasoil, flota y alerta.
+   Para usar los colores reales de la empresa, cambiar --marca y --marca-2. */
+:root { --marca: #618BFF; --marca-2: #FFC533; --fondo: #0B1220; --chapa: #141D2E; --filo: #2A3850; --texto: #EDF2FA; --suave: #A8B5CB; }
+[data-tema="marca"] { --t: var(--marca); }
+[data-tema="ruta"] { --t: #6C9DFF; }
+[data-tema="plata"] { --t: #35D6B4; }
+[data-tema="gasoil"] { --t: #FF9F43; }
+[data-tema="flota"] { --t: #B296FF; }
+[data-tema="alerta"] { --t: #FF7B7B; }
+
+/* Fondo y banda reflectiva, como la de los acoplados */
+body[data-tema] { background: radial-gradient(1100px 480px at 78% -120px, color-mix(in srgb, var(--t) 16%, transparent), transparent 70%) no-repeat, var(--fondo); }
+body[data-tema] > div.min-h-screen { background: none; }
+body[data-tema]:not(.modo-sol)::before { content: ""; position: fixed; inset: 0 0 auto; height: 5px; z-index: 70; background: repeating-linear-gradient(90deg, #E5383B 0 44px, #F4F6FA 44px 88px); }
+body[data-tema]:not(.modo-sol) { padding-top: 5px; }
+
+/* Marca */
+.marca-logo { width: 34px; height: 34px; flex: none; color: var(--texto); }
+.marca-logo svg { width: 100%; height: 100%; display: block; }
+.marca-logo .linea { stroke: var(--marca-2); }
+.marca-nombre { display: flex; flex-direction: column; font-family: "Archivo", sans-serif; }
+.marca-nombre span { font-size: 12px; line-height: 14px; color: var(--suave); }
+.marca-nombre strong { font-size: 21px; line-height: 22px; font-weight: 800; font-stretch: 118%; letter-spacing: -.01em; }
+
+/* Menú: cada destino con el color de su tema */
+aside { background: #0F1829 !important; }
+@media (min-width: 1024px) { aside { position: sticky; top: 5px; height: calc(100vh - 5px); min-height: 0 !important; overflow-y: auto; } }
+aside > div:first-child > div:first-child { height: 76px; }
+aside nav a[data-tema] .material-symbols-outlined { color: var(--t); }
+aside nav a[data-tema].bg-primary-container { background: linear-gradient(90deg, color-mix(in srgb, var(--t) 34%, transparent), color-mix(in srgb, var(--t) 10%, transparent)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--t) 45%, transparent); }
+
+/* Encabezado de página */
+aside + div > header { height: 76px; background: linear-gradient(90deg, color-mix(in srgb, var(--t) 14%, var(--chapa)), var(--chapa) 55%); border-bottom-color: color-mix(in srgb, var(--t) 45%, var(--filo)); }
+h1, .titulo { background: linear-gradient(95deg, #FFF 5%, color-mix(in srgb, var(--t) 92%, #FFF)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-stretch: 112%; }
+aside + div > header h1 { font-size: 26px; line-height: 32px; font-weight: 800; }
+
+/* Bloques */
+main > section.border, main .bloque, .kpi { border-radius: 14px; }
+main .bloque { --relleno: 0px; border-color: color-mix(in srgb, var(--t) 32%, var(--filo)); background: var(--chapa); overflow: clip; }
+main .bloque.p-5 { --relleno: 20px; }
+main .bloque.p-6 { --relleno: 24px; }
+main .bloque.p-4 { --relleno: 16px; }
+main .bloque .cabecera { margin: calc(var(--relleno) * -1) calc(var(--relleno) * -1) var(--relleno); padding: 14px max(var(--relleno), 16px); background: linear-gradient(90deg, color-mix(in srgb, var(--t) 24%, var(--chapa)), color-mix(in srgb, var(--t) 5%, var(--chapa)) 75%); border-bottom: 1px solid color-mix(in srgb, var(--t) 32%, var(--filo)); }
+main .bloque .cabecera h2 { display: flex; align-items: center; gap: 10px; }
+main .bloque .cabecera h2 > .material-symbols-outlined { flex: none; width: 32px; height: 32px; border-radius: 9px; font-size: 20px; line-height: 32px !important; text-align: center; background: var(--t); color: #0B1220; }
+main .bloque .cabecera p { margin: 3px 0 0 42px; }
+main .bloque .cabecera.justify-between { flex-wrap: wrap; gap: 10px; }
+@media (min-width: 1024px) { .area-margen .cabecera.justify-between { flex-wrap: nowrap !important; } }
+main .bloque .cabecera button { white-space: nowrap; }
+main thead tr { background: color-mix(in srgb, var(--t) 9%, var(--chapa)); }
+main .bloque:is(.p-5, .p-4) :is(th, td):first-child { padding-left: 10px; }
+main .bloque:is(.p-5, .p-4) :is(th, td):last-child { padding-right: 10px; }
+main > section[aria-label^="Filtros"] { background: color-mix(in srgb, var(--t) 12%, var(--chapa)); border-color: color-mix(in srgb, var(--t) 32%, var(--filo)); }
+main .liq-scroll thead tr { background: #182338; }
+
+/* App del chofer */
+.firma { display: inline-flex; align-items: center; gap: 8px; }
+.firma .marca-logo { width: 22px; height: 22px; }
+body[data-tema].modo-sol { background-image: none; }
+.modo-sol .marca-logo { color: #09090B; }
+
+/* Hoy en la ruta: tres carriles, el ancho sigue a la cantidad de camiones */
+.ruta { display: flex; gap: 12px; }
+.carril { flex: var(--n) 1 0; min-width: 176px; padding: 14px 16px 12px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--t) 38%, var(--filo)); background: color-mix(in srgb, var(--t) 12%, var(--chapa)); }
+.carril:hover, a.kpi:hover { border-color: var(--t); }
+.carril-titulo { display: flex; align-items: center; gap: 8px; color: var(--t); font: 700 15px/20px "Archivo", sans-serif; }
+.carril-titulo .material-symbols-outlined { font-size: 20px; }
+.carril-camiones { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; padding-bottom: 12px; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--marca-2) 75%, transparent) 0 18px, transparent 18px 32px) bottom / 100% 2px no-repeat; }
+.camion { display: inline-flex; align-items: center; gap: 7px; padding: 4px 12px 4px 9px; border-radius: 6px; background: color-mix(in srgb, var(--t) 22%, var(--fondo)); color: var(--texto); font: 700 15px/20px "Archivo", sans-serif; font-variant-numeric: tabular-nums; }
+.camion::before { content: "local_shipping"; font: 400 18px/20px "Material Symbols Outlined"; font-feature-settings: "liga"; color: var(--t); }
+.carril-nota { color: var(--suave); font-size: 13px; }
+
+/* Números del mes */
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.kpi { position: relative; display: flex; flex-direction: column; min-height: 150px; padding: 16px 18px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--t) 38%, var(--filo)); background: linear-gradient(160deg, color-mix(in srgb, var(--t) 24%, var(--chapa)), var(--chapa) 62%); }
+.kpi-rotulo { display: flex; align-items: center; gap: 8px; color: var(--t); font-weight: 600; font-size: 14px; line-height: 20px; }
+.kpi-rotulo .material-symbols-outlined { font-size: 20px; }
+.kpi-valor { margin-top: 6px; font: 800 34px/40px "Archivo", sans-serif; font-stretch: 108%; font-variant-numeric: tabular-nums; letter-spacing: -.01em; white-space: nowrap; }
+.kpi-pie { color: var(--suave); font-size: 13px; line-height: 18px; }
+.chispa { position: absolute; right: 0; bottom: 0; width: 52%; height: 56px; }
+.chispa polygon { fill: color-mix(in srgb, var(--t) 20%, transparent); }
+.chispa polyline { fill: none; stroke: var(--t); stroke-width: 2; }
+.medidor { display: block; height: 8px; margin-top: auto; border-radius: 99px; overflow: hidden; background: color-mix(in srgb, var(--t) 18%, var(--fondo)); }
+.medidor > span { display: block; height: 100%; border-radius: 99px; background: var(--t); }
+
+/* Distribución del panel */
+.tablero { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+.tablero > * { min-width: 0; }
+.area-grafico { display: flex; flex-direction: column; }
+.area-grafico > svg { margin: auto 0; }
+.area-resolver .divide-y { flex: 1; display: flex; flex-direction: column; }
+.area-resolver .divide-y > * { flex: 1; }
+
+@media (min-width: 1024px) {
+  .tablero { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-areas: "r r r r r r r c c c c c" "g g g g g g g m m m m m" "f f f f f f f f f f f f"; }
+  .area-resolver { grid-area: r; } .area-grafico { grid-area: g; } .area-cobros { grid-area: c; } .area-fugas { grid-area: f; } .area-margen { grid-area: m; }
+}
+@media (min-width: 1536px) {
+  aside + div > main { width: 100%; max-width: 1760px; }
+  .tablero { grid-template-areas: "r r r r r r r g g g g g" "f f f f m m m m c c c c"; }
+  [data-pagina="flota"] main, [data-pagina="cobranzas"] main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  [data-pagina="flota"] main > :nth-child(3), [data-pagina="cobranzas"] main > :nth-child(1) { grid-column: 1 / -1; }
+  [data-pagina="flota"] main { grid-template-columns: minmax(0, 4fr) minmax(0, 3fr); }
+  [data-pagina="flota"] td { white-space: nowrap; }
+  [data-pagina="flota"] :is(td, th) { padding-left: 12px; padding-right: 12px; }
+  [data-pagina="cobranzas"] main > :nth-child(3) .grid-cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 1023px) {
+  .ruta { flex-wrap: wrap; }
+  .carril { flex-grow: 1; flex-basis: auto; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+}
+@media (max-width: 767px) {
+  .kpi { min-height: 128px; padding: 14px; }
+  .kpi-valor { font-size: 26px; line-height: 32px; }
+  .carril { flex-basis: 140px; min-width: 0; }
+  .carril:first-child { flex-basis: 100%; }
+  aside + div > header h1 { font-size: 22px; line-height: 28px; }
+}
+/* El panel móvil es una columna angosta aunque se abra en una computadora */
+[data-pagina^="panel_celular"] .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+[data-pagina^="panel_celular"] .kpi { min-height: 128px; padding: 14px; }
+[data-pagina^="panel_celular"] .kpi-valor { font-size: 26px; line-height: 32px; }
+[data-pagina^="panel_celular"] header { top: 5px; }
+
+@media print {
+  body[data-tema]::before { display: none; }
+  .titulo, h1 { -webkit-text-fill-color: currentColor; }
+}

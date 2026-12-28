@@ -1,4 +1,4 @@
-# Transporte El Quebracho · Prototipo
+# Transporte Arellano · Prototipo
 
 Prototipo navegable (solo frontend) de un sistema de gestión para transporte de cargas.
 

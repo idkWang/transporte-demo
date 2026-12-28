@@ -2,7 +2,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
-  <title>Panel (Celular del Dueño) — El Quebracho</title>
+  <title>Panel (Celular del Dueño) — Transporte Arellano</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -15,7 +15,7 @@ globalThis.tailwind.config = {
         'on-primary': '#00174B',
         'primary-container': '#2563EB',
         'on-primary-container': '#FFFFFF',
-        'primary-tint': '#172240',
+        'primary-tint': '#16284D',
         'on-primary-tint': '#DBE1FF',
         'status-red': '#F87171',
         'status-red-bg': '#3B1219',
@@ -23,14 +23,14 @@ globalThis.tailwind.config = {
         'status-amber-bg': '#36250B',
         'status-green': '#34D399',
         'status-green-bg': '#0D3326',
-        'gasoil-series': '#7C8BA1',
-        'dark-surface': '#11131B',
-        'dark-surface-card': '#191B23',
-        'dark-surface-subtle': '#282A32',
-        'dark-on-surface': '#E1E2ED',
-        'dark-on-surface-muted': '#A7AABB',
-        'dark-outline': '#32343D',
-        'dark-outline-strong': '#434655',
+        'gasoil-series': '#FF9F43',
+        'dark-surface': '#0B1220',
+        'dark-surface-card': '#141D2E',
+        'dark-surface-subtle': '#1F2B41',
+        'dark-on-surface': '#EDF2FA',
+        'dark-on-surface-muted': '#A8B5CB',
+        'dark-outline': '#2A3850',
+        'dark-outline-strong': '#43546F',
       },
       borderRadius: {
         'sm': '4px',
@@ -90,20 +90,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Reddit+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&amp;family=Reddit+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     [hidden] { display: none !important; }
   </style>
-  <link rel="stylesheet" href="../compartido/demo.css?v=2">
+  <link rel="stylesheet" href="../compartido/demo.css?v=3">
+  <link rel="stylesheet" href="../compartido/tema.css?v=3">
+  <link rel="icon" href="../compartido/marca.svg">
 </head>
-<body data-pagina="panel_celular_del_due_o" class="bg-dark-surface text-dark-on-surface font-body antialiased">
+<body data-tema="marca" data-pagina="panel_celular_del_due_o" class="bg-dark-surface text-dark-on-surface font-body antialiased">
   <div class="min-h-screen flex flex-col max-w-[390px] mx-auto bg-dark-surface">
     <!-- Topbar móvil del dueño -->
     <header class="bg-dark-surface-card border-b border-dark-outline px-4 h-14 flex items-center justify-between sticky top-0 z-10">
       <div class="flex items-center gap-2.5">
-        <div class="w-7 h-7 rounded bg-primary-container text-on-primary-container flex items-center justify-center font-headline font-bold text-label-sm">EQ</div>
+        <div class="marca-logo"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M15.5 5h9L38 36H28.5L20 13 11.5 36H2z" fill="currentColor"/><path class="linea" d="M20 17v4M20 24.500v4.500M20 32.500v3.500" stroke-width="3" fill="none"/></svg></div>
         <div>
           <div class="font-headline text-title-md leading-tight text-dark-on-surface">Panel del dueño</div>
           <div class="text-label-sm text-dark-on-surface-muted font-normal">1 al 24 de junio</div>
@@ -129,7 +131,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- Cierre del día -->
       <section aria-label="Resumen de hoy" class="bg-primary-tint border border-primary/40 rounded p-3.5 flex flex-col gap-2">
         <div class="flex items-center justify-between text-label-sm">
-          <span class="font-semibold text-on-primary-tint uppercase tracking-wide">Resumen de hoy · 24/06</span>
+          <span class="font-semibold text-on-primary-tint">Resumen de hoy · 24/06</span>
           <span class="font-mono text-primary font-semibold">8 camiones</span>
         </div>
         <div class="grid grid-cols-3 gap-2 text-center pt-1">
@@ -149,39 +151,37 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
 
       <!-- KPIs 2x2 -->
-      <section aria-label="Resumen del mes" class="grid grid-cols-2 gap-3">
-        <div class="bg-dark-surface-card border border-dark-outline rounded p-3.5">
-          <div class="text-label-sm text-dark-on-surface-muted uppercase">Facturado</div>
-          <div class="mt-1 font-display text-display-lg-mobile tabular-nums text-dark-on-surface" data-design-text-token="display-lg-mobile">$54,3 M</div>
-          <div class="mt-1 text-body-sm text-dark-on-surface-muted tabular-nums">184 viajes</div>
-        </div>
-
-        <div class="bg-dark-surface-card border border-dark-outline rounded p-3.5">
-          <div class="text-label-sm text-dark-on-surface-muted uppercase">Gasoil</div>
-          <div class="mt-1 font-display text-display-lg-mobile tabular-nums text-dark-on-surface" data-design-text-token="display-lg-mobile">$18,6 M</div>
-          <div class="mt-1 text-body-sm text-dark-on-surface-muted tabular-nums">9.301 L</div>
-        </div>
-
-        <a href="../cobranzas/code.html" class="bg-dark-surface-card border border-dark-outline rounded p-3.5">
-          <div class="text-label-sm text-dark-on-surface-muted uppercase">Por cobrar</div>
-          <div data-kpi="porcobrar" class="mt-2 font-display text-display-lg-mobile tabular-nums text-dark-on-surface" data-design-text-token="display-lg-mobile">$59,7 M</div>
-          <div class="mt-1 text-body-sm text-primary font-semibold">5 clientes</div>
-        </a>
-
-        <a href="../cobranzas/code.html" class="bg-status-red-bg border border-status-red/30 rounded p-3.5">
-          <div class="flex items-center justify-between">
-            <span class="text-label-sm text-status-red uppercase">Vencido</span>
-            <span class="material-symbols-outlined text-[15px] text-status-red">error</span>
+      <section aria-label="Resumen del mes" class="kpis">
+          <div class="kpi" data-tema="ruta">
+            <span class="kpi-rotulo"><span class="material-symbols-outlined" aria-hidden="true">trending_up</span>Facturado</span>
+            <strong class="kpi-valor">$54,3 M</strong>
+            <span class="kpi-pie">184 viajes</span>
+            <svg class="chispa" viewBox="0 0 200 44" preserveAspectRatio="none" aria-hidden="true"><polygon points="4,44 4.0,32.7 42.4,35.0 80.8,28.1 119.2,13.7 157.6,6.0 196.0,12.3 196,44"/><polyline points="4.0,32.7 42.4,35.0 80.8,28.1 119.2,13.7 157.6,6.0 196.0,12.3" vector-effect="non-scaling-stroke"/></svg>
           </div>
-          <div data-kpi="vencido" class="mt-2 font-display text-display-lg-mobile tabular-nums text-status-red" data-design-text-token="display-lg-mobile">$8,8 M</div>
-          <div class="mt-1 text-body-sm text-status-red font-medium"><span data-atrasadas>3</span> con atraso</div>
-        </a>
-      </section>
+          <div class="kpi" data-tema="gasoil">
+            <span class="kpi-rotulo"><span class="material-symbols-outlined" aria-hidden="true">local_gas_station</span>Gasoil</span>
+            <strong class="kpi-valor">$18,6 M</strong>
+            <span class="kpi-pie">9.301 litros</span>
+            <svg class="chispa" viewBox="0 0 200 44" preserveAspectRatio="none" aria-hidden="true"><polygon points="4,44 4.0,32.5 42.4,33.9 80.8,27.8 119.2,13.5 157.6,6.0 196.0,12.4 196,44"/><polyline points="4.0,32.5 42.4,33.9 80.8,27.8 119.2,13.5 157.6,6.0 196.0,12.4" vector-effect="non-scaling-stroke"/></svg>
+          </div>
+          <a href="../cobranzas/code.html" class="kpi" data-tema="plata">
+            <span class="kpi-rotulo"><span class="material-symbols-outlined" aria-hidden="true">account_balance_wallet</span>Por cobrar</span>
+            <strong class="kpi-valor" data-kpi="porcobrar">$59,7 M</strong>
+            <span class="kpi-pie">5 clientes</span>
+            <span class="medidor"><span data-barra="aldia" style="width:85%"></span></span>
+          </a>
+          <a href="../cobranzas/code.html" class="kpi" data-tema="alerta">
+            <span class="kpi-rotulo"><span class="material-symbols-outlined" aria-hidden="true">error</span>Vencido</span>
+            <strong class="kpi-valor" data-kpi="vencido">$8,8 M</strong>
+            <span class="kpi-pie"><span data-atrasadas>3</span> empresas con atraso</span>
+            <span class="medidor"><span data-barra="vencido" style="width:15%"></span></span>
+          </a>
+        </section>
 
       <!-- Para resolver hoy -->
-      <section class="bg-dark-surface-card border border-dark-outline rounded p-4">
-        <div class="flex items-center justify-between mb-2.5">
-          <h2 class="font-headline text-headline-lg-mobile text-dark-on-surface" data-design-text-token="headline-lg-mobile">Para resolver hoy</h2>
+      <section class="bloque bg-dark-surface-card border border-dark-outline rounded p-4" data-tema="alerta">
+        <div class="cabecera flex items-center justify-between mb-2.5">
+          <h2 class="font-headline text-headline-lg-mobile text-dark-on-surface" data-design-text-token="headline-lg-mobile"><span class="material-symbols-outlined" aria-hidden="true">notification_important</span><span class="titulo">Para resolver hoy</span></h2>
           <span data-pendientes class="font-mono text-label-sm text-dark-on-surface-muted">7</span>
         </div>
 
@@ -266,8 +266,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
 
       <!-- Cobros próximos -->
-      <section class="bg-dark-surface-card border border-dark-outline rounded p-4">
-        <h2 class="font-headline text-title-md text-dark-on-surface mb-2">Cobros próximos</h2>
+      <section class="bloque bg-dark-surface-card border border-dark-outline rounded p-4" data-tema="plata">
+        <div class="cabecera"><h2 class="font-headline text-title-md text-dark-on-surface"><span class="material-symbols-outlined" aria-hidden="true">calendar_month</span><span class="titulo">Cobros próximos</span></h2></div>
         <div class="divide-y divide-dark-outline text-body-sm">
           <div class="py-2 flex items-center justify-between">
             <span>24 al 30 jun</span>
@@ -289,8 +289,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
 
       <!-- Facturado vs Gasoil resumido -->
-      <section class="bg-dark-surface-card border border-dark-outline rounded p-4">
-        <h2 class="font-headline text-title-md text-dark-on-surface mb-3">Facturado / Gasoil por mes ($ M)</h2>
+      <section class="bloque bg-dark-surface-card border border-dark-outline rounded p-4" data-tema="ruta">
+        <div class="cabecera"><h2 class="font-headline text-title-md text-dark-on-surface"><span class="material-symbols-outlined" aria-hidden="true">monitoring</span><span class="titulo">Facturado / Gasoil por mes ($ M)</span></h2></div>
         <div class="flex flex-col gap-2 text-body-sm">
           <div class="flex items-center justify-between">
             <span class="w-12 font-medium">May</span>
@@ -310,5 +310,5 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
     </main>
   </div>
-  <script src="../compartido/demo.js?v=2"></script>
+  <script src="../compartido/demo.js?v=3"></script>
 </body></html>

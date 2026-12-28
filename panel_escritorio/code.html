@@ -2,7 +2,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
-  <title>Panel — Transporte El Quebracho</title>
+  <title>Panel — Transporte Arellano</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -15,7 +15,7 @@ globalThis.tailwind.config = {
         'on-primary': '#00174B',
         'primary-container': '#2563EB',
         'on-primary-container': '#FFFFFF',
-        'primary-tint': '#172240',
+        'primary-tint': '#16284D',
         'on-primary-tint': '#DBE1FF',
         'status-red': '#F87171',
         'status-red-bg': '#3B1219',
@@ -23,14 +23,14 @@ globalThis.tailwind.config = {
         'status-amber-bg': '#36250B',
         'status-green': '#34D399',
         'status-green-bg': '#0D3326',
-        'gasoil-series': '#7C8BA1',
-        'dark-surface': '#11131B',
-        'dark-surface-card': '#191B23',
-        'dark-surface-subtle': '#282A32',
-        'dark-on-surface': '#E1E2ED',
-        'dark-on-surface-muted': '#A7AABB',
-        'dark-outline': '#32343D',
-        'dark-outline-strong': '#434655',
+        'gasoil-series': '#FF9F43',
+        'dark-surface': '#0B1220',
+        'dark-surface-card': '#141D2E',
+        'dark-surface-subtle': '#1F2B41',
+        'dark-on-surface': '#EDF2FA',
+        'dark-on-surface-muted': '#A8B5CB',
+        'dark-outline': '#2A3850',
+        'dark-outline-strong': '#43546F',
       },
       borderRadius: {
         'sm': '4px',
@@ -90,40 +90,39 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Reddit+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&amp;family=Reddit+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     [hidden] { display: none !important; }
   </style>
-  <link rel="stylesheet" href="../compartido/demo.css?v=2">
+  <link rel="stylesheet" href="../compartido/demo.css?v=3">
+  <link rel="stylesheet" href="../compartido/tema.css?v=3">
+  <link rel="icon" href="../compartido/marca.svg">
 </head>
-<body data-pagina="panel_escritorio" class="bg-dark-surface text-dark-on-surface font-body antialiased">
+<body data-tema="marca" data-pagina="panel_escritorio" class="bg-dark-surface text-dark-on-surface font-body antialiased">
   <div class="min-h-screen flex">
     <!-- Barra lateral fija compartida -->
     <aside class="w-[236px] shrink-0 bg-dark-surface-card border-r border-dark-outline flex flex-col justify-between min-h-screen">
       <div>
         <div class="px-5 h-16 border-b border-dark-outline flex items-center gap-3">
-          <div class="w-8 h-8 rounded bg-primary-container text-on-primary-container flex items-center justify-center font-headline font-bold text-body-md">EQ</div>
-          <div class="leading-tight">
-            <div class="font-headline text-title-md text-dark-on-surface">El Quebracho</div>
-            <div class="text-label-sm text-dark-on-surface-muted font-normal">Gestión de Cargas</div>
-          </div>
+          <div class="marca-logo"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M15.5 5h9L38 36H28.5L20 13 11.5 36H2z" fill="currentColor"/><path class="linea" d="M20 17v4M20 24.500v4.500M20 32.500v3.500" stroke-width="3" fill="none"/></svg></div>
+          <div class="marca-nombre"><span>Transporte</span><strong>Arellano</strong></div>
         </div>
 
         <nav class="p-3 flex flex-col gap-5" aria-label="Menú principal">
           <div>
-            <div class="px-3 mb-1.5 text-label-sm uppercase tracking-wider text-dark-on-surface-muted">Operación</div>
+            <div class="px-3 mb-1.5 text-label-sm text-dark-on-surface-muted">Operación</div>
             <div class="flex flex-col gap-0.5">
-              <a href="../panel_escritorio/code.html" class="flex items-center gap-2.5 px-3 py-2 rounded bg-primary-container text-on-primary-container text-label-lg">
+              <a href="../panel_escritorio/code.html" data-tema="marca" class="flex items-center gap-2.5 px-3 py-2 rounded bg-primary-container text-on-primary-container text-label-lg">
                 <span class="material-symbols-outlined text-[18px]">dashboard</span>
                 <span data-design-text-token="label-lg">Panel</span>
               </a>
-              <a href="../viajes/code.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface hover:bg-dark-surface-subtle text-body-md font-medium">
+              <a href="../viajes/code.html" data-tema="ruta" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface hover:bg-dark-surface-subtle text-body-md font-medium">
                 <span class="material-symbols-outlined text-[18px] text-dark-on-surface-muted">route</span>
                 <span data-design-text-token="body-md">Viajes</span>
               </a>
-              <a href="../zafra/code.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface hover:bg-dark-surface-subtle text-body-md font-medium">
+              <a href="../zafra/code.html" data-tema="ruta" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface hover:bg-dark-surface-subtle text-body-md font-medium">
                 <span class="material-symbols-outlined text-[18px] text-dark-on-surface-muted">agriculture</span>
                 <span data-design-text-token="body-md">Zafra</span>
               </a>
@@ -131,13 +130,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <div>
-            <div class="px-3 mb-1.5 text-label-sm uppercase tracking-wider text-dark-on-surface-muted">Recursos</div>
+            <div class="px-3 mb-1.5 text-label-sm text-dark-on-surface-muted">Recursos</div>
             <div class="flex flex-col gap-0.5">
-              <a href="../combustible/code.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface hover:bg-dark-surface-subtle text-body-md font-medium">
+              <a href="../combustible/code.html" data-tema="gasoil" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface hover:bg-dark-surface-subtle text-body-md font-medium">
                 <span class="material-symbols-outlined text-[18px] text-dark-on-surface-muted">local_gas_station</span>
                 <span data-design-text-token="body-md">Combustible</span>
               </a>
-              <a href="../flota/code.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface hover:bg-dark-surface-subtle text-body-md font-medium">
+              <a href="../flota/code.html" data-tema="flota" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface hover:bg-dark-surface-subtle text-body-md font-medium">
                 <span class="material-symbols-outlined text-[18px] text-dark-on-surface-muted">local_shipping</span>
                 <span data-design-text-token="body-md">Flota</span>
               </a>
@@ -145,13 +144,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <div>
-            <div class="px-3 mb-1.5 text-label-sm uppercase tracking-wider text-dark-on-surface-muted">Administración</div>
+            <div class="px-3 mb-1.5 text-label-sm text-dark-on-surface-muted">Administración</div>
             <div class="flex flex-col gap-0.5">
-              <a href="../cobranzas/code.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface hover:bg-dark-surface-subtle text-body-md font-medium">
+              <a href="../cobranzas/code.html" data-tema="plata" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface hover:bg-dark-surface-subtle text-body-md font-medium">
                 <span class="material-symbols-outlined text-[18px] text-dark-on-surface-muted">payments</span>
                 <span data-design-text-token="body-md">Cobranzas</span>
               </a>
-              <a href="../liquidaci_n/code.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface hover:bg-dark-surface-subtle text-body-md font-medium">
+              <a href="../liquidaci_n/code.html" data-tema="plata" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface hover:bg-dark-surface-subtle text-body-md font-medium">
                 <span class="material-symbols-outlined text-[18px] text-dark-on-surface-muted">description</span>
                 <span data-design-text-token="body-md">Liquidación</span>
               </a>
@@ -196,65 +195,54 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </header>
 
-      <main class="p-7 flex flex-col gap-6 max-w-[1160px]">
-        <!-- Estado vivo de la flota -->
-        <section aria-label="Hoy en la ruta" class="bg-dark-surface-card border border-dark-outline rounded px-5 py-3 flex items-center justify-between gap-4">
-          <div class="flex items-center gap-2 shrink-0">
-            <span class="w-2 h-2 rounded-full bg-status-green"></span>
-            <span class="font-headline text-title-md text-dark-on-surface">Hoy en la ruta</span>
-            <span class="text-body-sm text-dark-on-surface-muted">(8 camiones)</span>
-          </div>
-          <div class="flex items-center gap-4 flex-wrap text-label-sm">
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-primary-tint text-on-primary-tint">
-              <span class="font-semibold"><span data-ruta="viaje-n">En viaje (5)</span>:</span>
-              <span data-ruta="viaje" class="font-mono">C-01 · C-02 · C-05 · C-06 · C-08</span>
-            </span>
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-status-green-bg text-status-green">
-              <span class="font-semibold"><span data-ruta="descarga-n">En descarga (2)</span>:</span>
-              <span data-ruta="descarga" class="font-mono">C-04 · C-07</span>
-            </span>
-            <a href="../flota/code.html" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-status-amber-bg text-status-amber hover:underline">
-              <span class="font-semibold">Taller (1):</span>
-              <span class="font-mono">C-03 (16 h)</span>
-            </a>
-          </div>
+      <main class="p-7 flex flex-col gap-6">
+        <section aria-label="Hoy en la ruta" class="ruta">
+          <a href="../viajes/code.html" class="carril" data-tema="ruta" style="--n:5">
+            <span class="carril-titulo"><span class="material-symbols-outlined" aria-hidden="true">local_shipping</span><span data-ruta="viaje-n">En viaje (5)</span></span>
+            <span class="carril-camiones" data-ruta="viaje"><span class="camion">C-01</span><span class="camion">C-02</span><span class="camion">C-05</span><span class="camion">C-06</span><span class="camion">C-08</span></span>
+          </a>
+          <a href="../viajes/code.html" class="carril" data-tema="plata" style="--n:2">
+            <span class="carril-titulo"><span class="material-symbols-outlined" aria-hidden="true">download</span><span data-ruta="descarga-n">En descarga (2)</span></span>
+            <span class="carril-camiones" data-ruta="descarga"><span class="camion">C-04</span><span class="camion">C-07</span></span>
+          </a>
+          <a href="../flota/code.html" class="carril" data-tema="gasoil" style="--n:1">
+            <span class="carril-titulo"><span class="material-symbols-outlined" aria-hidden="true">build</span><span>Taller (1)</span></span>
+            <span class="carril-camiones"><span class="camion">C-03</span><span class="carril-nota">16 h</span></span>
+          </a>
         </section>
 
-        <!-- Fila 1: KPIs 2x2 + Para resolver hoy -->
-        <div class="grid grid-cols-12 gap-5 items-stretch">
-          <section aria-label="Indicadores del mes" class="col-span-5 grid grid-cols-2 gap-4">
-            <div class="bg-dark-surface-card border border-dark-outline rounded p-4 flex flex-col justify-between">
-              <div class="text-label-sm text-dark-on-surface-muted uppercase tracking-wide">Facturado</div>
-              <div class="mt-2 font-display text-display-lg-mobile tabular-nums text-dark-on-surface" data-design-text-token="display-lg-mobile">$54,3 M</div>
-              <div class="mt-2 text-body-sm text-dark-on-surface-muted tabular-nums">184 viajes</div>
-            </div>
+        <section aria-label="Indicadores del mes" class="kpis">
+          <div class="kpi" data-tema="ruta">
+            <span class="kpi-rotulo"><span class="material-symbols-outlined" aria-hidden="true">trending_up</span>Facturado</span>
+            <strong class="kpi-valor">$54,3 M</strong>
+            <span class="kpi-pie">184 viajes</span>
+            <svg class="chispa" viewBox="0 0 200 44" preserveAspectRatio="none" aria-hidden="true"><polygon points="4,44 4.0,32.7 42.4,35.0 80.8,28.1 119.2,13.7 157.6,6.0 196.0,12.3 196,44"/><polyline points="4.0,32.7 42.4,35.0 80.8,28.1 119.2,13.7 157.6,6.0 196.0,12.3" vector-effect="non-scaling-stroke"/></svg>
+          </div>
+          <div class="kpi" data-tema="gasoil">
+            <span class="kpi-rotulo"><span class="material-symbols-outlined" aria-hidden="true">local_gas_station</span>Gasoil</span>
+            <strong class="kpi-valor">$18,6 M</strong>
+            <span class="kpi-pie">9.301 litros</span>
+            <svg class="chispa" viewBox="0 0 200 44" preserveAspectRatio="none" aria-hidden="true"><polygon points="4,44 4.0,32.5 42.4,33.9 80.8,27.8 119.2,13.5 157.6,6.0 196.0,12.4 196,44"/><polyline points="4.0,32.5 42.4,33.9 80.8,27.8 119.2,13.5 157.6,6.0 196.0,12.4" vector-effect="non-scaling-stroke"/></svg>
+          </div>
+          <a href="../cobranzas/code.html" class="kpi" data-tema="plata">
+            <span class="kpi-rotulo"><span class="material-symbols-outlined" aria-hidden="true">account_balance_wallet</span>Por cobrar</span>
+            <strong class="kpi-valor" data-kpi="porcobrar">$59,7 M</strong>
+            <span class="kpi-pie">Ver deuda por empresa</span>
+            <span class="medidor"><span data-barra="aldia" style="width:85%"></span></span>
+          </a>
+          <a href="../cobranzas/code.html" class="kpi" data-tema="alerta">
+            <span class="kpi-rotulo"><span class="material-symbols-outlined" aria-hidden="true">error</span>Vencido</span>
+            <strong class="kpi-valor" data-kpi="vencido">$8,8 M</strong>
+            <span class="kpi-pie"><span data-atrasadas>3</span> empresas con atraso</span>
+            <span class="medidor"><span data-barra="vencido" style="width:15%"></span></span>
+          </a>
+        </section>
 
-            <div class="bg-dark-surface-card border border-dark-outline rounded p-4 flex flex-col justify-between">
-              <div class="text-label-sm text-dark-on-surface-muted uppercase tracking-wide">Gasoil</div>
-              <div class="mt-2 font-display text-display-lg-mobile tabular-nums text-dark-on-surface" data-design-text-token="display-lg-mobile">$18,6 M</div>
-              <div class="mt-2 text-body-sm text-dark-on-surface-muted tabular-nums">9.301 litros</div>
-            </div>
+        <div class="tablero">
 
-            <a href="../cobranzas/code.html" class="bg-dark-surface-card border border-dark-outline rounded p-4 flex flex-col justify-between hover:border-primary transition-colors duration-state-change">
-              <div class="text-label-sm text-dark-on-surface-muted uppercase tracking-wide">Por cobrar</div>
-              <div data-kpi="porcobrar" class="mt-2 font-display text-display-lg-mobile tabular-nums text-dark-on-surface" data-design-text-token="display-lg-mobile">$59,7 M</div>
-              <div class="mt-2 text-body-sm text-primary font-semibold">Ver deuda por empresa</div>
-            </a>
-
-            <a href="../cobranzas/code.html" class="bg-status-red-bg border border-status-red/30 rounded p-4 flex flex-col justify-between hover:border-status-red transition-colors duration-state-change">
-              <div class="flex items-center justify-between">
-                <span class="text-label-sm text-status-red uppercase tracking-wide">Vencido</span>
-                <span class="material-symbols-outlined text-[16px] text-status-red">error</span>
-              </div>
-              <div data-kpi="vencido" class="mt-2 font-display text-display-lg-mobile tabular-nums text-status-red" data-design-text-token="display-lg-mobile">$8,8 M</div>
-              <div class="mt-2 text-body-sm text-status-red font-medium"><span data-atrasadas>3</span> empresas con atraso</div>
-            </a>
-          </section>
-
-          <!-- Para resolver hoy -->
-          <section class="col-span-7 bg-dark-surface-card border border-dark-outline rounded p-5 flex flex-col">
-            <div class="flex items-center justify-between mb-3">
-              <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Para resolver hoy</h2>
+        <section class="bloque area-resolver bg-dark-surface-card border border-dark-outline rounded p-5 flex flex-col" data-tema="alerta">
+            <div class="cabecera flex items-center justify-between mb-3">
+              <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md"><span class="material-symbols-outlined" aria-hidden="true">notification_important</span><span class="titulo">Para resolver hoy</span></h2>
               <span class="text-label-sm text-dark-on-surface-muted"><span data-pendientes>7</span> temas prioritarios</span>
             </div>
 
@@ -337,14 +325,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
             </div>
           </section>
-        </div>
 
-        <!-- Fila 2: Facturación y gasoil por mes + Cobros próximos -->
-        <div class="grid grid-cols-12 gap-5 items-stretch">
-          <section class="col-span-7 bg-dark-surface-card border border-dark-outline rounded p-5">
-            <div class="flex items-center justify-between mb-4">
+        <section class="bloque area-grafico bg-dark-surface-card border border-dark-outline rounded p-5" data-tema="ruta">
+            <div class="cabecera flex items-center justify-between mb-4">
               <div>
-                <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Facturación y gasoil por mes ($ M)</h2>
+                <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md"><span class="material-symbols-outlined" aria-hidden="true">monitoring</span><span class="titulo">Facturación y gasoil por mes ($ M)</span></h2>
                 <p class="text-label-sm text-dark-on-surface-muted font-normal">Enero a junio (junio parcial al 24/06)</p>
               </div>
               <div class="flex items-center gap-4 text-label-sm">
@@ -360,50 +345,52 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
 
             <svg viewBox="0 0 560 215" class="w-full h-auto" role="img" aria-label="Evolución mensual de facturación y gasoil en millones de pesos">
-              <line x1="42" y1="20" x2="540" y2="20" stroke="#282A32" stroke-width="1"></line>
-              <line x1="42" y1="65" x2="540" y2="65" stroke="#282A32" stroke-width="1"></line>
-              <line x1="42" y1="110" x2="540" y2="110" stroke="#282A32" stroke-width="1"></line>
-              <line x1="42" y1="155" x2="540" y2="155" stroke="#282A32" stroke-width="1"></line>
-              <line x1="42" y1="185" x2="540" y2="185" stroke="#434655" stroke-width="1"></line>
+              <line x1="42" y1="20" x2="540" y2="20" stroke="#1F2B41" stroke-width="1"></line>
+              <line x1="42" y1="65" x2="540" y2="65" stroke="#1F2B41" stroke-width="1"></line>
+              <line x1="42" y1="110" x2="540" y2="110" stroke="#1F2B41" stroke-width="1"></line>
+              <line x1="42" y1="155" x2="540" y2="155" stroke="#1F2B41" stroke-width="1"></line>
+              <line x1="42" y1="185" x2="540" y2="185" stroke="#43546F" stroke-width="1"></line>
 
-              <text x="34" y="24" text-anchor="end" font-size="10" fill="#A7AABB" font-family="Source Code Pro">65 M</text>
-              <text x="34" y="69" text-anchor="end" font-size="10" fill="#A7AABB" font-family="Source Code Pro">48 M</text>
-              <text x="34" y="114" text-anchor="end" font-size="10" fill="#A7AABB" font-family="Source Code Pro">30 M</text>
-              <text x="34" y="159" text-anchor="end" font-size="10" fill="#A7AABB" font-family="Source Code Pro">12 M</text>
+              <text x="34" y="24" text-anchor="end" font-size="10" fill="#A8B5CB" font-family="Source Code Pro">65 M</text>
+              <text x="34" y="69" text-anchor="end" font-size="10" fill="#A8B5CB" font-family="Source Code Pro">48 M</text>
+              <text x="34" y="114" text-anchor="end" font-size="10" fill="#A8B5CB" font-family="Source Code Pro">30 M</text>
+              <text x="34" y="159" text-anchor="end" font-size="10" fill="#A8B5CB" font-family="Source Code Pro">12 M</text>
 
+              <defs><linearGradient id="relleno" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#618BFF" stop-opacity=".38"/><stop offset="1" stop-color="#618BFF" stop-opacity="0"/></linearGradient></defs>
+              <polygon fill="url(#relleno)" points="72,185 72,106 158,112 244,93 330,51 416,29 502,47 502,185"></polygon>
               <polyline fill="none" stroke="#618BFF" stroke-width="2.5" points="72,106 158,112 244,93 330,51 416,29 502,47"></polyline>
-              <circle cx="72" cy="106" r="4" fill="#618BFF"></circle><text x="72" y="96" text-anchor="middle" font-size="11" font-weight="600" fill="#E1E2ED" font-family="Source Code Pro">31,2</text>
-              <circle cx="158" cy="112" r="4" fill="#618BFF"></circle><text x="158" y="102" text-anchor="middle" font-size="11" font-weight="600" fill="#E1E2ED" font-family="Source Code Pro">28,6</text>
-              <circle cx="244" cy="93" r="4" fill="#618BFF"></circle><text x="244" y="83" text-anchor="middle" font-size="11" font-weight="600" fill="#E1E2ED" font-family="Source Code Pro">36,4</text>
-              <circle cx="330" cy="51" r="4" fill="#618BFF"></circle><text x="330" y="41" text-anchor="middle" font-size="11" font-weight="600" fill="#E1E2ED" font-family="Source Code Pro">52,8</text>
+              <circle cx="72" cy="106" r="4" fill="#618BFF"></circle><text x="72" y="96" text-anchor="middle" font-size="11" font-weight="600" fill="#EDF2FA" font-family="Source Code Pro">31,2</text>
+              <circle cx="158" cy="112" r="4" fill="#618BFF"></circle><text x="158" y="102" text-anchor="middle" font-size="11" font-weight="600" fill="#EDF2FA" font-family="Source Code Pro">28,6</text>
+              <circle cx="244" cy="93" r="4" fill="#618BFF"></circle><text x="244" y="83" text-anchor="middle" font-size="11" font-weight="600" fill="#EDF2FA" font-family="Source Code Pro">36,4</text>
+              <circle cx="330" cy="51" r="4" fill="#618BFF"></circle><text x="330" y="41" text-anchor="middle" font-size="11" font-weight="600" fill="#EDF2FA" font-family="Source Code Pro">52,8</text>
               <circle cx="416" cy="29" r="4" fill="#618BFF"></circle><text x="416" y="19" text-anchor="middle" font-size="11" font-weight="700" fill="#618BFF" font-family="Source Code Pro">61,5</text>
-              <circle cx="502" cy="47" r="4" fill="#191B23" stroke="#618BFF" stroke-width="2"></circle><text x="502" y="37" text-anchor="middle" font-size="11" font-weight="600" fill="#618BFF" font-family="Source Code Pro">54,3</text>
+              <circle cx="502" cy="47" r="4" fill="#141D2E" stroke="#618BFF" stroke-width="2"></circle><text x="502" y="37" text-anchor="middle" font-size="11" font-weight="600" fill="#618BFF" font-family="Source Code Pro">54,3</text>
 
-              <polyline fill="none" stroke="#7C8BA1" stroke-width="2" points="72,156 158,157 244,152 330,139 416,132 502,138"></polyline>
-              <circle cx="72" cy="156" r="3.5" fill="#7C8BA1"></circle><text x="72" y="172" text-anchor="middle" font-size="10" fill="#A7AABB" font-family="Source Code Pro">11,4</text>
-              <circle cx="158" cy="157" r="3.5" fill="#7C8BA1"></circle><text x="158" y="172" text-anchor="middle" font-size="10" fill="#A7AABB" font-family="Source Code Pro">10,9</text>
-              <circle cx="244" cy="152" r="3.5" fill="#7C8BA1"></circle><text x="244" y="168" text-anchor="middle" font-size="10" fill="#A7AABB" font-family="Source Code Pro">13,1</text>
-              <circle cx="330" cy="139" r="3.5" fill="#7C8BA1"></circle><text x="330" y="155" text-anchor="middle" font-size="10" fill="#A7AABB" font-family="Source Code Pro">18,2</text>
-              <circle cx="416" cy="132" r="3.5" fill="#7C8BA1"></circle><text x="416" y="148" text-anchor="middle" font-size="10" fill="#A7AABB" font-family="Source Code Pro">20,9</text>
-              <circle cx="502" cy="138" r="3.5" fill="#191B23" stroke="#7C8BA1" stroke-width="2"></circle><text x="502" y="154" text-anchor="middle" font-size="10" fill="#A7AABB" font-family="Source Code Pro">18,6</text>
+              <polyline fill="none" stroke="#FF9F43" stroke-width="2" points="72,156 158,157 244,152 330,139 416,132 502,138"></polyline>
+              <circle cx="72" cy="156" r="3.5" fill="#FF9F43"></circle><text x="72" y="172" text-anchor="middle" font-size="10" fill="#A8B5CB" font-family="Source Code Pro">11,4</text>
+              <circle cx="158" cy="157" r="3.5" fill="#FF9F43"></circle><text x="158" y="172" text-anchor="middle" font-size="10" fill="#A8B5CB" font-family="Source Code Pro">10,9</text>
+              <circle cx="244" cy="152" r="3.5" fill="#FF9F43"></circle><text x="244" y="168" text-anchor="middle" font-size="10" fill="#A8B5CB" font-family="Source Code Pro">13,1</text>
+              <circle cx="330" cy="139" r="3.5" fill="#FF9F43"></circle><text x="330" y="155" text-anchor="middle" font-size="10" fill="#A8B5CB" font-family="Source Code Pro">18,2</text>
+              <circle cx="416" cy="132" r="3.5" fill="#FF9F43"></circle><text x="416" y="148" text-anchor="middle" font-size="10" fill="#A8B5CB" font-family="Source Code Pro">20,9</text>
+              <circle cx="502" cy="138" r="3.5" fill="#141D2E" stroke="#FF9F43" stroke-width="2"></circle><text x="502" y="154" text-anchor="middle" font-size="10" fill="#A8B5CB" font-family="Source Code Pro">18,6</text>
 
-              <text x="72" y="204" text-anchor="middle" font-size="12" fill="#A7AABB">Ene</text>
-              <text x="158" y="204" text-anchor="middle" font-size="12" fill="#A7AABB">Feb</text>
-              <text x="244" y="204" text-anchor="middle" font-size="12" fill="#A7AABB">Mar</text>
-              <text x="330" y="204" text-anchor="middle" font-size="12" fill="#A7AABB">Abr</text>
-              <text x="416" y="204" text-anchor="middle" font-size="12" fill="#A7AABB">May</text>
+              <text x="72" y="204" text-anchor="middle" font-size="12" fill="#A8B5CB">Ene</text>
+              <text x="158" y="204" text-anchor="middle" font-size="12" fill="#A8B5CB">Feb</text>
+              <text x="244" y="204" text-anchor="middle" font-size="12" fill="#A8B5CB">Mar</text>
+              <text x="330" y="204" text-anchor="middle" font-size="12" fill="#A8B5CB">Abr</text>
+              <text x="416" y="204" text-anchor="middle" font-size="12" fill="#A8B5CB">May</text>
               <text x="502" y="204" text-anchor="middle" font-size="12" font-weight="600" fill="#618BFF">Jun (parcial)</text>
             </svg>
           </section>
 
-          <section class="col-span-5 bg-dark-surface-card border border-dark-outline rounded p-5 flex flex-col justify-between">
+        <section class="bloque area-cobros bg-dark-surface-card border border-dark-outline rounded p-5 flex flex-col justify-between" data-tema="plata">
             <div>
-              <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Cobros de las próximas semanas</h2>
-              <p class="text-label-sm text-dark-on-surface-muted font-normal mb-4">Ingresos previstos por vencimiento</p>
+              <div class="cabecera"><h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md"><span class="material-symbols-outlined" aria-hidden="true">calendar_month</span><span class="titulo">Cobros de las próximas semanas</span></h2>
+              <p class="text-label-sm text-dark-on-surface-muted font-normal">Ingresos previstos por vencimiento</p></div>
 
               <table class="w-full text-body-sm">
                 <thead>
-                  <tr class="border-b border-dark-outline text-label-sm uppercase tracking-wider text-dark-on-surface-muted">
+                  <tr class="border-b border-dark-outline text-label-sm text-dark-on-surface-muted">
                     <th class="text-left py-2">Período</th>
                     <th class="text-right py-2">Importe</th>
                   </tr>
@@ -434,14 +421,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="font-mono font-bold text-mono-lg tabular-nums text-primary">$50,9 M</span>
             </div>
           </section>
-        </div>
 
-        <div class="grid grid-cols-12 gap-5">
-          <section class="col-span-6 bg-dark-surface-card border border-dark-outline rounded p-5 flex flex-col justify-between">
+        <section class="bloque area-fugas bg-dark-surface-card border border-dark-outline rounded p-5 flex flex-col justify-between" data-tema="alerta">
             <div>
-              <div class="flex items-start justify-between gap-4 mb-4">
+              <div class="cabecera flex items-start justify-between gap-4 mb-4">
                 <div>
-                  <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Fugas detectadas en el mes</h2>
+                  <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md"><span class="material-symbols-outlined" aria-hidden="true">water_drop</span><span class="titulo">Fugas detectadas en el mes</span></h2>
                   <p class="text-label-sm text-dark-on-surface-muted font-normal mt-0.5">Desvíos operativos y plata parada para recuperar hoy</p>
                 </div>
                 <div class="text-right shrink-0">
@@ -461,7 +446,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </div>
                   <div class="text-right shrink-0">
                     <div class="font-mono text-body-sm font-bold tabular-nums text-status-red">$680.000</div>
-                    <div class="text-label-sm text-primary font-medium">Ver consumo →</div>
+                    <div class="text-label-sm text-primary font-medium">Ver consumo</div>
                   </div>
                 </a>
 
@@ -475,7 +460,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </div>
                   <div class="text-right shrink-0">
                     <div class="font-mono text-body-sm font-bold tabular-nums text-status-amber" data-fugas="faltantes-monto">$115.200</div>
-                    <div class="text-label-sm text-primary font-medium">Ver ticket →</div>
+                    <div class="text-label-sm text-primary font-medium">Ver ticket</div>
                   </div>
                 </a>
 
@@ -489,18 +474,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </div>
                   <div class="text-right shrink-0">
                     <div class="font-mono text-body-sm font-bold tabular-nums text-dark-on-surface" data-liq="monto">$1.188.405</div>
-                    <div class="text-label-sm text-primary font-medium">Liquidar →</div>
+                    <div class="text-label-sm text-primary font-medium">Liquidar</div>
                   </div>
                 </a>
               </div>
             </div>
           </section>
 
-          <section class="col-span-6 bg-dark-surface-card border border-dark-outline rounded p-5 flex flex-col justify-between">
+        <section class="bloque area-margen bg-dark-surface-card border border-dark-outline rounded p-5 flex flex-col justify-between" data-tema="flota">
             <div>
-              <div class="flex items-start justify-between gap-4 mb-4">
+              <div class="cabecera flex items-start justify-between gap-4 mb-4">
                 <div>
-                  <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Margen neto por tipo de carga</h2>
+                  <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md"><span class="material-symbols-outlined" aria-hidden="true">stacked_bar_chart</span><span class="titulo">Margen neto por tipo de carga</span></h2>
                   <p class="text-label-sm text-dark-on-surface-muted font-normal mt-0.5">Después de gasoil, peajes, chofer y desgaste · Junio</p>
                 </div>
                 <div class="text-right shrink-0">
@@ -556,9 +541,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="font-mono font-semibold tabular-nums text-dark-on-surface">14,7% neto · $7,98 M ganancia real</span>
             </div>
           </section>
+
         </div>
       </main>
     </div>
   </div>
-  <script src="../compartido/demo.js?v=2"></script>
+  <script src="../compartido/demo.js?v=3"></script>
 </body></html>

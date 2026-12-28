@@ -2,7 +2,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
-  <title>Chofer: Nuevo Viaje — El Quebracho</title>
+  <title>Chofer: Nuevo Viaje — Transporte Arellano</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -15,7 +15,7 @@ globalThis.tailwind.config = {
         'on-primary': '#00174B',
         'primary-container': '#2563EB',
         'on-primary-container': '#FFFFFF',
-        'primary-tint': '#172240',
+        'primary-tint': '#16284D',
         'on-primary-tint': '#DBE1FF',
         'status-red': '#F87171',
         'status-red-bg': '#3B1219',
@@ -23,14 +23,14 @@ globalThis.tailwind.config = {
         'status-amber-bg': '#36250B',
         'status-green': '#34D399',
         'status-green-bg': '#0D3326',
-        'gasoil-series': '#7C8BA1',
-        'dark-surface': '#11131B',
-        'dark-surface-card': '#191B23',
-        'dark-surface-subtle': '#282A32',
-        'dark-on-surface': '#E1E2ED',
-        'dark-on-surface-muted': '#A7AABB',
-        'dark-outline': '#32343D',
-        'dark-outline-strong': '#434655',
+        'gasoil-series': '#FF9F43',
+        'dark-surface': '#0B1220',
+        'dark-surface-card': '#141D2E',
+        'dark-surface-subtle': '#1F2B41',
+        'dark-on-surface': '#EDF2FA',
+        'dark-on-surface-muted': '#A8B5CB',
+        'dark-outline': '#2A3850',
+        'dark-outline-strong': '#43546F',
       },
       borderRadius: {
         'sm': '4px',
@@ -90,15 +90,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Reddit+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&amp;family=Reddit+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     [hidden] { display: none !important; }
   </style>
-  <link rel="stylesheet" href="../compartido/demo.css?v=2">
+  <link rel="stylesheet" href="../compartido/demo.css?v=3">
+  <link rel="stylesheet" href="../compartido/tema.css?v=3">
+  <link rel="icon" href="../compartido/marca.svg">
 </head>
-<body data-pagina="chofer_nuevo_viaje" class="bg-dark-surface text-dark-on-surface font-body antialiased">
+<body data-tema="marca" data-pagina="chofer_nuevo_viaje" class="bg-dark-surface text-dark-on-surface font-body antialiased">
   <div class="min-h-screen max-w-[390px] mx-auto bg-dark-surface flex flex-col p-4 gap-4">
     <header class="flex items-center gap-3 border-b-2 border-dark-on-surface pb-3">
       <a href="../chofer_inicio/code.html" aria-label="Volver" class="w-12 h-12 rounded border-2 border-dark-on-surface bg-dark-surface-card flex items-center justify-center text-dark-on-surface">
@@ -173,5 +175,5 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </button>
     </form>
   </div>
-  <script src="../compartido/demo.js?v=2"></script>
+  <script src="../compartido/demo.js?v=3"></script>
 </body></html>

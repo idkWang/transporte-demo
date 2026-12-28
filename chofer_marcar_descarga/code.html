@@ -2,7 +2,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
-  <title>Chofer: Marcar Descarga — El Quebracho</title>
+  <title>Chofer: Marcar Descarga — Transporte Arellano</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -15,7 +15,7 @@ globalThis.tailwind.config = {
         'on-primary': '#00174B',
         'primary-container': '#2563EB',
         'on-primary-container': '#FFFFFF',
-        'primary-tint': '#172240',
+        'primary-tint': '#16284D',
         'on-primary-tint': '#DBE1FF',
         'status-red': '#F87171',
         'status-red-bg': '#3B1219',
@@ -23,14 +23,14 @@ globalThis.tailwind.config = {
         'status-amber-bg': '#36250B',
         'status-green': '#34D399',
         'status-green-bg': '#0D3326',
-        'gasoil-series': '#7C8BA1',
-        'dark-surface': '#11131B',
-        'dark-surface-card': '#191B23',
-        'dark-surface-subtle': '#282A32',
-        'dark-on-surface': '#E1E2ED',
-        'dark-on-surface-muted': '#A7AABB',
-        'dark-outline': '#32343D',
-        'dark-outline-strong': '#434655',
+        'gasoil-series': '#FF9F43',
+        'dark-surface': '#0B1220',
+        'dark-surface-card': '#141D2E',
+        'dark-surface-subtle': '#1F2B41',
+        'dark-on-surface': '#EDF2FA',
+        'dark-on-surface-muted': '#A8B5CB',
+        'dark-outline': '#2A3850',
+        'dark-outline-strong': '#43546F',
       },
       borderRadius: {
         'sm': '4px',
@@ -90,15 +90,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Reddit+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&amp;family=Reddit+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     [hidden] { display: none !important; }
   </style>
-  <link rel="stylesheet" href="../compartido/demo.css?v=2">
+  <link rel="stylesheet" href="../compartido/demo.css?v=3">
+  <link rel="stylesheet" href="../compartido/tema.css?v=3">
+  <link rel="icon" href="../compartido/marca.svg">
 </head>
-<body data-pagina="chofer_marcar_descarga" class="bg-dark-surface text-dark-on-surface font-body antialiased">
+<body data-tema="marca" data-pagina="chofer_marcar_descarga" class="bg-dark-surface text-dark-on-surface font-body antialiased">
   <div class="sol-surface min-h-screen max-w-[390px] mx-auto bg-dark-surface flex flex-col justify-between p-4 gap-5">
     <div class="flex flex-col gap-4">
       <header class="sol-border flex items-center justify-between gap-2 border-b-2 border-dark-on-surface pb-3">
@@ -160,9 +162,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
 
     <footer class="sol-border pt-3 border-t border-dark-outline flex items-center justify-between text-body-sm sol-muted text-dark-on-surface-muted">
-      <span>Transporte El Quebracho</span>
+      <span class="firma"><div class="marca-logo"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M15.5 5h9L38 36H28.5L20 13 11.5 36H2z" fill="currentColor"/><path class="linea" d="M20 17v4M20 24.500v4.500M20 32.500v3.500" stroke-width="3" fill="none"/></svg></div>Transporte Arellano</span>
       <button type="button" data-accion="simular-faltante" class="underline font-semibold">Simular faltante (-640 kg)</button>
     </footer>
   </div>
-  <script src="../compartido/demo.js?v=2"></script>
+  <script src="../compartido/demo.js?v=3"></script>
 </body></html>

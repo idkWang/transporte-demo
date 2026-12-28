@@ -7,7 +7,7 @@
   const params = new URLSearchParams(location.search);
   const esChofer = pagina.startsWith('chofer_');
   const HOY = '24/06';
-  const PRE = 'quebracho.';
+  const PRE = 'arellano.';
 
   // ---------- utilidades ----------
   const leer = (k, def) => { try { return JSON.parse(localStorage.getItem(PRE + k)) ?? def; } catch { return def; } };
@@ -106,6 +106,7 @@
     const kpi = { aldia: suma('alDia'), vencido: suma('vencido') };
     kpi.porcobrar = kpi.aldia + kpi.vencido;
     $$('[data-kpi]').forEach(el => { el.textContent = millones(kpi[el.dataset.kpi]); });
+    $$('[data-barra]').forEach(el => { el.style.width = (kpi.porcobrar ? kpi[el.dataset.barra] / kpi.porcobrar * 100 : 0) + '%'; });
     $$('[data-deuda]').forEach(tr => {
       const e = d[tr.dataset.deuda], td = tr.cells;
       td[3].textContent = millones(e.alDia); td[4].textContent = millones(e.vencido); td[5].textContent = millones(e.alDia + e.vencido);
@@ -164,8 +165,9 @@
     pon('[data-fugas="faltantes-monto"]', pesos(merma));
     pon('[data-fugas="total"]', pesos(680000 + merma + monto));
     if (descarga) {
-      pon('[data-ruta="viaje-n"]', 'En viaje (4)'); pon('[data-ruta="viaje"]', 'C-01 · C-02 · C-05 · C-08');
-      pon('[data-ruta="descarga-n"]', 'En descarga (3)'); pon('[data-ruta="descarga"]', 'C-04 · C-06 · C-07');
+      const camiones = (carril, l) => { const c = $(`[data-ruta="${carril}"]`); c.innerHTML = l.map(x => `<span class="camion">${x}</span>`).join(''); c.parentElement.style.setProperty('--n', l.length); };
+      pon('[data-ruta="viaje-n"]', 'En viaje (4)'); camiones('viaje', ['C-01', 'C-02', 'C-05', 'C-08']);
+      pon('[data-ruta="descarga-n"]', 'En descarga (3)'); camiones('descarga', ['C-04', 'C-06', 'C-07']);
     }
   }
   if (pagina.startsWith('panel_')) pintarPanel();
@@ -203,11 +205,11 @@
     whatsapp(b) {
       const emp = b.dataset.empresa, v = deudaActual()[emp].vencido;
       if (!v) return avisar(`${emp} no tiene deuda vencida`);
-      copiar(`Hola, ¿cómo están? Les escribo de Transporte El Quebracho. Al ${HOY} figura un saldo vencido de ${pesos(v)} a nombre de ${emp}. ¿Nos confirman la fecha de pago? Muchas gracias.`,
+      copiar(`Hola, ¿cómo están? Les escribo de Transporte Arellano. Al ${HOY} figura un saldo vencido de ${pesos(v)} a nombre de ${emp}. ¿Nos confirman la fecha de pago? Muchas gracias.`,
         'Mensaje copiado. Pegalo en WhatsApp.');
     },
     'pedir-gasoil'() {
-      copiar('Hola, necesitamos reponer 5.000 L de gasoil en la cisterna de Transporte El Quebracho. Stock actual: 2.200 L de 10.000 L. ¿Nos confirman precio y día de entrega? Gracias.',
+      copiar('Hola, necesitamos reponer 5.000 L de gasoil en la cisterna de Transporte Arellano. Stock actual: 2.200 L de 10.000 L. ¿Nos confirman precio y día de entrega? Gracias.',
         'Pedido copiado. Pegalo en WhatsApp o en un mail al proveedor.');
     },
     'registrar-cobro'() {
