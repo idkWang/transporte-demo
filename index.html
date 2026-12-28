@@ -7,7 +7,7 @@
   <title>Transporte Arellano · Prototipo</title>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&amp;family=Reddit+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
   <link rel="icon" href="compartido/marca.svg">
-  <link rel="stylesheet" href="compartido/tema.css?v=5">
+  <link rel="stylesheet" href="compartido/tema.css?v=6">
   <style>
     :root { color-scheme: dark; }
     * { box-sizing: border-box; margin: 0; }
@@ -63,6 +63,12 @@
     <p class="nota">Es una demostración con datos de ejemplo. Lo que cargues queda solo en tu navegador y no lo ve nadie más. <a href="panel_escritorio/code.html?reiniciar=1">Volver a los datos iniciales</a></p>
   </main>
   <script>
+    // Módulos apagados en Ajustes: no se ofrecen acá
+    try {
+      const m = JSON.parse(localStorage.getItem('arellano.ajustes'))?.modulos || {};
+      Object.entries({ zafra: 'zafra', combustible: 'combustible', flota: 'flota', cobranzas: 'cobranzas', liquidacion: 'liquidaci_n' })
+        .forEach(([k, p]) => { if (m[k] === false) document.querySelector(`a[href="${p}/code.html"]`).parentNode.remove(); });
+    } catch { /* sin almacenamiento */ }
     if (matchMedia('(max-width: 767px)').matches) document.getElementById('panel').href = 'panel_celular_del_due_o/code.html';
   </script>
 </body>

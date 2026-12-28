@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="es-AR"><head>
+<!DOCTYPE html><html data-sin="cisterna" lang="es-AR"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
@@ -96,8 +96,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     [hidden] { display: none !important; }
   </style>
-  <link rel="stylesheet" href="../compartido/demo.css?v=7">
-  <link rel="stylesheet" href="../compartido/tema.css?v=5">
+  <link rel="stylesheet" href="../compartido/demo.css?v=8">
+  <link rel="stylesheet" href="../compartido/tema.css?v=6">
   <link rel="icon" href="../compartido/marca.svg">
 </head>
 <body data-tema="marca" data-pagina="panel_celular_del_due_o" class="bg-dark-surface text-dark-on-surface font-body antialiased">
@@ -145,7 +145,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="font-mono font-bold text-title-md tabular-nums text-dark-on-surface">242,4 t</div>
             <div class="text-label-sm text-dark-on-surface-muted">Movidas</div>
           </div>
-          <div>
+          <div data-mod="cobranzas">
             <div class="font-mono font-bold text-title-md tabular-nums text-status-green" data-cobrado-hoy>$2,1 M</div>
             <div class="text-label-sm text-dark-on-surface-muted">Cobrados</div>
           </div>
@@ -160,7 +160,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="kpi-pie">184 viajes</span>
             <svg class="chispa" viewBox="0 0 200 44" preserveAspectRatio="none" aria-hidden="true"><polygon points="4,44 4.0,32.7 42.4,35.0 80.8,28.1 119.2,13.7 157.6,6.0 196.0,12.3 196,44"/><polyline points="4.0,32.7 42.4,35.0 80.8,28.1 119.2,13.7 157.6,6.0 196.0,12.3" vector-effect="non-scaling-stroke"/></svg>
           </div>
-          <div class="kpi" data-tema="gasoil">
+          <div data-mod="combustible" class="kpi" data-tema="gasoil">
             <span class="kpi-rotulo"><span class="material-symbols-outlined" aria-hidden="true">local_gas_station</span>Gasoil</span>
             <strong class="kpi-valor">$18,6 M</strong>
             <span class="kpi-pie">9.301 litros</span>
@@ -268,7 +268,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
 
       <!-- Cobros próximos -->
-      <section class="bloque bg-dark-surface-card border border-dark-outline rounded p-4" data-tema="plata">
+      <section data-mod="cobranzas" class="bloque bg-dark-surface-card border border-dark-outline rounded p-4" data-tema="plata">
         <div class="cabecera"><h2 class="font-headline text-title-md text-dark-on-surface"><span class="material-symbols-outlined" aria-hidden="true">calendar_month</span><span class="titulo">Cobros próximos</span></h2></div>
         <div class="divide-y divide-dark-outline text-body-sm">
           <div class="py-2 flex items-center justify-between">
@@ -292,26 +292,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- Facturado vs Gasoil resumido -->
       <section class="bloque bg-dark-surface-card border border-dark-outline rounded p-4" data-tema="ruta">
-        <div class="cabecera"><h2 class="font-headline text-title-md text-dark-on-surface"><span class="material-symbols-outlined" aria-hidden="true">monitoring</span><span class="titulo">Facturado / Gasoil por mes ($ M)</span></h2></div>
+        <div class="cabecera"><h2 class="font-headline text-title-md text-dark-on-surface"><span class="material-symbols-outlined" aria-hidden="true">monitoring</span><span class="titulo">Facturado<span data-mod="combustible"> / Gasoil</span> por mes ($ M)</span></h2></div>
         <div class="flex flex-col gap-2 text-body-sm">
           <div class="flex items-center justify-between">
             <span class="w-12 font-medium">May</span>
             <div class="flex-1 mx-3 h-2.5 bg-dark-surface-subtle rounded overflow-hidden">
               <div class="h-full bg-primary" style="width: 100%"></div>
             </div>
-            <span class="font-mono tabular-nums text-label-sm">61,5 / 20,9</span>
+            <span class="font-mono tabular-nums text-label-sm">61,5<span data-mod="combustible"> / 20,9</span></span>
           </div>
           <div class="flex items-center justify-between">
             <span class="w-12 font-semibold text-primary">Jun*</span>
             <div class="flex-1 mx-3 h-2.5 bg-dark-surface-subtle rounded overflow-hidden">
               <div class="h-full bg-primary-container" style="width: 88.3%"></div>
             </div>
-            <span class="font-mono tabular-nums text-label-sm font-semibold text-primary">54,3 / 18,6</span>
+            <span class="font-mono tabular-nums text-label-sm font-semibold text-primary">54,3<span data-mod="combustible"> / 18,6</span></span>
           </div>
         </div>
       </section>
     </main>
   </div>
-  <script src="../compartido/datos.js?v=5"></script>
-  <script src="../compartido/demo.js?v=8"></script>
+  <script src="../compartido/datos.js?v=6"></script>
+  <script src="../compartido/demo.js?v=9"></script>
 </body></html>

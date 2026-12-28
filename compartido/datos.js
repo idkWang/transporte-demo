@@ -42,6 +42,7 @@ window.DATOS_INICIALES = {
     { id: 'Taller de ejemplo', nombre: 'Taller de ejemplo', rubro: 'Taller y repuestos', cuit: '', contacto: '', telefono: '', pago: 'Contado' },
   ],
   cargas: [{ id: 'Soja', nombre: 'Soja' }, { id: 'Caña', nombre: 'Caña' }, { id: 'Ripio', nombre: 'Ripio' }],
+  modulos: { cisterna: false },              // Arellano no tiene cisterna propia. Se cambia en Ajustes, Módulos
   general: {
     cuit: '', domicilio: '', telefono: '', mail: '',
     tolerancia: 150, valorKg: 90,

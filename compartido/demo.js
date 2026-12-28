@@ -90,9 +90,28 @@
   }
 
   // ---------- datos maestros: se editan en Ajustes ----------
-  const catalogo = () => { const ini = JSON.parse(JSON.stringify(window.DATOS_INICIALES)), g = leer('ajustes', {}); return { ...ini, ...g, general: { ...ini.general, ...g.general } }; };
+  const catalogo = () => { const ini = JSON.parse(JSON.stringify(window.DATOS_INICIALES)), g = leer('ajustes', {}); return { ...ini, ...g, general: { ...ini.general, ...g.general }, modulos: { ...ini.modulos, ...g.modulos } }; };
   const guardarCatalogo = c => guardar('ajustes', c);
   const CAT = catalogo(), GRAL = CAT.general;
+  // ---------- módulos: se prenden y apagan en Ajustes ----------
+  // Apagar no borra datos. El CSS oculta lo que lleva data-mod y los enlaces a la pantalla del módulo (demo.css).
+  const MODULOS = {
+    zafra: { titulo: 'Zafra', icono: 'agriculture', tema: 'ruta', ayuda: 'Seguimiento de la cosecha de caña y las vueltas por día.', paginas: ['zafra'] },
+    combustible: { titulo: 'Combustible', icono: 'local_gas_station', tema: 'gasoil', ayuda: 'Cargas de gasoil, consumo por camión y el botón "Cargar gasoil" del chofer.', paginas: ['combustible', 'chofer_cargar_gasoil'] },
+    cisterna: { titulo: 'Cisterna propia', icono: 'propane_tank', tema: 'gasoil', ayuda: 'Stock del tanque, entregas y pedidos de gasoil.', necesita: 'combustible', paginas: [] },
+    flota: { titulo: 'Flota', icono: 'local_shipping', tema: 'flota', ayuda: 'Estado de cada equipo y rentabilidad. Si lo apagás, el panel deja de avisar los vencimientos.', paginas: ['flota'] },
+    liquidacion: { titulo: 'Liquidación', icono: 'description', tema: 'plata', ayuda: 'Liquidaciones a clientes. Si la apagás, los viajes nuevos no suman a la deuda en Cobranzas.', paginas: ['liquidaci_n'] },
+    cobranzas: { titulo: 'Cobranzas', icono: 'payments', tema: 'plata', ayuda: 'Deuda por empresa, cobros y flujo de caja.', paginas: ['cobranzas'] },
+    cheques: { titulo: 'Cartera de cheques', icono: 'account_balance_wallet', tema: 'plata', ayuda: 'Cheques y eCheqs en mano, depositados y rechazados.', necesita: 'cobranzas', paginas: [] },
+  };
+  const usa = k => CAT.modulos[k] !== false && (!MODULOS[k].necesita || usa(MODULOS[k].necesita));
+  document.documentElement.dataset.sin = Object.keys(MODULOS).filter(k => !usa(k)).join(' ');
+  const apagado = Object.keys(MODULOS).find(k => MODULOS[k].paginas.includes(pagina) && !usa(k));
+  if (apagado) {
+    avisarLuego(esChofer ? 'La carga de gasoil está desactivada' : `${MODULOS[apagado].titulo} está desactivado. Se activa en Ajustes, Módulos.`);
+    location.replace(`../${esChofer ? 'chofer_inicio' : matchMedia('(max-width: 767px)').matches ? 'panel_celular_del_due_o' : 'panel_escritorio'}/code.html`);
+    return;
+  }
   const activos = k => CAT[k].filter(x => !x.baja).map(x => [x.id, x.nombre || x.id]);
   const buscar = (k, id) => CAT[k].find(x => x.id === id);
   const nom = id => { const c = catalogo(); for (const k of ['empresas', 'choferes', 'cargas', 'proveedores']) { const x = c[k].find(y => y.id === id); if (x) return x.nombre; } return id; };
@@ -412,13 +431,15 @@
       marcar(fila, `faltante|${v.n}|${v.d.kg}`, `Faltan ${nf(-v.d.kg)} kg en el viaje ${v.n}`);
       if (fila !== base) lista.prepend(fila);
     });
+    const DE = { cheque: 'cheques', atraso: 'cobranzas', venc: 'flota', consumo: 'combustible', cisterna: 'cisterna', liquidar: 'liquidacion' };
+    [...lista.children].forEach(el => { const m = DE[(el.dataset.clave || '').split('|')[0]]; if (m && !usa(m)) el.remove(); });
     pintarTemas(lista);
     if (!$('[data-fugas]')) return;
     const pon = (k, v) => { $(k).textContent = v; }, merma = 57600 + conFaltante.reduce((a, v) => a - v.d.kg * VALOR_KG, 0);
     // Dos faltantes ya cerrados del mes ($57.600) más los que siguen abiertos
     pon('[data-fugas="faltantes"]', `${2 + conFaltante.length} viajes con merma anormal${conFaltante.length ? ' · incluye ' + conFaltante.slice(-2).reverse().map(v => `#${v.n} (${kilos(v.d.kg)})`).join(' y ') : ''}`);
     pon('[data-fugas="faltantes-monto"]', pesos(merma));
-    pon('[data-fugas="total"]', pesos(680000 + merma));
+    pon('[data-fugas="total"]', pesos((usa('combustible') ? 680000 : 0) + merma));
     const donde = { 'C-02': 'viaje', 'C-05': 'viaje', 'C-08': 'viaje', 'C-04': 'descarga', 'C-07': 'descarga' };
     const enTaller = 'C-03';                             // el taller no depende de los viajes
     viajes().forEach((v, i, todos) => { if (v.camion !== enTaller) donde[v.camion] = todos.some(x => x.camion === v.camion && !descargaDe(x.n)) ? 'viaje' : 'descarga'; });
@@ -487,7 +508,7 @@
       if (!con.length) return avisar('Nadie te debe nada');
       const d = ventana('Registrar cobro',
         lista('empresa', 'Empresa', con.map(([e]) => [e, nom(e)])) + '<p class="demo-nota" id="cobro-debe"></p>' + campo('importe', 'Importe ($)', 'inputmode="decimal" placeholder="1.500.000" autocomplete="off"') +
-        lista('medio', 'Medio de pago', ['Transferencia', 'eCheq', 'Cheque físico', 'Efectivo']) +
+        lista('medio', 'Medio de pago', usa('cheques') ? ['Transferencia', 'eCheq', 'Cheque físico', 'Efectivo'] : ['Transferencia', 'Efectivo']) +
         `<div class="demo-dos" id="cobro-cheque" hidden>${campo('banco', 'Banco', 'autocomplete="off"')}${campo('numero', 'Número', 'inputmode="numeric" autocomplete="off"')}${campo('vence', 'Fecha de cobro', 'type="date" min="2026-05-25" max="2027-06-24"')}</div>`,
         f => {
           const importe = numero(f.importe), total = deudaDe(f.empresa).total, esCheque = /cheq/i.test(f.medio);
@@ -833,7 +854,7 @@
     const { cli, c, k, sel, total, emi } = liqEstado();
     if (emi) return window.print();
     const clave = `${k}|${liqProximo()}`;
-    ventana('Emitir liquidación', ficha([['Cliente', nom(cli)], ['Viajes', sel.length], ['Total', pesos(total)], ['Número', liqProximo()]]) + nota('El total se suma a lo que debe el cliente en Cobranzas.'), () => {
+    ventana('Emitir liquidación', ficha([['Cliente', nom(cli)], ['Viajes', sel.length], ['Total', pesos(total)], ['Número', liqProximo()]]) + (usa('cobranzas') ? nota('El total se suma a lo que debe el cliente en Cobranzas.') : ''), () => {
       const num = liqProximo();
       if (guardar('emitidas', { ...leer('emitidas', {}), [clave]: { numero: num, fecha: HOY, razon: c.razon, plazo: c.plazo, viajes: sel.map(v => v.n), detalle: sel } })) { viendo = clave; pintarLote(); avisar(`Liquidación ${num} emitida. Ya podés imprimirla.`); }
     }, 'Emitir');
@@ -1026,7 +1047,7 @@
         b.onclick = () => ventana(`Anular viaje #${viajeACorregir.n}`, '<p>Usalo si lo cargaste por error o el viaje no se hizo.</p>', () => { const { id, d, ...v } = viajeACorregir; guardarChofer('viajes', { ...v, anulado: true }, `Viaje #${v.n} anulado`); }, 'Anular viaje');
       }
     } else {
-      llenar('lugar', ['Cisterna propia', ...CAT.proveedores.filter(p => p.rubro === 'Gasoil' && !p.baja).map(p => [p.id, p.nombre]), ['otro', 'Otro lugar']]);
+      llenar('lugar', [...(usa('cisterna') ? [TANQUE] : []), ...CAT.proveedores.filter(p => p.rubro === 'Gasoil' && !p.baja).map(p => [p.id, p.nombre]), ['otro', 'Otro lugar']]);
       form.elements.lugar.onchange = e => { $('#otro-lugar').hidden = e.target.value !== 'otro'; };
       const ayuda = () => { const u = ultimoOdometro(form.elements.camion.value); $('#odometro-anterior').textContent = u ? `Última vez: ${nf(u)} km` : 'Primera carga de este camión'; form.elements.odometro.placeholder = u ? nf(u) : ''; };
       form.elements.camion.addEventListener('change', ayuda);
@@ -1138,7 +1159,7 @@
     };
   });
 
-  if (pagina === 'ajustes') window.Demo = { stockActual, idsTanque, $, $$, esc, nf, pesos, numero, avisar, avisarLuego, ventana, campo, lista, leer, catalogo, guardarCatalogo, nom, venceEn, fechaCorta };
+  if (pagina === 'ajustes') window.Demo = { MODULOS, usa, stockActual, idsTanque, $, $$, esc, nf, pesos, numero, avisar, avisarLuego, ventana, campo, lista, leer, catalogo, guardarCatalogo, nom, venceEn, fechaCorta };
 
   // ---------- menú lateral en pantallas chicas ----------
   const menu = $('aside'), cab = $('aside + div > header');

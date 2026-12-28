@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="es-AR"><head>
+<!DOCTYPE html><html data-sin="cisterna" lang="es-AR"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
@@ -96,8 +96,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     [hidden] { display: none !important; }
   </style>
-  <link rel="stylesheet" href="../compartido/demo.css?v=7">
-  <link rel="stylesheet" href="../compartido/tema.css?v=5">
+  <link rel="stylesheet" href="../compartido/demo.css?v=8">
+  <link rel="stylesheet" href="../compartido/tema.css?v=6">
   <link rel="icon" href="../compartido/marca.svg">
 </head>
 <body data-tema="gasoil" data-pagina="combustible" class="bg-dark-surface text-dark-on-surface font-body antialiased">
@@ -233,7 +233,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </section>
 
             <!-- Stock de cisterna propia -->
-            <section class="bloque bg-status-amber-bg border border-status-amber/30 rounded p-5" data-tema="gasoil">
+            <section data-mod="cisterna" class="bloque bg-status-amber-bg border border-status-amber/30 rounded p-5" data-tema="gasoil">
               <div class="cabecera flex items-center justify-between">
                 <h2 class="font-headline text-title-md text-dark-on-surface"><span class="material-symbols-outlined" aria-hidden="true">propane_tank</span><span class="titulo">Cisterna propia</span></h2>
                 <span data-cist-chip class="inline-flex items-center gap-1 text-label-sm font-semibold text-status-amber">
@@ -283,7 +283,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <tr>
                     <td class="py-2.5 font-mono">24/06</td>
                     <td class="py-2.5 font-mono font-semibold">C-06</td>
-                    <td class="py-2.5">Cisterna propia</td>
+                    <td class="py-2.5">YPF Ruta 9 Km 1290</td>
                     <td class="py-2.5 text-right font-mono tabular-nums">302.140 km</td>
                     <td class="py-2.5 text-right font-mono font-semibold tabular-nums">320 L</td>
                     <td class="py-2.5 text-center text-status-green font-semibold">Sí</td>
@@ -308,6 +308,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </main>
     </div>
   </div>
-  <script src="../compartido/datos.js?v=5"></script>
-  <script src="../compartido/demo.js?v=8"></script>
+  <script src="../compartido/datos.js?v=6"></script>
+  <script src="../compartido/demo.js?v=9"></script>
 </body></html>

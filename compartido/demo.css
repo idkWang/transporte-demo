@@ -123,3 +123,26 @@ body.modo-sol .border-status-red { border-color: #991B1B !important; }
 main th:has(> .sr-only) { position: relative; }
 
 @media (max-width: 767px) { [data-flujo] .font-mono { font-size: 12px; white-space: nowrap; } }
+
+/* Módulos apagados en Ajustes: demo.js los anota en <html data-sin="…"> */
+[data-sin~="zafra"] :is([data-mod~="zafra"], a[href*="/zafra/"]),
+[data-sin~="combustible"] :is([data-mod~="combustible"], a[href*="/combustible/"], a[href*="/chofer_cargar_gasoil/"]),
+[data-sin~="cisterna"] :is([data-mod~="cisterna"]),
+[data-sin~="flota"] :is([data-mod~="flota"], a[href*="/flota/"]),
+[data-sin~="liquidacion"] :is([data-mod~="liquidacion"], a[href*="/liquidaci_n/"]),
+[data-sin~="cobranzas"] :is([data-mod~="cobranzas"], a[href*="/cobranzas/"]),
+[data-sin~="cheques"] :is([data-mod~="cheques"]),
+[data-sin~="cisterna"] aside > div:last-child,
+[data-sin~="combustible"][data-sin~="flota"] aside nav > div:nth-child(2),
+[data-sin~="cobranzas"][data-sin~="liquidacion"] aside nav > div:nth-child(3) { display: none !important; }
+[data-sin~="cobranzas"] .area-resolver { grid-column: 1 / -1; }
+[data-sin~="cheques"] [data-pagina="cobranzas"] main > :nth-child(3) { grid-column: 1 / -1; }
+[data-sin~="combustible"] [data-pagina="panel_escritorio"] .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+[data-sin~="cobranzas"] [data-pagina="panel_escritorio"] .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+[data-sin~="cobranzas"][data-sin~="combustible"] .kpis > :first-child { grid-column: 1 / -1; }
+[data-sin~="cobranzas"] [data-pagina^="panel_celular"] .grid-cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+[data-sin~="combustible"] [data-pagina^="panel_celular"] .kpis > :first-child { grid-column: 1 / -1; }
+@media (max-width: 767px) { [data-sin~="combustible"] [data-pagina="panel_escritorio"] .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } [data-sin~="combustible"] .kpis > :first-child { grid-column: 1 / -1; } }
+@media (min-width: 1536px) { [data-sin~="cobranzas"] .tablero { grid-template-areas: "r r r r r r r g g g g g" "f f f f f f m m m m m m"; } [data-sin~="cobranzas"] .area-resolver { grid-area: r; } }
+[data-sin~="cisterna"] [data-pagina="combustible"] .col-span-5 > section:first-child { flex: 1; display: flex; flex-direction: column; }
+[data-sin~="cisterna"] [data-pagina="combustible"] .col-span-5 > section:first-child > svg { margin: auto 0; }

@@ -1,7 +1,7 @@
 /* Pantalla de Ajustes: alta, edición y baja de los datos maestros. Usa las herramientas de demo.js. */
 (() => {
   if (!window.Demo) return;
-  const { stockActual, idsTanque, $, $$, esc, nf, pesos, numero, avisar, avisarLuego, ventana, campo, lista, leer, catalogo, guardarCatalogo, nom, venceEn, fechaCorta } = window.Demo;
+  const { MODULOS, usa, stockActual, idsTanque, $, $$, esc, nf, pesos, numero, avisar, avisarLuego, ventana, campo, lista, leer, catalogo, guardarCatalogo, nom, venceEn, fechaCorta } = window.Demo;
   const activos = s => catalogo()[s].filter(x => !x.baja);
   const opciones = s => activos(s).map(x => [x.id, x.nombre || x.id]);
   const guion = v => v ? esc(v) : '<span class="aj-vacio">Sin cargar</span>';
@@ -60,13 +60,14 @@
     },
   };
   const GENERAL = { titulo: 'Empresa y reglas', icono: 'tune', tema: 'marca' };
+  const MOD = { titulo: 'Módulos', icono: 'toggle_on', tema: 'flota', ayuda: 'Apagá lo que no usan: desaparece del menú, del panel y de la app del chofer. No se borra nada y lo podés volver a prender.' };
   const GRUPOS = [
     ['Datos de Transporte Arellano', 'Salen en el encabezado de cada liquidación.', [CUIT, { k: 'domicilio', rotulo: 'Domicilio' }, TELEFONO, { k: 'mail', rotulo: 'Correo', tipo: 'mail', extra: 'inputmode="email"' }]],
     ['Control de balanza', 'Cuándo una diferencia de peso se marca para revisar.', [{ k: 'tolerancia', rotulo: 'Faltante permitido (kg)', tipo: 'numero', min: 0, max: 5000 }, { k: 'valorKg', rotulo: 'Valor de cada kg faltante ($)', tipo: 'numero', min: 0, max: 1000000 }]],
     ['Avisos de vencimiento', 'Para VTV, RTO y licencias.', [{ k: 'diasAviso', rotulo: 'Marcar en amarillo (días antes)', tipo: 'numero', min: 1, max: 365 }, { k: 'diasUrgente', rotulo: 'Pasar a "Para resolver hoy" (días antes)', tipo: 'numero', min: 0, max: 365 }]],
     ['Cisterna propia', 'Las cargas y las entregas se descuentan y se suman solas. Cambiá el stock solo si mediste el tanque.', [{ k: 'capacidad', rotulo: 'Capacidad (litros)', tipo: 'numero', min: 1, max: 1000000 }, { k: 'stock', rotulo: 'Stock actual (litros)', tipo: 'numero', min: 0, max: 1000000 }, { k: 'avisoStock', rotulo: 'Avisar cuando baje de (%)', tipo: 'numero', min: 0, max: 100 },
-      { k: 'pedido', rotulo: 'Pedido habitual (litros)', tipo: 'numero', min: 1, max: 1000000 }, { k: 'proveedor', rotulo: 'Proveedor al que se le pide', ops: () => activos('proveedores').filter(p => p.rubro === 'Gasoil').map(p => [p.id, p.nombre]) }]],
-  ];
+      { k: 'pedido', rotulo: 'Pedido habitual (litros)', tipo: 'numero', min: 1, max: 1000000 }, { k: 'proveedor', rotulo: 'Proveedor al que se le pide', ops: () => activos('proveedores').filter(p => p.rubro === 'Gasoil').map(p => [p.id, p.nombre]) }], 'cisterna'],
+  ].filter(g => !g[3] || usa(g[3]));
 
   // ---------- formularios ----------
   function control(c, x = {}) {
@@ -144,7 +145,7 @@
   function baja(s, id) {
     const x = catalogo()[s].find(y => y.id === id), nombre = x.nombre || x.id, S = SECCIONES[s];
     if (activos(s).length === 1) return avisar(`Tiene que quedar al menos un ${S.uno} activo`.replace('un empresa', 'una empresa'), true);
-    if (s === 'proveedores' && catalogo().general.proveedor === id) return avisar('Es el proveedor de la cisterna. Primero elegí otro en Empresa y reglas.', true);
+    if (s === 'proveedores' && usa('cisterna') && catalogo().general.proveedor === id) return avisar('Es el proveedor de la cisterna. Primero elegí otro en Empresa y reglas.', true);
     const borrar = x.propio && !enUso(s, id);
     ventana(`${borrar ? 'Eliminar' : 'Dar de baja'} ${nombre}`, `<p>${borrar ? 'Todavía no se usó en ningún lado, así que se borra por completo.' : 'No va a aparecer más para cargar datos nuevos. Su historial queda y lo podés reactivar cuando quieras.'}</p>`, () => {
       const cat = catalogo();
@@ -159,15 +160,16 @@
   }
 
   // ---------- pantalla ----------
-  const actual = () => { const h = location.hash.slice(1); return h in SECCIONES || h === 'general' ? h : 'camiones'; };
+  const actual = () => { const h = location.hash.slice(1); return h in SECCIONES || h === 'general' || h === 'modulos' ? h : 'camiones'; };
   const cabecera = (S, boton = '') => `<div class="cabecera flex items-center justify-between"><div><h2 class="font-headline text-headline-md"><span class="material-symbols-outlined" aria-hidden="true">${S.icono}</span><span class="titulo">${S.titulo}</span></h2>${S.ayuda ? `<p class="text-body-sm text-dark-on-surface-muted">${S.ayuda}</p>` : ''}</div>${boton}</div>`;
 
   function pintar() {
     const s = actual(), cat = catalogo(), panel = $('#aj-panel');
-    $('#aj-menu').innerHTML = [...Object.entries(SECCIONES), ['general', GENERAL]].map(([k, S]) =>
-      `<a href="#${k}" data-tema="${S.tema}" ${k === s ? 'aria-current="true"' : ''}><span class="material-symbols-outlined" aria-hidden="true">${S.icono}</span><span>${S.titulo}</span>${k === 'general' ? '' : `<b>${activos(k).length}</b>`}</a>`).join('');
+    $('#aj-menu').innerHTML = [...Object.entries(SECCIONES), ['general', GENERAL], ['modulos', MOD]].map(([k, S]) =>
+      `<a href="#${k}" data-tema="${S.tema}" ${k === s ? 'aria-current="true"' : ''}><span class="material-symbols-outlined" aria-hidden="true">${S.icono}</span><span>${S.titulo}</span>${!(k in SECCIONES) ? '' : `<b>${activos(k).length}</b>`}</a>`).join('');
     const menu = $('#aj-menu'), marcado = $('[aria-current]', menu);
     menu.scrollLeft = marcado.offsetLeft - menu.offsetLeft - 16;
+    if (s === 'modulos') return pintarModulos();
     if (s === 'general') return pintarGeneral({ ...cat.general, stock: stockActual() });
     const S = SECCIONES[s];
     panel.dataset.tema = S.tema;
@@ -184,6 +186,25 @@
     });
   }
 
+  function pintarModulos() {
+    const panel = $('#aj-panel');
+    panel.dataset.tema = MOD.tema;
+    panel.innerHTML = cabecera(MOD) + `<div class="aj-modulos">${Object.entries(MODULOS).map(([k, m]) => {
+      const falta = m.necesita && !usa(m.necesita);
+      return `<label data-tema="${m.tema}" class="${m.necesita ? 'depende' : ''} ${falta ? 'trabado' : ''}"><span class="material-symbols-outlined" aria-hidden="true">${m.icono}</span>
+        <span><b>${m.titulo}</b><small>${falta ? `Para usarlo, activá ${MODULOS[m.necesita].titulo}.` : m.ayuda}</small></span>
+        <input type="checkbox" role="switch" name="${k}" ${usa(k) ? 'checked' : ''} ${falta ? 'disabled' : ''}></label>`;
+    }).join('')}</div><p class="aj-nota">Panel, Viajes y Ajustes están siempre activos.</p>`;
+    $$('input', panel).forEach(i => {
+      i.onchange = () => {
+        const cat = catalogo();
+        cat.modulos[i.name] = i.checked;
+        if (!guardarCatalogo(cat)) { i.checked = !i.checked; return; }
+        avisarLuego(`${MODULOS[i.name].titulo}: ${i.checked ? 'activado' : 'desactivado'}`); location.reload();   // se rehace el menú
+      };
+    });
+  }
+
   function pintarGeneral(g) {
     const panel = $('#aj-panel');
     panel.dataset.tema = GENERAL.tema;
@@ -195,8 +216,8 @@
       const error = r.error || (d.stock > d.capacidad && 'El stock no puede ser mayor que la capacidad de la cisterna.') || (d.diasUrgente > d.diasAviso && 'Los días para "Para resolver hoy" no pueden ser más que los del aviso amarillo.') || '';
       $('.demo-error', e.target).textContent = error;
       if (error) return;
-      const cat = catalogo(); const medido = d.stock !== stockActual();   // si se cambia el stock, es una medición nueva: se descuenta desde ahí
-      cat.general = { ...d, ...(medido ? { medidos: idsTanque() } : { stock: cat.general.stock, medidos: cat.general.medidos }) };
+      const cat = catalogo(); const medido = usa('cisterna') && d.stock !== stockActual();   // si se cambia el stock, es una medición nueva: se descuenta desde ahí
+      cat.general = { ...cat.general, ...d, ...(medido ? { medidos: idsTanque() } : { stock: cat.general.stock, medidos: cat.general.medidos }) };
       if (guardarCatalogo(cat)) { avisarLuego('Cambios guardados'); location.reload(); }   // se actualiza también la cisterna del menú
     };
     $('#aj-reiniciar').onclick = () => ventana('Volver a los datos iniciales', '<p>Se borra todo lo que cargaste en este navegador: ajustes, viajes, cobros, gasoil y liquidaciones. No se puede deshacer.</p>', () => { location.href = '?reiniciar=1'; }, 'Borrar todo');
