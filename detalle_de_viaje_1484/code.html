@@ -96,7 +96,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     [hidden] { display: none !important; }
   </style>
-  <link rel="stylesheet" href="../compartido/demo.css?v=5">
+  <link rel="stylesheet" href="../compartido/demo.css?v=6">
   <link rel="stylesheet" href="../compartido/tema.css?v=5">
   <link rel="icon" href="../compartido/marca.svg">
 </head>
@@ -190,9 +190,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span>Viajes</span>
           </a>
           <span class="text-dark-outline">|</span>
-          <h1 class="font-headline text-headline-md text-dark-on-surface">Viaje #1484 · Acopio El Ceibal</h1>
+          <h1 class="font-headline text-headline-md text-dark-on-surface" id="d-titulo">Viaje #1484 · Acopio El Ceibal</h1>
           <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-primary-tint text-primary text-label-sm" id="d-estado">Descargado</span>
         </div>
+        <a id="d-editar" href="../viajes/code.html?editar=1484" class="ml-auto mr-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-dark-outline bg-dark-surface-card text-label-lg text-dark-on-surface hover:bg-dark-surface-subtle">
+          <span class="material-symbols-outlined text-[16px]">edit</span>
+          <span>Editar</span>
+        </a>
         <a id="d-liquidar" href="../liquidaci_n/code.html?cliente=Acopio El Ceibal&amp;periodo=2" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-primary-container text-on-primary-container text-label-lg hover:bg-primary-container">
           <span class="material-symbols-outlined text-[16px]">receipt_long</span>
           <span>Incluir en liquidación</span>
@@ -226,7 +230,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <td class="py-2.5 text-right font-mono tabular-nums text-dark-on-surface">-$18.000</td>
                 </tr>
                 <tr>
-                  <td class="py-2.5 text-dark-on-surface-muted">Comisión chofer (D. Rojas)</td>
+                  <td class="py-2.5 text-dark-on-surface-muted">Comisión chofer (<span id="d-chofer">D. Rojas</span>)</td>
                   <td class="py-2.5 text-right font-mono tabular-nums text-dark-on-surface" id="d-comision">-$154.400</td>
                 </tr>
                 <tr class="bg-status-green-bg/50">
@@ -252,15 +256,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <dl class="grid grid-cols-2 gap-y-3 gap-x-4 text-body-sm">
                 <div>
                   <dt class="text-label-sm text-dark-on-surface-muted">Carga</dt>
-                  <dd class="font-semibold text-dark-on-surface">Soja</dd>
+                  <dd class="font-semibold text-dark-on-surface" id="d-carga">Soja</dd>
                 </div>
                 <div>
                   <dt class="text-label-sm text-dark-on-surface-muted">Equipo y chofer</dt>
-                  <dd class="font-mono font-semibold text-dark-on-surface">C-06 / B-04 · D. Rojas</dd>
+                  <dd class="font-mono font-semibold text-dark-on-surface" id="d-equipo">C-06 / B-04 · D. Rojas</dd>
                 </div>
                 <div>
                   <dt class="text-label-sm text-dark-on-surface-muted">Origen</dt>
-                  <dd class="font-medium text-dark-on-surface">Campo San José (24/06 · 06:15)</dd>
+                  <dd class="font-medium text-dark-on-surface" id="d-origen">Campo San José (24/06 · 06:15)</dd>
                 </div>
                 <div>
                   <dt class="text-label-sm text-dark-on-surface-muted">Destino</dt>
@@ -271,7 +275,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="mt-4 pt-4 border-t border-dark-outline grid grid-cols-3 gap-3 text-center">
                 <div class="p-2.5 rounded bg-dark-surface-subtle">
                   <div class="text-label-sm text-dark-on-surface-muted">Origen</div>
-                  <div class="font-mono font-bold text-body-lg tabular-nums">30,20 t</div>
+                  <div class="font-mono font-bold text-body-lg tabular-nums" id="d-peso">30,20 t</div>
                 </div>
                 <div class="p-2.5 rounded bg-dark-surface-subtle">
                   <div class="text-label-sm text-dark-on-surface-muted">Destino</div>
@@ -324,5 +328,5 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
   </div>
   <script src="../compartido/datos.js?v=5"></script>
-  <script src="../compartido/demo.js?v=6"></script>
+  <script src="../compartido/demo.js?v=7"></script>
 </body></html>

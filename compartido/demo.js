@@ -51,11 +51,11 @@
     if (p) { sessionStorage.removeItem(PRE + 'aviso'); avisar(p); }
   } catch { /* opcional */ }
 
-  function ventana(titulo, html, alEnviar, textoBoton) {
+  function ventana(titulo, html, alEnviar, textoBoton, textoCerrar = alEnviar ? 'Cancelar' : 'Cerrar') {
     const d = document.createElement('dialog');
     d.className = 'demo-ventana';
     d.innerHTML = `<form novalidate><h2>${esc(titulo)}</h2>${html}<p class="demo-error" role="alert"></p>
-      <div class="demo-acciones"><button type="button" data-cerrar>${alEnviar ? 'Cancelar' : 'Cerrar'}</button>
+      <div class="demo-acciones"><button type="button" data-cerrar>${textoCerrar}</button>
       ${alEnviar ? `<button type="submit" class="principal">${esc(textoBoton)}</button>` : ''}</div></form>`;
     document.body.append(d);
     d.addEventListener('close', () => d.remove());
@@ -187,29 +187,42 @@
   // Nada se pisa: una corrección se agrega al final y vale la última versión. Así, mientras una corrección
   // espera señal en el teléfono, la oficina sigue viendo la anterior. conCola: incluir lo que falta enviar.
   const idDe = { viajes: x => x.n, descargas: x => x.n ?? 1484, gasoil: (x, i) => x.id ?? 'g' + i };
-  const vigentes = (k, conCola) => {
+  const ultimas = (k, conCola) => {
     const m = new Map();
     leer(k, []).forEach((x, i) => { if (conCola || !x.enCola) m.set(idDe[k](x, i), { ...x, id: idDe[k](x, i) }); });
-    return [...m.values()].filter(x => !x.anulado);
+    return m;
   };
-  const descargaDe = (n, conCola) => vigentes('descargas', conCola).find(x => x.id === n) || null;
-  const viajesNuevos = conCola => vigentes('viajes', conCola);
-  const ORIGEN = 30.20, TOLERANCIA = GRAL.tolerancia, TARIFA_1484 = 32000;
-  const VALOR_KG = GRAL.valorKg;                        // $ por kg faltante
-  const V1484 = { n: 1484, empresa: 'Acopio El Ceibal', carga: 'Soja', origen: 'Campo San José', camion: 'C-06', batea: 'B-04', chofer: 'D. Rojas', toneladas: ORIGEN, tarifa: TARIFA_1484, fecha: HOY };
-  const descarga = descargaDe(1484);
-  const faltante = !!descarga && descarga.kg < -TOLERANCIA;
-  const importe1484 = Math.round((descarga ? descarga.destino : ORIGEN) * TARIFA_1484);
+  const vigentes = (k, conCola) => [...ultimas(k, conCola).values()].filter(x => !x.anulado);
+  // Viajes de ejemplo que todavía no se liquidaron. Se editan igual que los nuevos: vale la última versión guardada.
+  const FIJOS = [
+    { n: 1482, fecha: '23/06', empresa: 'Cereales Don Luis', carga: 'Soja', origen: 'Lote Las Toscas', camion: 'C-07', batea: 'B-06', chofer: 'P. Nieva', toneladas: 30.10, tarifa: 32000 },
+    { n: 1483, fecha: HOY, empresa: 'Áridos del Valle', carga: 'Ripio', origen: 'Cantera Río Seco', camion: 'C-03', batea: 'B-02', chofer: 'L. Ferreyra', toneladas: 29.80, tarifa: 8250 },
+    { n: 1484, fecha: HOY, empresa: 'Acopio El Ceibal', carga: 'Soja', origen: 'Campo San José', camion: 'C-06', batea: 'B-04', chofer: 'D. Rojas', toneladas: 30.20, tarifa: 32000 },
+    { n: 1485, fecha: HOY, empresa: 'Ingenio Norte', carga: 'Caña', origen: 'Finca La Cruz', camion: 'C-01', batea: 'B-01', chofer: 'M. Gómez', toneladas: 28.40, tarifa: 9000 },
+  ];
+  const BALANZA = { 1482: 29.46, 1483: 29.78 };          // descargas de ejemplo
+  const HISTORICOS = 180;                               // viajes del mes anteriores a estos
+  const todosLosViajes = conCola => {
+    const m = new Map(FIJOS.map(v => [v.n, { ...v, id: v.n }]));
+    ultimas('viajes', conCola).forEach((v, n) => m.set(n, v));
+    return [...m.values()].sort((a, b) => a.n - b.n);
+  };
+  const viajes = conCola => todosLosViajes(conCola).filter(v => !v.anulado);
+  const descargaDe = (n, conCola) => {                  // la diferencia se calcula siempre: así sigue bien si se corrige el peso de origen
+    const d = ultimas('descargas', conCola).get(n) || (BALANZA[n] && { n, destino: BALANZA[n] });
+    if (!d || d.anulado) return null;
+    const v = todosLosViajes(conCola).find(x => x.n === n);
+    return { ...d, kg: v ? Math.round((d.destino - v.toneladas) * 1000) : d.kg };
+  };
+  const periodoDe = v => parseInt(v.fecha, 10) <= 15 ? '1' : '2';
+  const TOLERANCIA = GRAL.tolerancia, VALOR_KG = GRAL.valorKg;   // $ por kg faltante
   const kilos = n => (n > 0 ? '+' : '') + nf(n) + ' kg';
   const liquidados = () => new Set(Object.values(leer('emitidas', {})).flatMap(e => e.viajes));
   const estadoDe = n => { const d = descargaDe(n); return liquidados().has(n) ? 'Liquidado' : !d ? 'En viaje' : d.kg < -TOLERANCIA ? 'Revisar dif.' : 'Descargado'; };
-  const estado1484 = () => estadoDe(1484);
-  const CHIP = { 'En viaje': 'bg-status-amber-bg text-status-amber', 'Descargado': 'bg-primary-tint text-primary', 'Revisar dif.': 'bg-status-red-bg text-status-red', 'Liquidado': 'bg-dark-surface-subtle text-dark-on-surface' };
+  const CHIP = { 'En viaje': 'bg-status-amber-bg text-status-amber', 'Descargado': 'bg-primary-tint text-primary', 'Revisar dif.': 'bg-status-red-bg text-status-red', 'Liquidado': 'bg-dark-surface-subtle text-dark-on-surface', 'Anulado': 'bg-dark-surface-subtle text-dark-on-surface-muted' };
   const pendientesDeLiquidar = () => {
     const ya = liquidados();
-    return [{ n: 1484, cliente: 'Acopio El Ceibal', importe: descarga ? importe1484 : 0 }, { n: 1483, cliente: 'Áridos del Valle', importe: 245685 }, { n: 1482, cliente: 'Cereales Don Luis', importe: 942720 },
-      ...viajesNuevos().map(v => ({ n: v.n, cliente: v.empresa, importe: Math.round((descargaDe(v.n)?.destino || 0) * (v.tarifa || 0)) }))]
-      .filter(v => v.importe && !ya.has(v.n));
+    return viajes().reverse().map(v => ({ n: v.n, cliente: v.empresa, periodo: periodoDe(v), importe: Math.round((descargaDe(v.n)?.destino || 0) * (v.tarifa || 0)) })).filter(v => v.importe && !ya.has(v.n));
   };
 
   function pintarVencimientos() {                       // VTV, RTO y licencias por vencer, un renglón por cada una
@@ -232,31 +245,34 @@
     $$('[data-liq="viajes"]').forEach(el => { el.textContent = `${pend.length} viaje${pend.length === 1 ? '' : 's'}`; });
     $$('[data-liq="monto"]').forEach(el => { el.textContent = pesos(monto); });
     $$('[data-liq-link]').forEach(a => {
-      if (pend.length) a.href = `../liquidaci_n/code.html?cliente=${encodeURIComponent(pend[0].cliente)}&periodo=2`;
+      if (pend.length) a.href = `../liquidaci_n/code.html?cliente=${encodeURIComponent(pend[0].cliente)}&periodo=${pend[0].periodo}`;
     });
     const lista = $('[data-pendientes]').closest('section').querySelector('.divide-y');
     lista.lastElementChild.hidden = !pend.length;
-    const conFaltante = [V1484, ...viajesNuevos()].map(v => ({ ...v, d: descargaDe(v.n) })).filter(v => v.d && v.d.kg < -TOLERANCIA);
+    const conFaltante = viajes().map(v => ({ ...v, d: descargaDe(v.n) })).filter(v => v.d && v.d.kg < -TOLERANCIA);
     const base = [...lista.children].find(x => x.textContent.includes('1482'));
-    conFaltante.forEach(v => {                          // mismo formato que el renglón del 1482, arriba de todo
-      const fila = base.cloneNode(true);
+    const molde = base.cloneNode(true);
+    if (!conFaltante.some(v => v.n === 1482)) base.remove();
+    conFaltante.forEach(v => {                          // mismo formato que el renglón del 1482; los demás van arriba de todo
+      const fila = v.n === 1482 ? base : molde.cloneNode(true);
       const cambiar = nodo => nodo.childNodes.forEach(h => {
         if (h.nodeType !== 3) return cambiar(h);
         h.textContent = h.textContent.replace('1482', v.n).replace(corto('Cereales Don Luis'), () => corto(v.empresa)).replace('-640 kg', kilos(v.d.kg)).replace('640 kg', `${nf(-v.d.kg)} kg`);
       });
       cambiar(fila);
       (fila.matches('a') ? fila : $('a', fila)).href = v.n === 1484 ? '../detalle_de_viaje_1484/code.html' : `../viajes/code.html?viaje=${v.n}`;
-      lista.prepend(fila);
+      if (fila !== base) lista.prepend(fila);
     });
     $('[data-pendientes]').textContent = [...lista.children].filter(x => !x.hidden).length;
     if (!$('[data-fugas]')) return;
-    const pon = (k, v) => { $(k).textContent = v; }, merma = 115200 + conFaltante.reduce((a, v) => a - v.d.kg * VALOR_KG, 0);
-    if (conFaltante.length) { const u = conFaltante.at(-1); pon('[data-fugas="faltantes"]', `${3 + conFaltante.length} viajes con merma anormal · incluye #${u.n} (${kilos(u.d.kg)}) y #1482 (-640 kg)`); }
+    const pon = (k, v) => { $(k).textContent = v; }, merma = 57600 + conFaltante.reduce((a, v) => a - v.d.kg * VALOR_KG, 0);
+    // Dos faltantes ya cerrados del mes ($57.600) más los que siguen abiertos
+    pon('[data-fugas="faltantes"]', `${2 + conFaltante.length} viajes con merma anormal${conFaltante.length ? ' · incluye ' + conFaltante.slice(-2).reverse().map(v => `#${v.n} (${kilos(v.d.kg)})`).join(' y ') : ''}`);
     pon('[data-fugas="faltantes-monto"]', pesos(merma));
     pon('[data-fugas="total"]', pesos(680000 + merma + monto));
-    const donde = { 'C-01': 'viaje', 'C-02': 'viaje', 'C-05': 'viaje', 'C-08': 'viaje', 'C-04': 'descarga', 'C-07': 'descarga' };
+    const donde = { 'C-02': 'viaje', 'C-05': 'viaje', 'C-08': 'viaje', 'C-04': 'descarga', 'C-07': 'descarga' };
     const enTaller = 'C-03';                             // el taller no depende de los viajes
-    [V1484, ...viajesNuevos()].forEach((v, i, todos) => { if (v.camion !== enTaller) donde[v.camion] = todos.some(x => x.camion === v.camion && !descargaDe(x.n)) ? 'viaje' : 'descarga'; });
+    viajes().forEach((v, i, todos) => { if (v.camion !== enTaller) donde[v.camion] = todos.some(x => x.camion === v.camion && !descargaDe(x.n)) ? 'viaje' : 'descarga'; });
     [['viaje', 'En viaje'], ['descarga', 'En descarga']].forEach(([k, rotulo]) => {
       const l = Object.keys(donde).filter(c => donde[c] === k).sort(), c = $(`[data-ruta="${k}"]`);
       pon(`[data-ruta="${k}-n"]`, `${rotulo} (${l.length})`);
@@ -266,20 +282,26 @@
   if (pagina.startsWith('panel_')) pintarPanel();
 
   if (pagina === 'detalle_de_viaje_1484') {
-    const pon = (id, v) => { $('#d-' + id).textContent = v; }, est = estado1484();
-    const comision = Math.round(importe1484 * .16 / 100) * 100, directo = importe1484 - 444000 - 18000 - comision, neto = directo - 190000;
-    const pct = n => `${pesos(n)} (${Math.round(n / importe1484 * 100)}%)`;
+    const v = viajes().find(x => x.n === 1484);
+    if (!v) { avisarLuego('El viaje #1484 está anulado'); location.replace('../viajes/code.html'); return; }
+    const pon = (id, x) => { $('#d-' + id).textContent = x; }, est = estadoDe(1484), descarga = descargaDe(1484), t = nf(v.toneladas, 2) + ' t';
+    const importe = Math.round((descarga ? descarga.destino : v.toneladas) * (v.tarifa || 0)), faltante = !!descarga && descarga.kg < -TOLERANCIA;
+    const comision = Math.round(importe * .16 / 100) * 100, directo = importe - 444000 - 18000 - comision, neto = directo - 190000;
+    const pct = n => importe ? `${pesos(n)} (${Math.round(n / importe * 100)}%)` : '—';
+    pon('titulo', `Viaje #1484 · ${nom(v.empresa)}`); pon('carga', nom(v.carga)); pon('equipo', `${v.camion} / ${v.batea} · ${nom(v.chofer)}`); pon('origen', `${v.origen} (${v.fecha})`); pon('peso', t); pon('chofer', nom(v.chofer));
     pon('estado', est); $('#d-estado').className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-sm text-label-sm ' + CHIP[est];
-    pon('rotulo', descarga ? 'Facturado' : 'Estimado con peso de origen');
-    pon('importe', pesos(importe1484)); pon('comision', '-' + pesos(comision)); pon('directo', pct(directo)); pon('neto', pct(neto));
-    $('#d-liquidar').hidden = !descarga || est === 'Liquidado';
-    pon('llegada', `${nom('Acopio El Ceibal')} (${descarga ? '24/06' : 'en camino'})`);
+    pon('rotulo', !v.tarifa ? 'Falta la tarifa' : descarga ? 'Facturado' : 'Estimado con peso de origen');
+    pon('importe', v.tarifa ? pesos(importe) : 'A tarifar'); pon('comision', '-' + pesos(comision)); pon('directo', pct(directo)); pon('neto', pct(neto));
+    $('#d-liquidar').hidden = !descarga || !v.tarifa || est === 'Liquidado'; $('#d-editar').hidden = est === 'Liquidado';
+    $('#d-liquidar').href = `../liquidaci_n/code.html?cliente=${encodeURIComponent(v.empresa)}&periodo=${periodoDe(v)}`;
+    pon('llegada', `${nom(v.empresa)} (${descarga ? descarga.fecha || v.fecha : 'en camino'})`);
     pon('destino', descarga ? nf(descarga.destino, 2) + ' t' : '—'); pon('dif', descarga ? kilos(descarga.kg) : '—');
     $('#d-caja').className = 'p-2.5 rounded ' + (!descarga ? 'bg-dark-surface-subtle' : faltante ? 'bg-status-red-bg text-status-red' : descarga.kg > TOLERANCIA ? 'bg-status-amber-bg text-status-amber' : 'bg-status-green-bg text-status-green');
     const conEjemplo = descarga?.destino === 30.16;     // el ticket dibujado solo vale para ese peso
     $('#d-ticket').hidden = !conEjemplo; $('#d-ticket-n').hidden = !conEjemplo; $('#d-ticket-nota').hidden = conEjemplo;
-    pon('ticket-nota', !descarga ? 'Todavía no hay ticket: el camión está en viaje.' : descarga.foto ? `El chofer adjuntó la foto ${descarga.foto}. En esta demostración la imagen no se guarda.` : 'El chofer confirmó la descarga sin adjuntar la foto del ticket.');
-    if (faltante) pon('carta', `La carta de porte dice 30,20 t y la balanza de destino ${nf(descarga.destino, 2)} t: faltan ${nf(-descarga.kg)} kg.`);
+    pon('ticket-nota', !descarga ? 'Todavía no hay ticket: el camión está en viaje.' : descarga.foto ? `El chofer adjuntó la foto ${descarga.foto}. En esta demostración la imagen no se guarda.` : 'La descarga se confirmó sin adjuntar la foto del ticket.');
+    if (v.toneladas !== 30.2) pon('carta', `La carta de porte dice 30,20 t y el viaje tiene cargadas ${t} en origen.`);
+    else if (faltante) pon('carta', `La carta de porte dice 30,20 t y la balanza de destino ${nf(descarga.destino, 2)} t: faltan ${nf(-descarga.kg)} kg.`);
   }
 
   // Si el chofer carga algo en otra pestaña del mismo navegador, la oficina se actualiza sola.
@@ -323,7 +345,7 @@
         }, 'Registrar cobro');
     },
     'cargar-viaje': () => cargarViaje(),
-    'limpiar-filtros'() { filtros.forEach(f => { $('#f-' + f).value = 'todos'; }); filtrarViajes(); },
+    'limpiar-filtros': () => limpiarFiltros(),
     'exportar-cierre': () => exportarCierre(),
     emitir: () => emitir(),
     'carta-porte'() {
@@ -359,66 +381,83 @@
   // La tarifa queda guardada con el viaje: si después cambia en Ajustes, este no se toca.
   const tarifaDe = f => {                               // si no es su carga habitual, vale la última que se puso para esa misma carga
     const e = buscar('empresas', f.empresa);
-    return e && e.carga === f.carga ? e.tarifa : viajesNuevos(true).filter(v => v.empresa === f.empresa && v.carga === f.carga && v.tarifa).at(-1)?.tarifa || 0;
+    return e && e.carga === f.carga ? e.tarifa : viajes(true).filter(v => v.empresa === f.empresa && v.carga === f.carga && v.tarifa).at(-1)?.tarifa || 0;
   };
-  function pintarViajesNuevos() {
-    $$('#viajes-tbody tr[data-nuevo]').forEach(tr => tr.remove());
-    viajesNuevos().forEach(v => {
-      const tr = document.createElement('tr'), d = descargaDe(v.n), est = estadoDe(v.n), falta = !!d && d.kg < -TOLERANCIA;
-      Object.assign(tr.dataset, { nuevo: '', fecha: v.fecha, empresa: v.empresa, camion: v.camion, estado: est });
+  const sinTildes = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  function pintarViajes() {
+    $$('#viajes-tbody tr[data-vivo]').forEach(tr => tr.remove());
+    todosLosViajes().forEach(v => {
+      const tr = document.createElement('tr'), d = descargaDe(v.n), est = v.anulado ? 'Anulado' : estadoDe(v.n), falta = !!d && d.kg < -TOLERANCIA;
+      Object.assign(tr.dataset, { vivo: '', fecha: v.fecha, empresa: v.empresa, camion: v.camion, estado: est });
       tr.className = est === 'Revisar dif.' ? 'bg-status-red-bg/40 hover:bg-status-red-bg/60' : 'hover:bg-dark-surface';
       const c = 'px-3 py-3', m = c + ' text-right font-mono tabular-nums';
-      tr.innerHTML = `<td class="${c} font-mono font-semibold">${v.n}</td><td class="${c} font-mono tabular-nums">${esc(v.fecha)}</td><td class="${c} font-medium">${esc(nom(v.empresa))}</td>
+      tr.innerHTML = `<td class="${c} font-mono font-semibold text-primary">${v.n === 1484 && !v.anulado ? '<a href="../detalle_de_viaje_1484/code.html" class="hover:underline">1484</a>' : v.n}</td><td class="${c} font-mono tabular-nums">${esc(v.fecha)}</td><td class="${c} font-medium">${esc(nom(v.empresa))}</td>
         <td class="${c}">${esc(nom(v.carga))} · ${esc(v.origen)}</td><td class="${c} font-mono">${esc(v.camion)} / ${esc(v.batea)}</td><td class="${c}">${esc(nom(v.chofer))}</td>
-        <td class="${m}">${nf(v.toneladas, 2)}</td><td class="${m} ${d ? '' : 'text-dark-on-surface-muted'}">${d ? nf(d.destino, 2) : '—'}</td><td class="${m} ${falta ? 'text-status-red' : 'text-dark-on-surface-muted'}">${d ? kilos(d.kg) : '—'}</td><td class="${m} ${v.tarifa ? 'font-semibold' : 'text-dark-on-surface-muted'}">${v.tarifa ? pesos((d ? d.destino : v.toneladas) * v.tarifa) : 'A tarifar'}</td>
-        <td class="${c}"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm text-label-sm ${CHIP[est]}">${est}</span></td>`;
+        <td class="${m}">${nf(v.toneladas, 2)}</td><td class="${m} ${d ? '' : 'text-dark-on-surface-muted'}">${d ? nf(d.destino, 2) : '—'}</td><td class="${m} ${falta ? 'text-status-red' : 'text-dark-on-surface-muted'}">${d ? kilos(d.kg) : '—'}</td><td class="${m} ${v.tarifa ? 'font-semibold' : 'text-status-amber'}">${v.tarifa ? pesos((d ? d.destino : v.toneladas) * v.tarifa) : 'A tarifar'}</td>
+        <td class="${c}"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm text-label-sm whitespace-nowrap ${CHIP[est]}">${est}</span></td>`;
       $('#viajes-tbody').prepend(tr);
     });
-    $('#viajes-titulo').textContent = `${184 + viajesNuevos().length} viajes del 1 al 24 de junio`;
-    actualizarEstados(); prepararFilas(); filtrarViajes();
-  }
-  function actualizarEstados() {
-    const fila = n => $$('#viajes-tbody tr').find(r => r.cells[0].textContent.trim() === String(n));
-    const estado = (tr, est) => { tr.dataset.estado = est; const s = $('span', tr.cells[10]); s.textContent = est; s.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-sm text-label-sm ' + CHIP[est]; };
-    const tr = fila(1484);
-    tr.cells[7].textContent = descarga ? nf(descarga.destino, 2) : '—';
-    tr.cells[8].textContent = descarga ? kilos(descarga.kg) : '—';
-    tr.cells[8].classList.toggle('text-status-red', faltante); tr.cells[8].classList.toggle('text-dark-on-surface-muted', !faltante);
-    tr.cells[9].textContent = pesos(importe1484);
-    tr.className = faltante ? 'bg-status-red-bg/40 hover:bg-status-red-bg/60' : 'hover:bg-dark-surface';
-    estado(tr, estado1484());
-    [1482, 1483].filter(n => liquidados().has(n)).forEach(n => estado(fila(n), 'Liquidado'));
-  }
-  function prepararFilas() {
     $$('#viajes-tbody tr').forEach(tr => {
       const td = tr.cells[0], n = td.textContent.trim();
-      if (n === '1484' || $('button', td)) return;          // 1484 tiene su pantalla de detalle
+      if ($('button', td) || (n === '1484' && $('a', td))) return;   // 1484 tiene su pantalla de detalle
       td.innerHTML = `<button type="button" class="hover:underline text-primary">${n}</button>`;
-      $('button', td).onclick = () => verViaje(n);
+      $('button', td).onclick = () => verViaje(+n);
     });
+    $('#viajes-titulo').textContent = `${HISTORICOS + viajes().length} viajes del 1 al 24 de junio`;
+    filtrarViajes();
   }
+  // Quién tocó el viaje, en orden
+  function historial(n) {
+    const de = (k, alta, corregido, baja) => leer(k, []).filter(x => !x.enCola && idDe[k](x) === n).map(x => `${x.anulado ? baja : x.corrige ? corregido : x.recupera ? 'Recuperado' : alta} por ${x.por === 'chofer' ? 'el chofer' : 'la oficina'}`);
+    return [...de('viajes', 'Viaje cargado', 'Datos corregidos', 'Viaje anulado'), ...de('descargas', 'Descarga cargada', 'Descarga corregida', 'Descarga borrada')].filter((x, i, l) => x !== l[i - 1]);
+  }
+  const numeroLiquidacion = n => Object.values(leer('emitidas', {})).find(e => e.viajes.includes(n))?.numero;
+  const limpio = ({ id, anulado, corrige, recupera, enCola: _, ...v }) => v;
+  const nota = x => `<p class="demo-nota">${esc(x)}</p>`;
   function verViaje(n) {
-    const tr = $$('#viajes-tbody tr').find(r => r.cells[0].textContent.trim() === n);
-    if (!tr) return;
+    const tr = $$('#viajes-tbody tr').find(r => r.cells[0].textContent.trim() === String(n));
+    if (!tr) return avisar(`El viaje #${n} no está en esta muestra`, true);
     const rot = $$('thead th', tr.closest('table')).map(t => t.textContent.trim());
-    const v = viajesNuevos().find(x => x.n === +n), filas = [...tr.cells].slice(1).map((c, i) => [rot[i + 1], c.textContent.trim()]);
-    if (v && (v.corrige || descargaDe(v.n)?.corrige)) filas.push(['Corregido por el chofer', 'Sí']);
-    if (!v || v.tarifa) return ventana('Viaje #' + n, ficha(filas));
-    ventana('Viaje #' + n, ficha(filas) + campo('tarifa', 'Tarifa por tonelada ($)', 'inputmode="decimal" placeholder="32.000"') + '<p class="demo-nota">Esa carga no es la habitual de la empresa. Sin tarifa no se puede liquidar.</p>', f => {
-      const tarifa = numero(f.tarifa);
-      if (!(tarifa > 0)) return 'Escribí la tarifa, por ejemplo 32.000.';
-      const { id, ...viaje } = v;
-      if (agregar('viajes', { ...viaje, tarifa, por: 'oficina' })) { pintarViajesNuevos(); avisar(`Tarifa del viaje #${n} guardada`); }
-    }, 'Guardar tarifa');
+    const filas = [...tr.cells].slice(1).map((c, i) => [rot[i + 1], c.textContent.trim()]);
+    const v = todosLosViajes().find(x => x.n === n), h = historial(n), pasos = h.length ? nota(h.join('. ') + '.') : '';
+    if (!v || liquidados().has(n)) {
+      const num = numeroLiquidacion(n);
+      return ventana('Viaje #' + n, ficha(filas) + pasos + nota(`Ya está ${num ? `en la liquidación ${num}` : 'liquidado'}: no se puede modificar.`));
+    }
+    if (v.anulado) return ventana('Viaje #' + n, ficha(filas) + pasos, () => {
+      if (agregar('viajes', { ...limpio(v), recupera: true, por: 'oficina' })) { limpiarFiltros(); pintarViajes(); avisar(`Viaje #${n} recuperado`); }
+    }, 'Recuperar viaje', 'Cerrar');
+    const d = ventana('Viaje #' + n, ficha(filas) + pasos + (v.tarifa ? '' : nota('Sin tarifa no se puede liquidar. Cargala con Editar.')), () => { setTimeout(() => formViaje(n)); }, 'Editar', 'Cerrar');
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'peligro'; b.textContent = 'Anular'; $('.demo-acciones', d).prepend(b);
+    b.onclick = () => { $('[data-cerrar]', d).click(); anularViaje(n); };
   }
+  function anularViaje(n) {
+    ventana(`Anular viaje #${n}`, '<p>Deja de contar en el panel y en Liquidación. No se borra: lo encontrás con el estado Anulado y lo podés recuperar.</p>', () => {
+      if (liquidados().has(n)) return 'Este viaje se acaba de liquidar: ya no se puede anular.';
+      const v = viajes().find(x => x.n === n);
+      if (v && agregar('viajes', { ...limpio(v), anulado: true, por: 'oficina' })) { pintarViajes(); avisar(`Viaje #${n} anulado`); }
+    }, 'Anular viaje');
+  }
+  function limpiarFiltros() { filtros.forEach(f => { $('#f-' + f).value = 'todos'; }); $('#f-buscar').value = ''; filtrarViajes(); }
   function filtrarViajes() {
-    const sel = Object.fromEntries(filtros.map(f => [f, $('#f-' + f).value]));
+    const sel = Object.fromEntries(filtros.map(f => [f, $('#f-' + f).value])), palabras = sinTildes($('#f-buscar').value).replace(/#/g, '').split(/\s+/).filter(Boolean);
     let n = 0;
-    $$('#viajes-tbody tr').forEach(r => { r.hidden = !filtros.every(f => sel[f] === 'todos' || r.dataset[f] === sel[f]); if (!r.hidden) n++; });
+    $$('#viajes-tbody tr').forEach(r => {
+      const txt = sinTildes([...r.cells].map(c => c.textContent).join(' '));
+      r.hidden = !filtros.every(f => sel[f] === 'todos' || r.dataset[f] === sel[f]) || (r.dataset.estado === 'Anulado' && sel.estado !== 'Anulado') || !palabras.every(p => txt.includes(p));
+      if (!r.hidden) n++;
+    });
+    const url = new URLSearchParams([...filtros.filter(f => sel[f] !== 'todos').map(f => [f, sel[f]]), ...(palabras.length ? [['buscar', $('#f-buscar').value.trim()]] : [])]).toString();
+    history.replaceState(null, '', location.pathname + (url && '?' + url));   // los filtros se mantienen al actualizarse la pantalla
+    const filtrando = palabras.length || filtros.some(f => sel[f] !== 'todos');
     $('#viajes-vacio').hidden = n > 0;
     $('#viajes-pie').hidden = n === 0;
-    $('#viajes-pie').textContent = `Mostrando ${n} de ${184 + viajesNuevos().length} viajes (muestra de demostración)`;
+    $('#viajes-pie').innerHTML = `Mostrando ${n} de ${HISTORICOS + viajes().length} viajes (muestra de demostración)${filtrando ? ' <button type="button" data-accion="limpiar-filtros" class="ml-2 font-semibold text-primary hover:underline">Limpiar filtros</button>' : ''}`;
   }
+  // Orígenes para elegir: primero los que ya se usaron para esa empresa.
+  const CONOCIDOS = { 'Ingenio Norte': ['Finca La Cruz', 'Finca Santa Rosa'], 'Acopio El Ceibal': ['Campo San José'], 'Áridos del Valle': ['Cantera Río Seco'], 'Agro Las Lomas': ['Estancia El Tala'], 'Cereales Don Luis': ['Lote Las Toscas'] };
+  const origenesDe = emp => [...new Set([...viajes(true).filter(v => v.empresa === emp).map(v => v.origen).reverse(), ...(CONOCIDOS[emp] || [])])].slice(0, 3);
   const proximoNumero = () => Math.max(1485, ...leer('viajes', []).map(v => v.n)) + 1;
   function errorViaje(f) {
     if (!f.origen.trim()) return 'Falta el origen.';
@@ -426,33 +465,68 @@
     if (isNaN(t)) return 'Escribí las toneladas, por ejemplo 30,20.';
     if (t < 1 || t > 60) return `¿${nf(t, 2)} toneladas? Revisá el número: tiene que estar entre 1 y 60.`;
   }
-  function cargarViaje() {
-    const d = ventana('Cargar viaje', lista('empresa', 'Empresa destino', activos('empresas')) + lista('carga', 'Carga', activos('cargas')) + campo('origen', 'Origen') +
-      lista('chofer', 'Chofer', activos('choferes')) + lista('camion', 'Camión', activos('camiones')) + lista('batea', 'Batea', activos('bateas')) + campo('toneladas', 'Toneladas en origen', 'inputmode="decimal" placeholder="30,20"'),
+  // Cargar y editar usan el mismo formulario. n: viaje a editar; sin n, uno nuevo.
+  function formViaje(n) {
+    const v = n ? viajes().find(x => x.n === n) : null, antes = v && descargaDe(n), iso = f => `2026-${f.slice(3)}-${f.slice(0, 2)}`;
+    const op = (k, id) => { const a = activos(k); return id && !a.some(x => x[0] === id) ? [...a, [id, nom(id)]] : a; };
+    const precio = x => x ? nf(x, Number.isInteger(x) ? 0 : 2) : '';
+    const d = ventana(v ? `Editar viaje #${n}` : 'Cargar viaje', `<div class="demo-dos">
+      ${lista('empresa', 'Empresa destino', op('empresas', v?.empresa), v?.empresa)}${campo('fecha', 'Fecha', `type="date" min="2026-06-01" max="${HOY_ISO}" value="${v ? iso(v.fecha) : HOY_ISO}"`)}
+      ${lista('carga', 'Carga', op('cargas', v?.carga), v?.carga)}${campo('origen', 'Origen', `list="lista-origenes" autocomplete="off" value="${esc(v?.origen || '')}"`)}
+      ${lista('chofer', 'Chofer', op('choferes', v?.chofer), v?.chofer)}${lista('camion', 'Camión', op('camiones', v?.camion), v?.camion)}
+      ${lista('batea', 'Batea', op('bateas', v?.batea), v?.batea)}${campo('tarifa', 'Tarifa por tonelada ($)', `inputmode="decimal" placeholder="32.000" value="${precio(v?.tarifa)}"`)}
+      ${campo('toneladas', 'Toneladas en origen', `inputmode="decimal" placeholder="30,20" value="${v ? nf(v.toneladas, 2) : ''}"`)}${campo('destino', 'Toneladas en destino', `inputmode="decimal" placeholder="Vacío si está en viaje" value="${antes ? nf(antes.destino, 2) : ''}"`)}
+      </div><datalist id="lista-origenes"></datalist>`,
       f => {
         const err = errorViaje(f);
         if (err) return err;
-        const n = proximoNumero();
-        if (agregar('viajes', { ...f, n, tarifa: tarifaDe(f), toneladas: toneladas(f.toneladas), fecha: HOY, por: 'oficina' })) { pintarViajesNuevos(); avisar(`Viaje #${n} cargado`); }
-      }, 'Cargar viaje');
-    habituales($('form', d));
+        if (!(f.fecha >= '2026-06-01' && f.fecha <= HOY_ISO)) return 'La fecha tiene que estar entre el 01/06 y hoy.';
+        const t = toneladas(f.toneladas), tarifa = f.tarifa.trim() ? numero(f.tarifa) : 0, destino = f.destino.trim() ? toneladas(f.destino) : null;
+        if (f.tarifa.trim() && !(tarifa > 0)) return 'Escribí la tarifa, por ejemplo 32.000. Si todavía no la sabés, dejala vacía.';
+        if (Number.isNaN(destino)) return 'Escribí las toneladas en destino, por ejemplo 30,16. Si está en viaje, dejalo vacío.';
+        const kg = destino === null ? 0 : Math.round((destino - t) * 1000);
+        if (Math.abs(kg) > 5000) return `Entre origen y destino hay ${nf(Math.abs(kg))} kg de diferencia. Revisá los pesos.`;
+        if (v && liquidados().has(n)) return 'Este viaje se acaba de liquidar: ya no se puede modificar.';
+        const dato = { fecha: f.fecha.slice(8) + '/' + f.fecha.slice(5, 7), empresa: f.empresa, carga: f.carga, origen: f.origen.trim(), chofer: f.chofer, camion: f.camion, batea: f.batea, toneladas: t, tarifa };
+        const num = n || proximoNumero(), cambioDatos = !v || Object.keys(dato).some(k => dato[k] !== (v[k] || (k === 'tarifa' ? 0 : v[k]))), cambioDestino = destino !== (antes ? antes.destino : null);
+        if (!cambioDatos && !cambioDestino) return void avisar('No había cambios para guardar');
+        const actual = v && (viajes().find(x => x.n === n) || v);
+        if (cambioDatos && !agregar('viajes', { ...(actual && limpio(actual)), ...dato, n: num, por: 'oficina', ...(v && { corrige: true }) })) return 'No se pudo guardar.';
+        if (cambioDestino && !agregar('descargas', destino === null ? { n: num, anulado: true, por: 'oficina' } : { n: num, fecha: dato.fecha, destino, kg, foto: antes?.foto || null, por: 'oficina', ...(antes && { corrige: true }) })) return 'No se pudo guardar el peso en destino.';
+        limpiarFiltros(); pintarViajes(); avisar(v ? `Viaje #${n} corregido` : `Viaje #${num} cargado`);
+      }, v ? 'Guardar cambios' : 'Cargar viaje');
+    d.classList.add('ancha');
+    const form = $('form', d), e = form.elements;
+    habituales(form, !v);
+    const origenes = () => { $('#lista-origenes', d).innerHTML = origenesDe(e.empresa.value).map(o => `<option value="${esc(o)}">`).join(''); };
+    const tarifa = () => { e.tarifa.value = precio(tarifaDe({ empresa: e.empresa.value, carga: e.carga.value })); };
+    e.empresa.addEventListener('change', () => { origenes(); tarifa(); }); e.carga.addEventListener('change', tarifa);
+    origenes(); if (!v) tarifa(); else if (!v.tarifa) e.tarifa.focus();
   }
+  const cargarViaje = () => formViaje();
   // Al elegir la empresa se completa su carga, y al elegir el chofer, su equipo.
-  function habituales(form) {
+  function habituales(form, yaMismo = true) {
     const poner = (n, v) => { const el = form.elements[n]; if (v && [...el.options].some(o => o.value === v)) el.value = v; };
     const porEmpresa = () => poner('carga', buscar('empresas', form.elements.empresa.value)?.carga);
     const porChofer = id => { const c = buscar('choferes', id); poner('camion', c?.camion); poner('batea', c?.batea); };
-    form.elements.empresa.addEventListener('change', porEmpresa); porEmpresa();
+    form.elements.empresa.addEventListener('change', porEmpresa); if (yaMismo) porEmpresa();
     const ch = form.elements.chofer;
-    if (ch) { ch.addEventListener('change', () => porChofer(ch.value)); porChofer(ch.value); } else porChofer('D. Rojas');
+    if (ch) { ch.addEventListener('change', () => porChofer(ch.value)); if (yaMismo) porChofer(ch.value); } else porChofer('D. Rojas');
   }
   if (pagina === 'viajes') {
     const conHistorial = k => CAT[k].map(x => [x.id, (x.nombre || x.id) + (x.baja ? ' (de baja)' : '')]);
     $('#f-empresa').innerHTML = opcionesHtml([['todos', 'Todas las empresas'], ...conHistorial('empresas')]);
     $('#f-camion').innerHTML = opcionesHtml([['todos', 'Todos los camiones'], ...conHistorial('camiones')]);
-    filtros.forEach(f => { $('#f-' + f).onchange = filtrarViajes; });
-    pintarViajesNuevos();
-    if (params.has('viaje')) verViaje(params.get('viaje'));
+    filtros.forEach(f => { const s = $('#f-' + f), v = params.get(f); if ([...s.options].some(o => o.value === v)) s.value = v; s.onchange = filtrarViajes; });
+    $('#f-buscar').oninput = filtrarViajes; $('#f-buscar').value = params.get('buscar') || '';
+    $('#viajes-tbody').addEventListener('click', e => {   // toda la fila abre el viaje, salvo que se esté copiando un texto
+      const tr = e.target.closest('tr');
+      if (tr && !e.target.closest('a, button') && !String(getSelection())) verViaje(+tr.cells[0].textContent);
+    });
+    pintarViajes();
+    if (params.has('viaje')) verViaje(+params.get('viaje'));
+    const editar = +params.get('editar');
+    if (editar && viajes().some(v => v.n === editar)) { if (liquidados().has(editar)) verViaje(editar); else formViaje(editar); }
     if (params.has('nuevo')) cargarViaje();
   }
 
@@ -496,58 +570,76 @@
     'Ingenio Norte': { carga: 'Caña', tarifa: 9000, concepto: 'Flete de caña a ingenio', viajes: {
       1: lote(42, [1, 15], 1303, 1413, [{ n: 1414, dia: 15, t: 28 }, { n: 1407, dia: 14, t: 28.4 }, { n: 1392, dia: 12, t: 27.6 }, { n: 1376, dia: 10, t: 28 }]),
       2: lote(28, [16, 23], 1418, 1478) } },
-    'Acopio El Ceibal': { carga: 'Soja', tarifa: 32000, concepto: 'Flete de soja a acopio', viajes: { 1: [], 2: descarga ? [{ n: 1484, dia: 24, t: descarga.destino }] : [] } },
-    'Áridos del Valle': { carga: 'Ripio', tarifa: 8250, concepto: 'Flete de áridos', viajes: { 1: [], 2: [{ n: 1483, dia: 24, t: 29.78 }] } },
-    'Cereales Don Luis': { carga: 'Soja', tarifa: 32000, concepto: 'Flete de soja a acopio', viajes: { 1: [], 2: [{ n: 1482, dia: 23, t: 29.46 }] } },
+    'Acopio El Ceibal': { carga: 'Soja', tarifa: 32000, concepto: 'Flete de soja a acopio', viajes: { 1: [], 2: [] } },
+    'Áridos del Valle': { carga: 'Ripio', tarifa: 8250, concepto: 'Flete de áridos', viajes: { 1: [], 2: [] } },
+    'Cereales Don Luis': { carga: 'Soja', tarifa: 32000, concepto: 'Flete de soja a acopio', viajes: { 1: [], 2: [] } },
   };
-  // Un viaje nuevo se puede liquidar cuando está descargado y tiene tarifa.
-  const descargados = id => viajesNuevos().filter(v => v.empresa === id && descargaDe(v.n));
+  // Un viaje se puede liquidar cuando está descargado y tiene tarifa.
+  const descargados = id => viajes().filter(v => v.empresa === id && descargaDe(v.n));
   const CLIENTES = Object.fromEntries(CAT.empresas.filter(e => LOTES[e.id] || !e.baja || descargados(e.id).length).map(e => {
     const l = LOTES[e.id] || { carga: e.carga, tarifa: e.tarifa, viajes: { 1: [], 2: [] } };
-    const nuevos = descargados(e.id).filter(v => v.tarifa).map(v => ({ n: v.n, dia: 24, t: descargaDe(v.n).destino, tarifa: v.tarifa, carga: v.carga }));
-    return [e.id, { ...l, razon: e.razon, plazo: e.plazo, viajes: { 1: l.viajes[1], 2: [...nuevos.reverse(), ...l.viajes[2]] } }];
+    const sueltos = descargados(e.id).filter(v => v.tarifa).reverse().map(v => ({ n: v.n, dia: parseInt(v.fecha, 10), t: descargaDe(v.n).destino, tarifa: v.tarifa, carga: v.carga, per: periodoDe(v) }));
+    const de = per => [...sueltos.filter(v => v.per === per), ...l.viajes[per]];
+    return [e.id, { ...l, razon: e.razon, plazo: e.plazo, viajes: { 1: de('1'), 2: de('2') } }];
   }));
   const vencePago = (per, plazo) => { const d = new Date(2026, 5, per === '1' ? 15 : 24); d.setDate(d.getDate() + plazo); return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`; };
-  const YA_EMITIDAS = { 'Ingenio Norte|1': { numero: '0014-00089', fecha: '16/06' } };
+  const YA_EMITIDAS = { 'Ingenio Norte|1': { numero: '0014-00089', fecha: '16/06', viajes: LOTES['Ingenio Norte'].viajes[1].map(v => v.n) } };
   const emitidas = () => ({ ...YA_EMITIDAS, ...leer('emitidas', {}) });
-  const liqClave = () => $('#liq-cliente').value + '|' + $('#liq-periodo').value;
   const liqProximo = () => '0014-' + String(90 + Object.keys(leer('emitidas', {})).length).padStart(5, '0');
   // Un período puede tener más de una liquidación: lo que se descarga después de emitir entra en la siguiente.
   let viendo = null;                                    // liquidación emitida que se está mirando
+  function deCliente(cli, per) {                        // lo emitido y lo pendiente de un cliente en un período
+    const k = cli + '|' + per, todas = emitidas(), del = CLIENTES[cli].viajes[per];
+    const hechas = Object.keys(todas).filter(x => x === k || x.startsWith(k + '|')), ya = new Set(Object.values(todas).flatMap(e => e.viajes));
+    const suyos = viajes().filter(v => v.empresa === cli && periodoDe(v) === per);
+    return { k, todas, del, hechas, pend: del.filter(v => !ya.has(v.n)), sinTarifa: suyos.filter(v => !v.tarifa && descargaDe(v.n)), enCamino: suyos.filter(v => !descargaDe(v.n)) };
+  }
+  const plural = n => `${n} viaje${n === 1 ? '' : 's'}`;
+  const tarifaEn = c => v => v.tarifa || c.tarifa, importeEn = c => v => Math.round(v.t * tarifaEn(c)(v));
+  const sumar = (l, f) => l.reduce((a, v) => a + f(v), 0), sumarT = l => Math.round(sumar(l, v => v.t) * 1000) / 1000;
   function liqEstado() {
-    const cli = $('#liq-cliente').value, per = $('#liq-periodo').value, c = CLIENTES[cli], k = liqClave(), todas = emitidas();
-    const hechas = Object.keys(todas).filter(x => x === k || x.startsWith(k + '|')), del = c.viajes[per];
-    const ya = new Set(hechas.flatMap(x => todas[x].viajes || del.map(v => v.n))), pend = del.filter(v => !ya.has(v.n));
-    const ver = viendo || (!pend.length && hechas.at(-1)) || null, emi = ver && todas[ver];
-    const filas = emi ? del.filter(v => !emi.viajes || emi.viajes.includes(v.n)) : pend;
+    const cli = $('#liq-cliente').value, per = $('#liq-periodo').value, c = CLIENTES[cli], x = deCliente(cli, per);
+    const ver = viendo || (!x.pend.length && x.hechas.at(-1)) || null, emi = ver && x.todas[ver];
+    // Lo emitido se muestra tal como salió, aunque después llegue una corrección
+    const filas = emi ? emi.detalle || x.del.filter(v => emi.viajes.includes(v.n)) : x.pend;
     const marcados = new Set($$('#liq-tbody input:checked').map(i => +i.value)), sel = filas.filter(v => marcados.has(v.n));
-    const t = Math.round(sel.reduce((a, v) => a + v.t, 0) * 1000) / 1000, tar = v => v.tarifa || c.tarifa;
-    return { cli, per, c, k, hechas, todas, pend, ver, emi, filas, sel, t, tar, total: Math.round(sel.reduce((a, v) => a + v.t * tar(v), 0)) };
+    return { ...x, cli, per, c, ver, emi, filas, sel, t: sumarT(sel), tar: tarifaEn(c), imp: importeEn(c), total: sumar(sel, importeEn(c)) };
+  }
+  // Todo lo que falta liquidar, de mayor a menor importe
+  const porLiquidar = () => Object.keys(CLIENTES).flatMap(cli => ['1', '2'].map(per => { const x = deCliente(cli, per); return { cli, per, ...x, total: sumar(x.pend, importeEn(CLIENTES[cli])) }; }))
+    .filter(x => x.pend.length || x.sinTarifa.length).sort((a, b) => b.total - a.total);
+  function pintarPorLiquidar() {
+    const l = porLiquidar(), cli = $('#liq-cliente').value, per = $('#liq-periodo').value;
+    $('#liq-faltan-total').textContent = l.length ? pesos(sumar(l, x => x.total)) : '';
+    $('#liq-faltan').innerHTML = l.map(x => `<button type="button" class="liq-cliente" data-cli="${esc(x.cli)}" data-per="${x.per}" aria-pressed="${x.cli === cli && x.per === per && !viendo}">
+      <span class="nombre">${esc(nom(x.cli))}</span><span class="monto font-mono">${x.pend.length ? pesos(x.total) : 'A tarifar'}</span>
+      <span class="nota">${[x.pend.length && `${plural(x.pend.length)}, ${nf(sumarT(x.pend), 2)} t`, x.per === '1' && '1 al 15 de junio'].filter(Boolean).join(', ')}</span>
+      ${x.sinTarifa.length ? `<span class="nota falta">${plural(x.sinTarifa.length)} sin tarifa</span>` : ''}</button>`).join('') || '<p class="text-body-sm text-dark-on-surface-muted">No falta liquidar nada. Los viajes aparecen acá cuando se descargan.</p>';
   }
   function pintarLote() {
-    const { filas, emi, tar } = liqEstado();
+    const { c, filas, emi, imp } = liqEstado();
     $('#liq-tbody').innerHTML = filas.map(v => `<tr>
       <td class="px-3 py-2.5"><input type="checkbox" value="${v.n}" checked ${emi ? 'disabled' : ''} aria-label="Viaje ${v.n}" class="rounded border-dark-outline-strong text-primary"></td>
-      <td class="px-3 py-2.5 font-mono font-semibold">#${v.n}</td><td class="px-3 py-2.5 font-mono">${String(v.dia).padStart(2, '0')}/06</td>
-      <td class="px-3 py-2.5 text-right font-mono tabular-nums">${nf(v.t, 2)}</td><td class="px-4 py-2.5 text-right font-mono font-semibold tabular-nums">${pesos(v.t * tar(v))}</td></tr>`).join('');
-    pintarTotales();
+      <td class="px-3 py-2.5 font-mono font-semibold">#${v.n}</td><td class="px-3 py-2.5 font-mono">${String(v.dia).padStart(2, '0')}/06</td><td class="px-3 py-2.5">${esc(nom(v.carga || c.carga))}</td>
+      <td class="px-3 py-2.5 text-right font-mono tabular-nums">${nf(v.t, 2)}</td><td class="px-4 py-2.5 text-right font-mono font-semibold tabular-nums">${pesos(imp(v))}</td></tr>`).join('');
+    pintarTotales(); pintarPorLiquidar();
+    // La elección queda en la dirección: si el chofer carga algo y la pantalla se actualiza, no se pierde
+    history.replaceState(null, '', '?' + new URLSearchParams({ cliente: $('#liq-cliente').value, periodo: $('#liq-periodo').value }));
   }
   function pintarTotales() {
-    const { cli, per, c, hechas, todas, pend, ver, emi, filas, sel, t, tar, total } = liqEstado(), todos = filas.length;
-    const tarifas = [...new Set((sel.length ? sel : filas).map(tar))], cargas = [...new Set(sel.map(v => v.carga || c.carga))];
-    const precio = tarifas.length > 1 ? 'Varias' : pesos(tarifas[0] ?? c.tarifa);
-    const perTxt = $('#liq-periodo').selectedOptions[0].textContent, plural = n => `${n} viaje${n === 1 ? '' : 's'}`;
+    const { cli, per, c, hechas, todas, pend, ver, emi, filas, sel, t, tar, imp, total, sinTarifa, enCamino } = liqEstado(), todos = filas.length;
+    const tarifas = [...new Set((sel.length ? sel : filas).map(tar))], precio = x => '$' + nf(x, Number.isInteger(x) ? 0 : 2);
+    const perTxt = $('#liq-periodo').selectedOptions[0].textContent;
     const pon = (id, v) => { $('#liq-' + id).textContent = v; };
     $$('#liq-tbody tr').forEach(tr => tr.classList.toggle('bg-primary-tint/50', $('input', tr).checked));
     pon('titulo', `${nom(cli)} · ${perTxt}`);
     pon('resumen', `${plural(sel.length)} seleccionado${sel.length === 1 ? '' : 's'} · ${nf(t, 2)} t`);
-    pon('tarifa', tarifas.length > 1 ? 'Varias tarifas' : precio + ' / t');
-    const sinTarifa = per === '2' ? descargados(cli).filter(v => !v.tarifa).length : 0, enCamino = per === '2' ? [V1484, ...viajesNuevos()].filter(v => v.empresa === cli && !descargaDe(v.n)).length : 0;
+    pon('tarifa', tarifas.length > 1 ? 'Varias tarifas' : precio(tarifas[0] ?? c.tarifa) + ' / t');
     const enlace = (clave, txt) => `<button type="button" data-ver="${esc(clave)}" class="font-semibold text-primary hover:underline">${txt}</button>`;
     $('#liq-pie').innerHTML = [
       emi ? `Liquidación ${emi.numero} emitida el ${emi.fecha}` : todos ? `${sel.length} de ${plural(todos)} sin liquidar` : 'No hay viajes para liquidar en el período',
-      enCamino && `${plural(enCamino)} en camino: ${enCamino === 1 ? 'aparece acá cuando el chofer lo descarga' : 'aparecen acá cuando se descargan'}`,
-      sinTarifa && `<a href="../viajes/code.html" class="font-semibold text-status-amber hover:underline">${plural(sinTarifa)} sin tarifa: ${sinTarifa === 1 ? 'cargala' : 'cargalas'} desde Viajes</a>`,
+      enCamino.length && `${plural(enCamino.length)} en camino: ${enCamino.length === 1 ? 'aparece acá cuando se descarga' : 'aparecen acá cuando se descargan'}`,
+      sinTarifa.length && `<a href="../viajes/code.html?${sinTarifa.length === 1 ? 'editar=' + sinTarifa[0].n : 'buscar=a+tarifar'}" class="font-semibold text-status-amber hover:underline">${plural(sinTarifa.length)} sin tarifa: ${sinTarifa.length === 1 ? 'cargala' : 'cargalas'} desde Viajes</a>`,
       emi && pend.length && enlace('', `Liquidar ${pend.length === 1 ? 'el viaje que falta' : `los ${pend.length} que faltan`}`),
       ...hechas.filter(x => x !== ver).map(x => enlace(x, `Ver ${todas[x].numero}, ya emitida`)),
     ].filter(Boolean).map(x => `<div>${x}</div>`).join('');
@@ -556,8 +648,13 @@
     pon('numero', 'N° ' + (emi ? emi.numero : liqProximo() + ' (borrador)'));
     pon('fecha', 'Fecha: ' + (emi ? emi.fecha : HOY));
     pon('doc-cliente', emi?.razon ?? c.razon); pon('doc-periodo', perTxt);
-    pon('concepto', `${c.concepto && cargas.every(x => x === c.carga) ? c.concepto : 'Flete de ' + (cargas.length ? cargas : [c.carga]).map(x => nom(x).toLowerCase()).join(' y ')} (${plural(sel.length)})`); pon('cantidad', nf(t, Number.isInteger(t) ? 0 : 2) + ' t'); pon('doc-tarifa', precio);
-    pon('subtotal', pesos(total)); pon('total', pesos(total));
+    const renglones = new Map();                        // un renglón por cada carga y tarifa
+    sel.forEach(v => { const carga = v.carga || c.carga, k = carga + '|' + tar(v); renglones.set(k, [...(renglones.get(k) || []), { ...v, carga }]); });
+    $('#liq-renglones').innerHTML = [...renglones.values()].map(l => {
+      const tt = sumarT(l), concepto = c.concepto && l[0].carga === c.carga ? c.concepto : 'Flete de ' + nom(l[0].carga).toLowerCase();
+      return `<tr><td class="py-3">${esc(concepto)} (${plural(l.length)})</td><td class="py-3 text-right font-mono tabular-nums">${nf(tt, Number.isInteger(tt) ? 0 : 2)} t</td><td class="py-3 text-right font-mono tabular-nums">${precio(tar(l[0]))}</td><td class="py-3 text-right font-mono font-semibold tabular-nums">${pesos(sumar(l, imp))}</td></tr>`;
+    }).join('') || '<tr><td class="py-3 text-dark-on-surface-muted" colspan="4">No hay viajes seleccionados</td></tr>';
+    pon('total', pesos(total));
     const plazo = emi?.plazo ?? c.plazo;
     pon('vencimiento', `Vencimiento pactado: ${plazo} días (${vencePago(per, plazo)})`);
     const tod = $('#liq-todos');
@@ -572,12 +669,12 @@
     const clave = hechas.length ? `${k}|${hechas.length + 1}` : k;
     ventana('Emitir liquidación', ficha([['Cliente', nom(cli)], ['Viajes', sel.length], ['Total', pesos(total)], ['Número', liqProximo()]]), () => {
       const num = liqProximo();
-      if (guardar('emitidas', { ...leer('emitidas', {}), [clave]: { numero: num, fecha: HOY, razon: c.razon, plazo: c.plazo, viajes: sel.map(v => v.n) } })) { viendo = clave; pintarLote(); avisar(`Liquidación ${num} emitida. Ya podés imprimirla.`); }
+      if (guardar('emitidas', { ...leer('emitidas', {}), [clave]: { numero: num, fecha: HOY, razon: c.razon, plazo: c.plazo, viajes: sel.map(v => v.n), detalle: sel } })) { viendo = clave; pintarLote(); avisar(`Liquidación ${num} emitida. Ya podés imprimirla.`); }
     }, 'Emitir');
   }
   function exportarCierre() {
-    const { cli, per, sel, t, tar, total } = liqEstado(), dec = n => nf(n, 2).replace(/\./g, '');
-    const filas = [['Cliente', 'Viaje', 'Fecha', 'Toneladas', 'Tarifa', 'Importe'], ...sel.map(v => [nom(cli), v.n, `${String(v.dia).padStart(2, '0')}/06/2026`, dec(v.t), tar(v), Math.round(v.t * tar(v))]), ['TOTAL', '', '', dec(t), '', total]];
+    const { cli, per, c, sel, t, tar, imp, total } = liqEstado(), dec = n => nf(n, 2).replace(/\./g, '');
+    const filas = [['Cliente', 'Viaje', 'Fecha', 'Carga', 'Toneladas', 'Tarifa', 'Importe'], ...sel.map(v => [nom(cli), v.n, `${String(v.dia).padStart(2, '0')}/06/2026`, nom(v.carga || c.carga), dec(v.t), String(tar(v)).replace('.', ','), imp(v)]), ['TOTAL', '', '', '', dec(t), '', total]];
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob(['\ufeff' + filas.map(f => f.join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8' }));
     a.download = `cierre-${nom(cli).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-')}-q${per}.csv`;
@@ -589,6 +686,14 @@
     $('#liq-empresa').textContent = [GRAL.cuit && 'CUIT ' + GRAL.cuit, GRAL.domicilio, GRAL.telefono, GRAL.mail].filter(Boolean).join(' · ');
     if (params.get('cliente') in CLIENTES) $('#liq-cliente').value = params.get('cliente');
     if (params.get('periodo') === '2') $('#liq-periodo').value = '2';
+    const elegir = x => { $('#liq-cliente').value = x.cli; $('#liq-periodo').value = x.per; };
+    if (!params.has('cliente') && porLiquidar().length) elegir(porLiquidar()[0]);   // arranca por lo más grande que falta
+    $('#liq-faltan').onclick = e => {
+      const b = e.target.closest('[data-cli]');
+      if (!b) return;
+      elegir(b.dataset); viendo = null; pintarLote();
+      if (innerWidth < 1024) $('#liq-cliente').closest('section').scrollIntoView();
+    };
     $('#liq-cliente').onchange = $('#liq-periodo').onchange = () => { viendo = null; pintarLote(); };
     $('#liq-pie').onclick = e => { const b = e.target.closest('[data-ver]'); if (b) { viendo = b.dataset.ver || null; pintarLote(); } };
     $('#liq-tbody').onchange = pintarTotales;
@@ -688,15 +793,12 @@
   }
   // Listas de la app del chofer, con su equipo habitual ya elegido
   const YO = buscar('choferes', 'D. Rojas');
-  const misViajes = [V1484, ...viajesNuevos(true)].filter(v => v.chofer === YO.id).map(v => ({ ...v, d: descargaDe(v.n, true) }));
+  const misViajes = viajes(true).filter(v => v.chofer === YO.id).map(v => ({ ...v, d: descargaDe(v.n, true) }));
   const enCurso = misViajes.filter(v => !v.d), hechos = misViajes.filter(v => v.d), ultimo = hechos.at(-1);
   const sePuedeCorregir = n => !liquidados().has(n);
   const equipo = v => [v.camion, v.batea].filter(Boolean).join(' / ');
   const volver = () => location.replace('../chofer_inicio/code.html');
   let viajeADescargar = null, viajeACorregir = null, cargaACorregir = null;
-  // Orígenes para elegir con un toque: primero los que ya usó para esa empresa.
-  const CONOCIDOS = { 'Ingenio Norte': ['Finca La Cruz', 'Finca Santa Rosa'], 'Acopio El Ceibal': ['Campo San José'], 'Áridos del Valle': ['Cantera Río Seco'], 'Agro Las Lomas': ['Estancia El Tala'], 'Cereales Don Luis': ['Lote Las Toscas'] };
-  const origenesDe = emp => [...new Set([...viajesNuevos(true).filter(v => v.empresa === emp).map(v => v.origen).reverse(), ...(CONOCIDOS[emp] || [])])].slice(0, 3);
   // Último odómetro conocido de cada camión, sin contar la carga que se está corrigiendo
   const ultimoOdometro = c => vigentes('gasoil', true).filter(g => g.camion === c && g.id !== cargaACorregir?.id).at(-1)?.odometro ?? { 'C-03': 418920, 'C-06': 302140, 'C-07': 287450 }[c];
   if (['chofer_nuevo_viaje', 'chofer_cargar_gasoil'].includes(pagina)) {
@@ -779,7 +881,7 @@
     $('#ultimos').hidden = !lista.length;
     $('#ultimos div').innerHTML = lista.map(([a, b, href, cola]) => `<div class="py-2 flex items-center justify-between gap-3"><div class="min-w-0"><div class="text-body-lg font-bold">${esc(a)}</div><div class="text-body-md text-dark-on-surface-muted">${esc(b)}${cola ? ' · Sin enviar' : ''}</div></div>${href ? `<a href="../${href}" class="min-h-[44px] px-3 inline-flex items-center underline text-body-md font-bold shrink-0">Corregir</a>` : '<span class="text-body-md text-dark-on-surface-muted shrink-0">Ya liquidado</span>'}</div>`).join('');
     // La oficina puede asignarle un viaje mientras mira esta pantalla
-    addEventListener('storage', e => { if (['viajes', 'ajustes', 'emitidas'].some(k => e.key === PRE + k)) location.reload(); });
+    addEventListener('storage', e => { if (['viajes', 'descargas', 'ajustes', 'emitidas'].some(k => e.key === PRE + k)) location.reload(); });
   }
   if (pagina === 'chofer_marcar_descarga') {
     const corregir = +params.get('corregir');

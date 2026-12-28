@@ -96,7 +96,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     [hidden] { display: none !important; }
   </style>
-  <link rel="stylesheet" href="../compartido/demo.css?v=5">
+  <link rel="stylesheet" href="../compartido/demo.css?v=6">
   <link rel="stylesheet" href="../compartido/tema.css?v=5">
   <link rel="icon" href="../compartido/marca.svg">
 </head>
@@ -198,6 +198,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <main class="p-7 flex flex-col gap-5">
         <!-- Filtros por fecha, empresa, camión y estado -->
         <section class="bg-dark-surface-card border border-dark-outline rounded p-4 grid grid-cols-4 gap-4" aria-label="Filtros de viajes">
+          <label class="flex flex-col gap-1 buscador">
+            <span class="text-label-sm text-dark-on-surface-muted">Buscar</span>
+            <input id="f-buscar" type="search" placeholder="N°, empresa, chofer, origen" class="rounded border-dark-outline-strong bg-dark-surface-card text-body-sm text-dark-on-surface">
+          </label>
           <label class="flex flex-col gap-1">
             <span class="text-label-sm text-dark-on-surface-muted">Fecha</span>
             <select id="f-fecha" class="rounded border-dark-outline-strong bg-dark-surface-card text-body-sm text-dark-on-surface">
@@ -240,6 +244,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <option value="Revisar dif.">Revisar dif.</option>
               <option value="Liquidado">Liquidado</option>
               <option value="Cobrado">Cobrado</option>
+              <option value="Anulado">Anulado</option>
             </select>
           </label>
         </section>
@@ -263,61 +268,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </tr>
             </thead>
             <tbody id="viajes-tbody" class="divide-y divide-dark-outline">
-              <tr data-fecha="24/06" data-empresa="Ingenio Norte" data-camion="C-01" data-estado="En viaje" class="hover:bg-dark-surface">
-                <td class="px-3 py-3 font-mono font-semibold text-primary"><a href="../detalle_de_viaje_1484/code.html" class="hover:underline">1485</a></td>
-                <td class="px-3 py-3 font-mono tabular-nums">24/06</td>
-                <td class="px-3 py-3 font-medium">Ingenio Norte</td>
-                <td class="px-3 py-3">Caña · Finca La Cruz</td>
-                <td class="px-3 py-3 font-mono">C-01 / B-01</td>
-                <td class="px-3 py-3">M. Gómez</td>
-                <td class="px-3 py-3 text-right font-mono tabular-nums">28,40</td>
-                <td class="px-3 py-3 text-right font-mono tabular-nums text-dark-on-surface-muted">—</td>
-                <td class="px-3 py-3 text-right font-mono tabular-nums text-dark-on-surface-muted">—</td>
-                <td class="px-3 py-3 text-right font-mono font-semibold tabular-nums">$255.600</td>
-                <td class="px-3 py-3"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-status-amber-bg text-status-amber text-label-sm">En viaje</span></td>
-              </tr>
 
-              <tr data-fecha="24/06" data-empresa="Acopio El Ceibal" data-camion="C-06" data-estado="Descargado" class="hover:bg-dark-surface">
-                <td class="px-3 py-3 font-mono font-semibold text-primary"><a href="../detalle_de_viaje_1484/code.html" class="hover:underline">1484</a></td>
-                <td class="px-3 py-3 font-mono tabular-nums">24/06</td>
-                <td class="px-3 py-3 font-medium">Acopio El Ceibal</td>
-                <td class="px-3 py-3">Soja · Campo San José</td>
-                <td class="px-3 py-3 font-mono">C-06 / B-04</td>
-                <td class="px-3 py-3">D. Rojas</td>
-                <td class="px-3 py-3 text-right font-mono tabular-nums">30,20</td>
-                <td class="px-3 py-3 text-right font-mono tabular-nums">30,16</td>
-                <td class="px-3 py-3 text-right font-mono tabular-nums text-dark-on-surface-muted">-40 kg</td>
-                <td class="px-3 py-3 text-right font-mono font-semibold tabular-nums">$965.120</td>
-                <td class="px-3 py-3"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-primary-tint text-primary text-label-sm">Descargado</span></td>
-              </tr>
 
-              <tr data-fecha="24/06" data-empresa="Áridos del Valle" data-camion="C-03" data-estado="Descargado" class="hover:bg-dark-surface">
-                <td class="px-3 py-3 font-mono font-semibold text-primary"><a href="../detalle_de_viaje_1484/code.html" class="hover:underline">1483</a></td>
-                <td class="px-3 py-3 font-mono tabular-nums">24/06</td>
-                <td class="px-3 py-3 font-medium">Áridos del Valle</td>
-                <td class="px-3 py-3">Ripio · Cantera Río Seco</td>
-                <td class="px-3 py-3 font-mono">C-03 / B-02</td>
-                <td class="px-3 py-3">L. Ferreyra</td>
-                <td class="px-3 py-3 text-right font-mono tabular-nums">29,80</td>
-                <td class="px-3 py-3 text-right font-mono tabular-nums">29,78</td>
-                <td class="px-3 py-3 text-right font-mono tabular-nums text-dark-on-surface-muted">-20 kg</td>
-                <td class="px-3 py-3 text-right font-mono font-semibold tabular-nums">$245.685</td>
-                <td class="px-3 py-3"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-primary-tint text-primary text-label-sm">Descargado</span></td>
-              </tr>
 
-              <tr data-fecha="23/06" data-empresa="Cereales Don Luis" data-camion="C-07" data-estado="Revisar dif." class="bg-status-red-bg/40 hover:bg-status-red-bg/60">
-                <td class="px-3 py-3 font-mono font-semibold text-primary"><a href="../detalle_de_viaje_1484/code.html" class="hover:underline">1482</a></td>
-                <td class="px-3 py-3 font-mono tabular-nums">23/06</td>
-                <td class="px-3 py-3 font-medium">Cereales Don Luis</td>
-                <td class="px-3 py-3">Soja · Lote Las Toscas</td>
-                <td class="px-3 py-3 font-mono">C-07 / B-06</td>
-                <td class="px-3 py-3">P. Nieva</td>
-                <td class="px-3 py-3 text-right font-mono tabular-nums">30,10</td>
-                <td class="px-3 py-3 text-right font-mono tabular-nums">29,46</td>
-                <td class="px-3 py-3 text-right font-mono font-semibold tabular-nums text-status-red">-640 kg</td>
-                <td class="px-3 py-3 text-right font-mono font-semibold tabular-nums">$942.720</td>
-                <td class="px-3 py-3"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-status-red-bg text-status-red text-label-sm">Revisar dif.</span></td>
-              </tr>
 
               <tr data-fecha="23/06" data-empresa="Agro Las Lomas" data-camion="C-04" data-estado="Liquidado" class="hover:bg-dark-surface">
                 <td class="px-3 py-3 font-mono font-semibold text-primary"><a href="../detalle_de_viaje_1484/code.html" class="hover:underline">1481</a></td>
@@ -355,7 +308,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div id="viajes-vacio" hidden class="p-10 text-center flex flex-col items-center gap-2">
             <span class="material-symbols-outlined text-[32px] text-dark-on-surface-muted">search_off</span>
             <div class="font-headline text-title-md text-dark-on-surface">No hay viajes con esos filtros</div>
-            <p class="text-body-sm text-dark-on-surface-muted">Probá limpiar los filtros para ver los 184 viajes del período.</p>
+            <p class="text-body-sm text-dark-on-surface-muted">Probá con otra búsqueda o limpiá los filtros.</p>
             <button type="button" data-accion="limpiar-filtros" class="mt-2 px-3 py-1.5 rounded border border-dark-outline text-label-sm text-primary hover:bg-dark-surface-subtle">Limpiar filtros</button>
           </div>
         </section>
@@ -363,5 +316,5 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
   </div>
   <script src="../compartido/datos.js?v=5"></script>
-  <script src="../compartido/demo.js?v=6"></script>
+  <script src="../compartido/demo.js?v=7"></script>
 </body></html>

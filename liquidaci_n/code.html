@@ -96,7 +96,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     [hidden] { display: none !important; }
   </style>
-  <link rel="stylesheet" href="../compartido/demo.css?v=5">
+  <link rel="stylesheet" href="../compartido/demo.css?v=6">
   <link rel="stylesheet" href="../compartido/tema.css?v=5">
   <link rel="icon" href="../compartido/marca.svg">
 </head>
@@ -170,6 +170,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </header>
 
       <main class="p-7 grid grid-cols-12 gap-6 items-start">
+        <!-- Arriba: todo lo que falta liquidar, por cliente -->
+        <section data-tema="gasoil" class="bloque col-span-12 bg-dark-surface-card border border-dark-outline rounded p-4">
+          <div class="cabecera flex items-center justify-between">
+            <h2 class="font-headline text-headline-md"><span class="material-symbols-outlined" aria-hidden="true">pending_actions</span><span class="titulo">Falta liquidar</span></h2>
+            <span class="font-mono font-semibold tabular-nums" id="liq-faltan-total"></span>
+          </div>
+          <div id="liq-faltan" class="liq-clientes"></div>
+        </section>
+
         <!-- Izquierda: Selección de viajes -->
         <section data-tema="ruta" class="bloque col-span-6 bg-dark-surface-card border border-dark-outline rounded overflow-hidden">
           <div class="cabecera"><h2 class="font-headline text-headline-md"><span class="material-symbols-outlined" aria-hidden="true">checklist</span><span class="titulo">Viajes a liquidar</span></h2></div>
@@ -195,6 +204,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <th class="px-3 py-2 w-9"><input type="checkbox" checked id="liq-todos" aria-label="Todos" class="rounded border-dark-outline-strong text-primary"></th>
                 <th class="px-3 py-2">Viaje</th>
                 <th class="px-3 py-2">Fecha</th>
+                <th class="px-3 py-2">Carga</th>
                 <th class="px-3 py-2 text-right">Destino (t)</th>
                 <th class="px-4 py-2 text-right">Importe</th>
               </tr>
@@ -241,14 +251,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <th class="py-2 text-right">Subtotal</th>
                 </tr>
               </thead>
-              <tbody>
-                <tr>
-                  <td class="py-3" id="liq-concepto"></td>
-                  <td class="py-3 text-right font-mono tabular-nums" id="liq-cantidad"></td>
-                  <td class="py-3 text-right font-mono tabular-nums" id="liq-doc-tarifa"></td>
-                  <td class="py-3 text-right font-mono font-semibold tabular-nums" id="liq-subtotal"></td>
-                </tr>
-              </tbody>
+              <tbody id="liq-renglones" class="divide-y divide-dark-outline"></tbody>
             </table>
 
             <div class="flex items-center justify-between pt-2">
@@ -264,5 +267,5 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
   </div>
   <script src="../compartido/datos.js?v=5"></script>
-  <script src="../compartido/demo.js?v=6"></script>
+  <script src="../compartido/demo.js?v=7"></script>
 </body></html>

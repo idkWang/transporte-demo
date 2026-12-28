@@ -26,6 +26,19 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .demo-error { color: #F87171; font-weight: 600; }
 .demo-error:empty { display: none; }
 
+.demo-ventana.ancha { width: min(620px, calc(100vw - 32px)); }
+.demo-dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
+.demo-acciones .peligro { margin-right: auto; border-color: #F87171; color: #F87171; }
+#viajes-tbody tr { cursor: pointer; }
+main section.grid-cols-4:has(> .buscador) { grid-template-columns: minmax(0, 1.6fr) repeat(4, minmax(0, 1fr)); }
+.liq-clientes { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.liq-cliente { display: grid; grid-template-columns: 1fr auto; align-content: start; gap: 2px 12px; padding: 12px 14px; border: 1px solid #2A3850; border-radius: 8px; background: #0B1220; text-align: left; }
+.liq-cliente:hover { border-color: #618BFF; }
+.liq-cliente[aria-pressed="true"] { border-color: #618BFF; background: #14233F; box-shadow: inset 0 0 0 1px #618BFF; }
+.liq-cliente .nombre { font-weight: 700; }
+.liq-cliente .monto { font-weight: 600; font-variant-numeric: tabular-nums; }
+.liq-cliente .nota { grid-column: 1 / -1; font-size: 13px; line-height: 18px; color: #A8B5CB; }
+.liq-cliente .nota.falta { color: #FBBF24; font-weight: 600; }
 .liq-scroll { max-height: 460px; overflow: auto; }
 .liq-scroll thead { position: sticky; top: 0; z-index: 1; }
 #demo-menu { display: none; }
@@ -61,6 +74,9 @@ body.modo-sol .border-status-red { border-color: #991B1B !important; }
   main .grid-cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 }
 @media (max-width: 767px) {
+  .buscador { grid-column: 1 / -1; }
+  .demo-ventana :is(input, select) { min-height: 44px; font-size: 16px; }
+  .demo-acciones button { min-height: 44px; }
   aside + div > header > :nth-child(2) { flex: 1 1 calc(100% - 60px); }
   aside + div > main > section.flex, aside + div > main section > div.flex { flex-wrap: wrap; }
   aside + div > main > section.flex .shrink-0 { flex-shrink: 1; }
@@ -81,7 +97,7 @@ body.modo-sol .border-status-red { border-color: #991B1B !important; }
 
 /* La liquidación se imprime sola, en blanco */
 @media print {
-  [data-pagina="liquidaci_n"] :is(aside, header, main > section:first-child, #demo-aviso), [data-pagina="liquidaci_n"] main > section > div:first-child { display: none !important; }
+  [data-pagina="liquidaci_n"] :is(aside, header, main > section:not(:last-child), #demo-aviso), [data-pagina="liquidaci_n"] main > section > div:first-child { display: none !important; }
   [data-pagina="liquidaci_n"], [data-pagina="liquidaci_n"] * { background: #FFF !important; color: #000 !important; border-color: #999 !important; }
   [data-pagina="liquidaci_n"] main { display: block !important; max-width: none; padding: 0 !important; }
   [data-pagina="liquidaci_n"] main > section { border: 0; }
