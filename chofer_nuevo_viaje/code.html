@@ -1,0 +1,177 @@
+<!DOCTYPE html><html lang="es-AR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Chofer: Nuevo Viaje — El Quebracho</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#618BFF',
+        'on-primary': '#00174B',
+        'primary-container': '#2563EB',
+        'on-primary-container': '#FFFFFF',
+        'primary-tint': '#172240',
+        'on-primary-tint': '#DBE1FF',
+        'status-red': '#F87171',
+        'status-red-bg': '#3B1219',
+        'status-amber': '#FBBF24',
+        'status-amber-bg': '#36250B',
+        'status-green': '#34D399',
+        'status-green-bg': '#0D3326',
+        'gasoil-series': '#7C8BA1',
+        'dark-surface': '#11131B',
+        'dark-surface-card': '#191B23',
+        'dark-surface-subtle': '#282A32',
+        'dark-on-surface': '#E1E2ED',
+        'dark-on-surface-muted': '#A7AABB',
+        'dark-outline': '#32343D',
+        'dark-outline-strong': '#434655',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '28px',
+        'page-margin': '28px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Reddit Sans"', 'sans-serif'],
+        'label': ['"Reddit Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'mono-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Reddit+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+  <link rel="stylesheet" href="../compartido/demo.css">
+</head>
+<body data-pagina="chofer_nuevo_viaje" class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-dark-surface flex flex-col p-4 gap-4">
+    <header class="flex items-center gap-3 border-b-2 border-dark-on-surface pb-3">
+      <a href="../chofer_inicio/code.html" aria-label="Volver" class="w-12 h-12 rounded border-2 border-dark-on-surface bg-dark-surface-card flex items-center justify-center text-dark-on-surface">
+        <span class="material-symbols-outlined text-[24px]">arrow_back</span>
+      </a>
+      <h1 class="font-headline text-headline-lg-mobile text-dark-on-surface" data-design-text-token="headline-lg-mobile">Nuevo viaje</h1>
+    </header>
+
+    <form novalidate data-form="viaje" class="flex flex-col gap-4">
+      <label class="flex flex-col gap-1.5">
+        <span class="text-body-lg font-bold text-dark-on-surface">Empresa destino</span>
+        <select name="empresa" class="min-h-[56px] rounded border-2 border-dark-on-surface bg-dark-surface-card text-body-lg font-semibold text-dark-on-surface px-3">
+          <option>Acopio El Ceibal</option>
+          <option>Ingenio Norte</option>
+          <option>Cereales Don Luis</option>
+          <option>Áridos del Valle</option>
+          <option>Agro Las Lomas</option>
+        </select>
+      </label>
+
+      <label class="flex flex-col gap-1.5">
+        <span class="text-body-lg font-bold text-dark-on-surface">Carga</span>
+        <select name="carga" class="min-h-[56px] rounded border-2 border-dark-on-surface bg-dark-surface-card text-body-lg font-semibold text-dark-on-surface px-3">
+          <option>Soja</option>
+          <option>Caña</option>
+          <option>Áridos / Ripio</option>
+        </select>
+      </label>
+
+      <label class="flex flex-col gap-1.5">
+        <span class="text-body-lg font-bold text-dark-on-surface">Origen</span>
+        <input name="origen" type="text" value="Campo San José" class="min-h-[56px] rounded border-2 border-dark-on-surface bg-dark-surface-card text-body-lg font-semibold text-dark-on-surface px-3">
+      </label>
+
+      <div class="grid grid-cols-2 gap-3">
+        <label class="flex flex-col gap-1.5">
+          <span class="text-body-lg font-bold text-dark-on-surface">Camión</span>
+          <select name="camion" class="min-h-[56px] rounded border-2 border-dark-on-surface bg-dark-surface-card font-mono text-body-lg font-bold text-dark-on-surface px-3">
+            <option>C-06</option>
+            <option>C-01</option>
+            <option>C-02</option>
+            <option>C-03</option>
+            <option>C-04</option>
+            <option>C-05</option>
+            <option>C-07</option>
+            <option>C-08</option>
+          </select>
+        </label>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="text-body-lg font-bold text-dark-on-surface">Batea</span>
+          <select name="batea" class="min-h-[56px] rounded border-2 border-dark-on-surface bg-dark-surface-card font-mono text-body-lg font-bold text-dark-on-surface px-3">
+            <option>B-04</option>
+            <option>B-01</option>
+            <option>B-02</option>
+            <option>B-03</option>
+            <option>B-05</option>
+            <option>B-06</option>
+            <option>B-07</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="flex flex-col gap-1.5">
+        <span class="text-body-lg font-bold text-dark-on-surface">Toneladas en origen</span>
+        <input name="toneladas" type="text" inputmode="decimal" placeholder="30,20" class="min-h-[56px] rounded border-2 border-dark-on-surface bg-dark-surface-card font-mono text-headline-md font-bold text-dark-on-surface px-3">
+      </label>
+
+      <button type="submit" class="mt-2 min-h-[64px] w-full rounded bg-primary-container text-on-primary-container text-body-lg font-bold flex items-center justify-center gap-2 hover:bg-primary-container">
+        <span class="material-symbols-outlined text-[24px]">save</span>
+        <span>Guardar viaje</span>
+      </button>
+    </form>
+  </div>
+  <script src="../compartido/demo.js"></script>
+</body></html>

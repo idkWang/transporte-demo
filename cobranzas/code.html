@@ -1,0 +1,374 @@
+<!DOCTYPE html><html lang="es-AR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Cobranzas — Transporte El Quebracho</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#618BFF',
+        'on-primary': '#00174B',
+        'primary-container': '#2563EB',
+        'on-primary-container': '#FFFFFF',
+        'primary-tint': '#172240',
+        'on-primary-tint': '#DBE1FF',
+        'status-red': '#F87171',
+        'status-red-bg': '#3B1219',
+        'status-amber': '#FBBF24',
+        'status-amber-bg': '#36250B',
+        'status-green': '#34D399',
+        'status-green-bg': '#0D3326',
+        'gasoil-series': '#7C8BA1',
+        'dark-surface': '#11131B',
+        'dark-surface-card': '#191B23',
+        'dark-surface-subtle': '#282A32',
+        'dark-on-surface': '#E1E2ED',
+        'dark-on-surface-muted': '#A7AABB',
+        'dark-outline': '#32343D',
+        'dark-outline-strong': '#434655',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '28px',
+        'page-margin': '28px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Reddit Sans"', 'sans-serif'],
+        'label': ['"Reddit Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'mono-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Reddit+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+  <link rel="stylesheet" href="../compartido/demo.css">
+</head>
+<body data-pagina="cobranzas" class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen flex">
+    <aside class="w-[236px] shrink-0 bg-dark-surface-card border-r border-dark-outline flex flex-col justify-between min-h-screen">
+      <div>
+        <div class="px-5 h-16 border-b border-dark-outline flex items-center gap-3">
+          <div class="w-8 h-8 rounded bg-primary-container text-on-primary-container flex items-center justify-center font-headline font-bold text-body-md">EQ</div>
+          <div class="leading-tight">
+            <div class="font-headline text-title-md text-dark-on-surface">El Quebracho</div>
+            <div class="text-label-sm text-dark-on-surface-muted font-normal">Gestión de Cargas</div>
+          </div>
+        </div>
+        <nav class="p-3 flex flex-col gap-5" aria-label="Menú principal">
+          <div>
+            <div class="px-3 mb-1.5 text-label-sm uppercase tracking-wider text-dark-on-surface-muted">Operación</div>
+            <div class="flex flex-col gap-0.5">
+              <a href="../panel_escritorio/code.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface hover:bg-dark-surface-subtle text-body-md font-medium"><span class="material-symbols-outlined text-[18px] text-dark-on-surface-muted">dashboard</span><span>Panel</span></a>
+              <a href="../viajes/code.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface hover:bg-dark-surface-subtle text-body-md font-medium"><span class="material-symbols-outlined text-[18px] text-dark-on-surface-muted">route</span><span>Viajes</span></a>
+              <a href="../zafra/code.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface hover:bg-dark-surface-subtle text-body-md font-medium"><span class="material-symbols-outlined text-[18px] text-dark-on-surface-muted">agriculture</span><span>Zafra</span></a>
+            </div>
+          </div>
+          <div>
+            <div class="px-3 mb-1.5 text-label-sm uppercase tracking-wider text-dark-on-surface-muted">Recursos</div>
+            <div class="flex flex-col gap-0.5">
+              <a href="../combustible/code.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface hover:bg-dark-surface-subtle text-body-md font-medium"><span class="material-symbols-outlined text-[18px] text-dark-on-surface-muted">local_gas_station</span><span>Combustible</span></a>
+              <a href="../flota/code.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface hover:bg-dark-surface-subtle text-body-md font-medium"><span class="material-symbols-outlined text-[18px] text-dark-on-surface-muted">local_shipping</span><span>Flota</span></a>
+            </div>
+          </div>
+          <div>
+            <div class="px-3 mb-1.5 text-label-sm uppercase tracking-wider text-dark-on-surface-muted">Administración</div>
+            <div class="flex flex-col gap-0.5">
+              <a href="../cobranzas/code.html" class="flex items-center gap-2.5 px-3 py-2 rounded bg-primary-container text-on-primary-container text-label-lg"><span class="material-symbols-outlined text-[18px]">payments</span><span>Cobranzas</span></a>
+              <a href="../liquidaci_n/code.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface hover:bg-dark-surface-subtle text-body-md font-medium"><span class="material-symbols-outlined text-[18px] text-dark-on-surface-muted">description</span><span>Liquidación</span></a>
+            </div>
+          </div>
+        </nav>
+      </div>
+      <div class="p-4 border-t border-dark-outline bg-dark-surface-subtle">
+        <div class="flex items-center justify-between text-label-sm text-dark-on-surface">
+          <span>Cisterna propia</span>
+          <span class="inline-flex items-center gap-1 text-status-amber font-mono"><span class="material-symbols-outlined text-[14px]">warning</span><span>22%</span></span>
+        </div>
+        <div class="mt-2 w-full h-2 rounded-full bg-dark-surface-card border border-dark-outline overflow-hidden"><div class="h-full bg-status-amber" style="width: 22%;"></div></div>
+        <div class="mt-1.5 text-body-sm text-dark-on-surface-muted font-mono tabular-nums">2.200 / 10.000 L</div>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-dark-surface-card border-b border-dark-outline px-7 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <h1 class="font-headline text-headline-md text-dark-on-surface">Cobranzas</h1>
+          <span class="text-dark-outline">|</span>
+          <span class="text-body-sm text-dark-on-surface-muted">¿Quién me debe y desde cuándo? · Total por cobrar: <span data-kpi="porcobrar">$59,7 M</span></span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-status-red-bg text-status-red text-label-sm font-mono tabular-nums">
+            <span class="material-symbols-outlined text-[15px]">error</span>
+            <span>Vencido: <span data-kpi="vencido">$8,8 M</span></span>
+          </span>
+          <button type="button" data-accion="registrar-cobro" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-primary-container text-on-primary-container text-label-lg hover:bg-primary-container">
+            <span class="material-symbols-outlined text-[16px]">add</span>
+            <span>Registrar cobro</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="p-7 flex flex-col gap-6 max-w-[1160px]">
+        <!-- Deuda por empresa -->
+        <section class="bg-dark-surface-card border border-dark-outline rounded overflow-hidden">
+          <div class="px-5 py-4 border-b border-dark-outline flex items-center justify-between">
+            <div>
+              <h2 class="font-headline text-headline-md text-dark-on-surface">Deuda por empresa</h2>
+              <p class="text-body-sm text-dark-on-surface-muted">Plazo pactado contra días reales de pago, separado en al día y vencida</p>
+            </div>
+            <div class="text-right font-mono text-body-sm">
+              <span class="text-dark-on-surface-muted">Al día: </span><strong data-kpi="aldia" class="text-dark-on-surface">$50,9 M</strong>
+              <span class="mx-2 text-dark-outline">|</span>
+              <span class="text-status-red">Vencido: <strong data-kpi="vencido">$8,8 M</strong></span>
+            </div>
+          </div>
+
+          <table class="w-full text-left border-collapse text-body-sm">
+            <thead>
+              <tr class="border-b border-dark-outline bg-dark-surface-subtle text-label-sm uppercase tracking-wider text-dark-on-surface-muted">
+                <th class="px-5 py-2.5">Empresa</th>
+                <th class="px-4 py-2.5 text-right">Plazo pactado</th>
+                <th class="px-4 py-2.5 text-right">Días reales de pago</th>
+                <th class="px-4 py-2.5 text-right">Al día</th>
+                <th class="px-4 py-2.5 text-right">Vencido</th>
+                <th class="px-4 py-2.5 text-right">Total</th>
+                <th class="px-5 py-2.5 text-right">Reclamo</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-dark-outline">
+              <tr data-deuda="Ingenio Norte">
+                <td class="px-5 py-3 font-semibold">Ingenio Norte</td>
+                <td class="px-4 py-3 text-right font-mono tabular-nums">15 días</td>
+                <td class="px-4 py-3 text-right font-mono tabular-nums text-dark-on-surface-muted">17 días</td>
+                <td class="px-4 py-3 text-right font-mono font-semibold tabular-nums">$18,4 M</td>
+                <td class="px-4 py-3 text-right font-mono tabular-nums text-dark-on-surface-muted">$0</td>
+                <td class="px-4 py-3 text-right font-mono font-bold tabular-nums">$18,4 M</td>
+                <td class="px-5 py-3 text-right text-label-sm text-dark-on-surface-muted">Al día</td>
+              </tr>
+              <tr data-deuda="Acopio El Ceibal">
+                <td class="px-5 py-3 font-semibold">Acopio El Ceibal</td>
+                <td class="px-4 py-3 text-right font-mono tabular-nums">30 días</td>
+                <td class="px-4 py-3 text-right font-mono tabular-nums text-dark-on-surface-muted">31 días</td>
+                <td class="px-4 py-3 text-right font-mono font-semibold tabular-nums">$14,2 M</td>
+                <td class="px-4 py-3 text-right font-mono tabular-nums text-dark-on-surface-muted">$0</td>
+                <td class="px-4 py-3 text-right font-mono font-bold tabular-nums">$14,2 M</td>
+                <td class="px-5 py-3 text-right text-label-sm text-dark-on-surface-muted">Al día</td>
+              </tr>
+              <tr data-deuda="Áridos del Valle" class="bg-status-red-bg/40">
+                <td class="px-5 py-3 font-semibold">
+                  <div>Áridos del Valle</div>
+                  <div data-atraso class="text-label-sm text-status-red font-normal">18 días de atraso</div>
+                </td>
+                <td class="px-4 py-3 text-right font-mono tabular-nums">30 días</td>
+                <td class="px-4 py-3 text-right font-mono font-semibold tabular-nums text-status-red">46 días</td>
+                <td class="px-4 py-3 text-right font-mono font-semibold tabular-nums">$9,5 M</td>
+                <td class="px-4 py-3 text-right font-mono font-bold tabular-nums text-status-red">$4,1 M</td>
+                <td class="px-4 py-3 text-right font-mono font-bold tabular-nums">$13,6 M</td>
+                <td class="px-5 py-3 text-right"><button type="button" data-accion="whatsapp" data-empresa="Áridos del Valle" class="px-2.5 py-1 rounded border border-dark-outline bg-dark-surface-card text-label-sm text-primary hover:border-primary">Copiar WhatsApp</button></td>
+              </tr>
+              <tr data-deuda="Agro Las Lomas" class="bg-status-amber-bg/40">
+                <td class="px-5 py-3 font-semibold">Agro Las Lomas</td>
+                <td class="px-4 py-3 text-right font-mono tabular-nums">15 días</td>
+                <td class="px-4 py-3 text-right font-mono font-semibold tabular-nums text-status-amber">21 días</td>
+                <td class="px-4 py-3 text-right font-mono font-semibold tabular-nums">$5,2 M</td>
+                <td class="px-4 py-3 text-right font-mono font-bold tabular-nums text-status-red">$1,9 M</td>
+                <td class="px-4 py-3 text-right font-mono font-bold tabular-nums">$7,1 M</td>
+                <td class="px-5 py-3 text-right"><button type="button" data-accion="whatsapp" data-empresa="Agro Las Lomas" class="px-2.5 py-1 rounded border border-dark-outline bg-dark-surface-card text-label-sm text-primary hover:border-primary">Copiar WhatsApp</button></td>
+              </tr>
+              <tr data-deuda="Cereales Don Luis" class="bg-status-red-bg/40">
+                <td class="px-5 py-3 font-semibold">Cereales Don Luis</td>
+                <td class="px-4 py-3 text-right font-mono tabular-nums">7 días</td>
+                <td class="px-4 py-3 text-right font-mono font-semibold tabular-nums text-status-red">15 días</td>
+                <td class="px-4 py-3 text-right font-mono font-semibold tabular-nums">$3,6 M</td>
+                <td class="px-4 py-3 text-right font-mono font-bold tabular-nums text-status-red">$2,8 M</td>
+                <td class="px-4 py-3 text-right font-mono font-bold tabular-nums">$6,4 M</td>
+                <td class="px-5 py-3 text-right"><button type="button" data-accion="whatsapp" data-empresa="Cereales Don Luis" class="px-2.5 py-1 rounded border border-dark-outline bg-dark-surface-card text-label-sm text-primary hover:border-primary">Copiar WhatsApp</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Cartera de cheques y eCheqs -->
+        <section class="bg-dark-surface-card border border-dark-outline rounded overflow-hidden">
+          <div class="px-5 py-4 border-b border-dark-outline flex items-center justify-between gap-4">
+            <div>
+              <h2 class="font-headline text-headline-md text-dark-on-surface">Cartera de cheques y eCheqs</h2>
+              <p class="text-body-sm text-dark-on-surface-muted">Valores en mano con fecha de cobro y estado</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="flex items-center gap-1.5 text-label-sm">
+                <button type="button" data-cheques="todos" class="px-2.5 py-1 rounded bg-primary-container text-on-primary-container">Todos</button>
+                <button type="button" data-cheques="cartera" class="px-2.5 py-1 rounded border border-dark-outline text-dark-on-surface hover:bg-dark-surface-subtle">En cartera</button>
+                <button type="button" data-cheques="depositado" class="px-2.5 py-1 rounded border border-dark-outline text-dark-on-surface hover:bg-dark-surface-subtle">Depositado</button>
+                <button type="button" data-cheques="rechazado" class="px-2.5 py-1 rounded border border-dark-outline text-dark-on-surface hover:bg-dark-surface-subtle">Rechazado</button>
+              </div>
+              <span class="text-right"><span id="cheques-total" class="block font-mono font-bold text-mono-lg text-primary">$15.840.000</span><span id="cheques-rotulo" class="block text-label-sm text-dark-on-surface-muted">en cartera</span></span>
+            </div>
+          </div>
+          <table class="w-full text-left border-collapse text-body-sm">
+            <thead>
+              <tr class="border-b border-dark-outline bg-dark-surface-subtle text-label-sm uppercase tracking-wider text-dark-on-surface-muted">
+                <th class="px-5 py-2.5">Fecha cobro</th>
+                <th class="px-4 py-2.5">Tipo</th>
+                <th class="px-4 py-2.5">Banco · Número</th>
+                <th class="px-4 py-2.5">Cliente</th>
+                <th class="px-4 py-2.5 text-right">Importe</th>
+                <th class="px-5 py-2.5">Estado</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-cheques" class="divide-y divide-dark-outline">
+              <tr data-estado="cartera">
+                <td class="px-5 py-3 font-mono font-semibold">26/06</td>
+                <td class="px-4 py-3">eCheq</td>
+                <td class="px-4 py-3 font-mono">Macro · 8841209</td>
+                <td class="px-4 py-3">Ingenio Norte</td>
+                <td class="px-4 py-3 text-right font-mono font-semibold tabular-nums">$6.400.000</td>
+                <td class="px-5 py-3"><span class="px-2 py-0.5 rounded-sm bg-status-amber-bg text-status-amber text-label-sm">Por depositar</span></td>
+              </tr>
+              <tr data-estado="cartera">
+                <td class="px-5 py-3 font-mono font-semibold">30/06</td>
+                <td class="px-4 py-3">Cheque físico</td>
+                <td class="px-4 py-3 font-mono">Nación · 4109283</td>
+                <td class="px-4 py-3">Acopio El Ceibal</td>
+                <td class="px-4 py-3 text-right font-mono font-semibold tabular-nums">$5.120.000</td>
+                <td class="px-5 py-3"><span class="px-2 py-0.5 rounded-sm bg-dark-surface-subtle text-dark-on-surface text-label-sm">En cartera</span></td>
+              </tr>
+              <tr data-estado="cartera">
+                <td class="px-5 py-3 font-mono font-semibold">05/07</td>
+                <td class="px-4 py-3">eCheq</td>
+                <td class="px-4 py-3 font-mono">Galicia · 9920144</td>
+                <td class="px-4 py-3">Agro Las Lomas</td>
+                <td class="px-4 py-3 text-right font-mono font-semibold tabular-nums">$4.320.000</td>
+                <td class="px-5 py-3"><span class="px-2 py-0.5 rounded-sm bg-dark-surface-subtle text-dark-on-surface text-label-sm">En cartera</span></td>
+              </tr>
+              <tr data-estado="depositado">
+                <td class="px-5 py-3 font-mono font-semibold">21/06</td>
+                <td class="px-4 py-3">eCheq</td>
+                <td class="px-4 py-3 font-mono">Santander · 7721004</td>
+                <td class="px-4 py-3">Ingenio Norte</td>
+                <td class="px-4 py-3 text-right font-mono font-semibold tabular-nums">$4.850.000</td>
+                <td class="px-5 py-3"><span class="px-2 py-0.5 rounded-sm bg-status-green-bg text-status-green text-label-sm">Depositado</span></td>
+              </tr>
+              <tr data-estado="rechazado" class="bg-status-red-bg/40">
+                <td class="px-5 py-3 font-mono font-semibold">18/06</td>
+                <td class="px-4 py-3">Cheque físico</td>
+                <td class="px-4 py-3 font-mono">Macro · 5501928</td>
+                <td class="px-4 py-3">Áridos del Valle</td>
+                <td class="px-4 py-3 text-right font-mono font-semibold tabular-nums text-status-red">$1.150.000</td>
+                <td class="px-5 py-3"><span class="px-2 py-0.5 rounded-sm bg-status-red-bg text-status-red text-label-sm">Rechazado</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Flujo de caja proyectado a 30 días -->
+        <section class="bg-dark-surface-card border border-dark-outline rounded p-5">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="font-headline text-headline-md text-dark-on-surface">Flujo de caja proyectado a 30 días</h2>
+              <p class="text-body-sm text-dark-on-surface-muted">Cobros esperados + eCheqs en cartera contra egresos fijos (gasoil, sueldos y seguros)</p>
+            </div>
+            <div class="flex items-center gap-4 text-label-sm">
+              <span class="inline-flex items-center gap-1.5 text-dark-on-surface"><span class="w-3 h-2 rounded-sm bg-primary inline-block"></span>Ingresos</span>
+              <span class="inline-flex items-center gap-1.5 text-dark-on-surface-muted"><span class="w-3 h-2 rounded-sm bg-gasoil-series inline-block"></span>Egresos</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-4 gap-4 text-body-sm">
+            <div class="border border-dark-outline rounded p-3.5 bg-dark-surface">
+              <div class="text-label-sm text-dark-on-surface-muted mb-2">24 al 30 jun</div>
+              <div class="flex flex-col gap-1.5 mb-2">
+                <div class="h-2.5 rounded-full bg-primary" style="width: 100%;"></div>
+                <div class="h-2.5 rounded-full bg-gasoil-series" style="width: 55%;"></div>
+              </div>
+              <div class="flex justify-between font-mono tabular-nums"><span>+$16,3 M</span><span class="text-dark-on-surface-muted">-$8,9 M</span></div>
+              <div class="mt-1.5 pt-1.5 border-t border-dark-outline font-mono font-bold tabular-nums text-status-green text-right">Saldo: +$7,4 M</div>
+            </div>
+            <div class="border border-dark-outline rounded p-3.5 bg-dark-surface">
+              <div class="text-label-sm text-dark-on-surface-muted mb-2">1 al 7 jul</div>
+              <div class="flex flex-col gap-1.5 mb-2">
+                <div class="h-2.5 rounded-full bg-primary" style="width: 85%;"></div>
+                <div class="h-2.5 rounded-full bg-gasoil-series" style="width: 45%;"></div>
+              </div>
+              <div class="flex justify-between font-mono tabular-nums"><span>+$13,8 M</span><span class="text-dark-on-surface-muted">-$7,4 M</span></div>
+              <div class="mt-1.5 pt-1.5 border-t border-dark-outline font-mono font-bold tabular-nums text-status-green text-right">Saldo: +$6,4 M</div>
+            </div>
+            <div class="border border-dark-outline rounded p-3.5 bg-dark-surface">
+              <div class="text-label-sm text-dark-on-surface-muted mb-2">8 al 14 jul</div>
+              <div class="flex flex-col gap-1.5 mb-2">
+                <div class="h-2.5 rounded-full bg-primary" style="width: 59%;"></div>
+                <div class="h-2.5 rounded-full bg-gasoil-series" style="width: 42%;"></div>
+              </div>
+              <div class="flex justify-between font-mono tabular-nums"><span>+$9,6 M</span><span class="text-dark-on-surface-muted">-$6,8 M</span></div>
+              <div class="mt-1.5 pt-1.5 border-t border-dark-outline font-mono font-bold tabular-nums text-status-green text-right">Saldo: +$2,8 M</div>
+            </div>
+            <div class="border border-dark-outline rounded p-3.5 bg-dark-surface">
+              <div class="text-label-sm text-dark-on-surface-muted mb-2">15 al 24 jul</div>
+              <div class="flex flex-col gap-1.5 mb-2">
+                <div class="h-2.5 rounded-full bg-primary" style="width: 69%;"></div>
+                <div class="h-2.5 rounded-full bg-gasoil-series" style="width: 44%;"></div>
+              </div>
+              <div class="flex justify-between font-mono tabular-nums"><span>+$11,2 M</span><span class="text-dark-on-surface-muted">-$7,2 M</span></div>
+              <div class="mt-1.5 pt-1.5 border-t border-dark-outline font-mono font-bold tabular-nums text-status-green text-right">Saldo: +$4,0 M</div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="../compartido/demo.js"></script>
+</body></html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html><html lang="es-AR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Flota — Transporte El Quebracho</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#618BFF',
+        'on-primary': '#00174B',
+        'primary-container': '#2563EB',
+        'on-primary-container': '#FFFFFF',
+        'primary-tint': '#172240',
+        'on-primary-tint': '#DBE1FF',
+        'status-red': '#F87171',
+        'status-red-bg': '#3B1219',
+        'status-amber': '#FBBF24',
+        'status-amber-bg': '#36250B',
+        'status-green': '#34D399',
+        'status-green-bg': '#0D3326',
+        'gasoil-series': '#7C8BA1',
+        'dark-surface': '#11131B',
+        'dark-surface-card': '#191B23',
+        'dark-surface-subtle': '#282A32',
+        'dark-on-surface': '#E1E2ED',
+        'dark-on-surface-muted': '#A7AABB',
+        'dark-outline': '#32343D',
+        'dark-outline-strong': '#434655',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '28px',
+        'page-margin': '28px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Reddit Sans"', 'sans-serif'],
+        'label': ['"Reddit Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'mono-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Reddit+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+  <link rel="stylesheet" href="../compartido/demo.css">
+</head>
+<body data-pagina="flota" class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen flex">
+    <aside class="w-[236px] shrink-0 bg-dark-surface-card border-r border-dark-outline flex flex-col justify-between min-h-screen">
+      <div>
+        <div class="px-5 h-16 border-b border-dark-outline flex items-center gap-3">
+          <div class="w-8 h-8 rounded bg-primary-container text-on-primary-container flex items-center justify-center font-headline font-bold text-body-md">EQ</div>
+          <div class="leading-tight">
+            <div class="font-headline text-title-md text-dark-on-surface">El Quebracho</div>
+            <div class="text-label-sm text-dark-on-surface-muted font-normal">Gestión de Cargas</div>
+          </div>
+        </div>
+        <nav class="p-3 flex flex-col gap-5" aria-label="Menú principal">
+          <div>
+            <div class="px-3 mb-1.5 text-label-sm uppercase tracking-wider text-dark-on-surface-muted">Operación</div>
+            <div class="flex flex-col gap-0.5">
+              <a href="../panel_escritorio/code.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface hover:bg-dark-surface-subtle text-body-md font-medium"><span class="material-symbols-outlined text-[18px] text-dark-on-surface-muted">dashboard</span><span>Panel</span></a>
+              <a href="../viajes/code.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface hover:bg-dark-surface-subtle text-body-md font-medium"><span class="material-symbols-outlined text-[18px] text-dark-on-surface-muted">route</span><span>Viajes</span></a>
+              <a href="../zafra/code.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface hover:bg-dark-surface-subtle text-body-md font-medium"><span class="material-symbols-outlined text-[18px] text-dark-on-surface-muted">agriculture</span><span>Zafra</span></a>
+            </div>
+          </div>
+          <div>
+            <div class="px-3 mb-1.5 text-label-sm uppercase tracking-wider text-dark-on-surface-muted">Recursos</div>
+            <div class="flex flex-col gap-0.5">
+              <a href="../combustible/code.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface hover:bg-dark-surface-subtle text-body-md font-medium"><span class="material-symbols-outlined text-[18px] text-dark-on-surface-muted">local_gas_station</span><span>Combustible</span></a>
+              <a href="../flota/code.html" class="flex items-center gap-2.5 px-3 py-2 rounded bg-primary-container text-on-primary-container text-label-lg"><span class="material-symbols-outlined text-[18px]">local_shipping</span><span>Flota</span></a>
+            </div>
+          </div>
+          <div>
+            <div class="px-3 mb-1.5 text-label-sm uppercase tracking-wider text-dark-on-surface-muted">Administración</div>
+            <div class="flex flex-col gap-0.5">
+              <a href="../cobranzas/code.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface hover:bg-dark-surface-subtle text-body-md font-medium"><span class="material-symbols-outlined text-[18px] text-dark-on-surface-muted">payments</span><span>Cobranzas</span></a>
+              <a href="../liquidaci_n/code.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface hover:bg-dark-surface-subtle text-body-md font-medium"><span class="material-symbols-outlined text-[18px] text-dark-on-surface-muted">description</span><span>Liquidación</span></a>
+            </div>
+          </div>
+        </nav>
+      </div>
+      <div class="p-4 border-t border-dark-outline bg-dark-surface-subtle">
+        <div class="flex items-center justify-between text-label-sm text-dark-on-surface">
+          <span>Cisterna propia</span>
+          <span class="inline-flex items-center gap-1 text-status-amber font-mono"><span class="material-symbols-outlined text-[14px]">warning</span><span>22%</span></span>
+        </div>
+        <div class="mt-2 w-full h-2 rounded-full bg-dark-surface-card border border-dark-outline overflow-hidden"><div class="h-full bg-status-amber" style="width: 22%;"></div></div>
+        <div class="mt-1.5 text-body-sm text-dark-on-surface-muted font-mono tabular-nums">2.200 / 10.000 L</div>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-dark-surface-card border-b border-dark-outline px-7 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <h1 class="font-headline text-headline-md text-dark-on-surface">Flota</h1>
+          <span class="text-dark-outline">|</span>
+          <span class="text-body-sm text-dark-on-surface-muted">8 camiones · 7 bateas · Documentación, cubiertas y mantenimiento</span>
+        </div>
+      </header>
+
+      <main class="p-7 flex flex-col gap-6 max-w-[1160px]">
+        <!-- Camiones -->
+        <section class="bg-dark-surface-card border border-dark-outline rounded overflow-hidden">
+          <div class="px-5 py-4 border-b border-dark-outline flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-dark-on-surface">Camiones (C-01 a C-08)</h2>
+            <span class="text-body-sm text-dark-on-surface-muted">VTV, RUTA, Seguro y servicio</span>
+          </div>
+          <table class="w-full text-left border-collapse text-body-sm">
+            <thead>
+              <tr class="border-b border-dark-outline bg-dark-surface-subtle text-label-sm uppercase tracking-wider text-dark-on-surface-muted">
+                <th class="px-4 py-2.5">Interno · Dominio</th>
+                <th class="px-4 py-2.5">Unidad</th>
+                <th class="px-4 py-2.5 text-right">Venc. VTV / RUTA</th>
+                <th class="px-4 py-2.5 text-right">Cubiertas</th>
+                <th class="px-4 py-2.5 text-right">Próx. service</th>
+                <th class="px-4 py-2.5">Estado</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-dark-outline">
+              <tr><td class="px-4 py-2.5 font-mono font-semibold">C-01 · AE412KP</td><td class="px-4 py-2.5">Scania R450</td><td class="px-4 py-2.5 text-right font-mono">18/09</td><td class="px-4 py-2.5 text-right font-mono">78% vida útil</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">en 4.200 km</td><td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded-sm bg-status-green-bg text-status-green text-label-sm">Al día</span></td></tr>
+              <tr><td class="px-4 py-2.5 font-mono font-semibold">C-02 · AD901MT</td><td class="px-4 py-2.5">Volvo FH 460</td><td class="px-4 py-2.5 text-right font-mono">12/08</td><td class="px-4 py-2.5 text-right font-mono">65% vida útil</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">en 6.100 km</td><td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded-sm bg-status-green-bg text-status-green text-label-sm">Al día</span></td></tr>
+              <tr class="bg-status-amber-bg/50"><td class="px-4 py-2.5 font-mono font-semibold">C-03 · AC774LP</td><td class="px-4 py-2.5">Scania R450</td><td class="px-4 py-2.5 text-right font-mono">02/07</td><td class="px-4 py-2.5 text-right font-mono">45% vida útil</td><td class="px-4 py-2.5 text-right font-mono font-semibold text-status-amber">Revisar inyectores</td><td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded-sm bg-status-amber-bg text-status-amber text-label-sm">Atención</span></td></tr>
+              <tr><td class="px-4 py-2.5 font-mono font-semibold">C-04 · AF102BR</td><td class="px-4 py-2.5">Iveco Stralis</td><td class="px-4 py-2.5 text-right font-mono">28/10</td><td class="px-4 py-2.5 text-right font-mono">82% vida útil</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">en 8.900 km</td><td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded-sm bg-status-green-bg text-status-green text-label-sm">Al día</span></td></tr>
+              <tr><td class="px-4 py-2.5 font-mono font-semibold">C-05 · AE881QW</td><td class="px-4 py-2.5">Mercedes Actros</td><td class="px-4 py-2.5 text-right font-mono">14/11</td><td class="px-4 py-2.5 text-right font-mono">70% vida útil</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">en 3.500 km</td><td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded-sm bg-status-green-bg text-status-green text-label-sm">Al día</span></td></tr>
+              <tr><td class="px-4 py-2.5 font-mono font-semibold">C-06 · AF330ZX</td><td class="px-4 py-2.5">Volvo FH 460</td><td class="px-4 py-2.5 text-right font-mono">05/09</td><td class="px-4 py-2.5 text-right font-mono">90% vida útil</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">en 9.400 km</td><td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded-sm bg-status-green-bg text-status-green text-label-sm">Al día</span></td></tr>
+              <tr class="bg-status-red-bg/40"><td class="px-4 py-2.5 font-mono font-semibold">C-07 · AD519TR</td><td class="px-4 py-2.5">Iveco Stralis</td><td class="px-4 py-2.5 text-right font-mono font-semibold text-status-red">28/06 (4 días)</td><td class="px-4 py-2.5 text-right font-mono">52% vida útil</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">en 1.800 km</td><td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded-sm bg-status-red-bg text-status-red text-label-sm">Vence VTV</span></td></tr>
+              <tr><td class="px-4 py-2.5 font-mono font-semibold">C-08 · AG014MN</td><td class="px-4 py-2.5">Scania R450</td><td class="px-4 py-2.5 text-right font-mono">20/12</td><td class="px-4 py-2.5 text-right font-mono">95% vida útil</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">en 11.200 km</td><td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded-sm bg-status-green-bg text-status-green text-label-sm">Al día</span></td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Bateas -->
+        <section class="bg-dark-surface-card border border-dark-outline rounded overflow-hidden">
+          <div class="px-5 py-4 border-b border-dark-outline">
+            <h2 class="font-headline text-headline-md text-dark-on-surface">Bateas (B-01 a B-07)</h2>
+          </div>
+          <table class="w-full text-left border-collapse text-body-sm">
+            <thead>
+              <tr class="border-b border-dark-outline bg-dark-surface-subtle text-label-sm uppercase tracking-wider text-dark-on-surface-muted">
+                <th class="px-4 py-2.5">Interno · Dominio</th>
+                <th class="px-4 py-2.5">Marca · Ejes</th>
+                <th class="px-4 py-2.5 text-right">RTO / Vencimiento</th>
+                <th class="px-4 py-2.5 text-right">Cubiertas</th>
+                <th class="px-4 py-2.5">Mantenimiento</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-dark-outline">
+              <tr><td class="px-4 py-2.5 font-mono font-semibold">B-01 · AE118BV</td><td class="px-4 py-2.5">Hermann 3 ejes</td><td class="px-4 py-2.5 text-right font-mono">14/10</td><td class="px-4 py-2.5 text-right font-mono">72%</td><td class="px-4 py-2.5 text-status-green font-medium">Sin novedades</td></tr>
+              <tr><td class="px-4 py-2.5 font-mono font-semibold">B-02 · AD402CW</td><td class="px-4 py-2.5">Vulcano 3 ejes</td><td class="px-4 py-2.5 text-right font-mono">09/08</td><td class="px-4 py-2.5 text-right font-mono">60%</td><td class="px-4 py-2.5 text-status-green font-medium">Sin novedades</td></tr>
+              <tr><td class="px-4 py-2.5 font-mono font-semibold">B-03 · AF221KL</td><td class="px-4 py-2.5">Randon 3 ejes</td><td class="px-4 py-2.5 text-right font-mono">22/11</td><td class="px-4 py-2.5 text-right font-mono">85%</td><td class="px-4 py-2.5 text-status-green font-medium">Sin novedades</td></tr>
+              <tr><td class="px-4 py-2.5 font-mono font-semibold">B-04 · AE905RT</td><td class="px-4 py-2.5">Hermann 3 ejes</td><td class="px-4 py-2.5 text-right font-mono">30/09</td><td class="px-4 py-2.5 text-right font-mono">80%</td><td class="px-4 py-2.5 text-status-green font-medium">Sin novedades</td></tr>
+              <tr><td class="px-4 py-2.5 font-mono font-semibold">B-05 · AC610GH</td><td class="px-4 py-2.5">Vulcano 2+1</td><td class="px-4 py-2.5 text-right font-mono">19/07</td><td class="px-4 py-2.5 text-right font-mono">48%</td><td class="px-4 py-2.5 text-status-amber font-medium">Rotar eje trasero</td></tr>
+              <tr><td class="px-4 py-2.5 font-mono font-semibold">B-06 · AD812NM</td><td class="px-4 py-2.5">Randon 3 ejes</td><td class="px-4 py-2.5 text-right font-mono">11/09</td><td class="px-4 py-2.5 text-right font-mono">76%</td><td class="px-4 py-2.5 text-status-green font-medium">Sin novedades</td></tr>
+              <tr><td class="px-4 py-2.5 font-mono font-semibold">B-07 · AF740PL</td><td class="px-4 py-2.5">Hermann 3 ejes</td><td class="px-4 py-2.5 text-right font-mono">03/12</td><td class="px-4 py-2.5 text-right font-mono">91%</td><td class="px-4 py-2.5 text-status-green font-medium">Sin novedades</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Rentabilidad mensual por camión -->
+        <section class="bg-dark-surface-card border border-dark-outline rounded overflow-hidden">
+          <div class="px-5 py-4 border-b border-dark-outline flex items-center justify-between">
+            <div>
+              <h2 class="font-headline text-headline-md text-dark-on-surface">Rentabilidad mensual por camión (1 al 24 de junio)</h2>
+              <p class="text-body-sm text-dark-on-surface-muted">Margen neto después de gasoil, chofer, peajes y desgaste</p>
+            </div>
+            <span class="font-mono text-body-sm font-semibold text-primary">Total facturado: $54,3 M</span>
+          </div>
+          <table class="w-full text-left border-collapse text-body-sm">
+            <thead>
+              <tr class="border-b border-dark-outline bg-dark-surface-subtle text-label-sm uppercase tracking-wider text-dark-on-surface-muted">
+                <th class="px-4 py-2.5">Camión</th>
+                <th class="px-4 py-2.5 text-right">Viajes</th>
+                <th class="px-4 py-2.5 text-right">Facturado</th>
+                <th class="px-4 py-2.5 text-right">Gasoil</th>
+                <th class="px-4 py-2.5 text-right">Chofer + Desgaste</th>
+                <th class="px-4 py-2.5 text-right">Margen neto</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-dark-outline">
+              <tr><td class="px-4 py-2.5 font-mono font-semibold">C-06 · Volvo FH 460</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">25</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">$7.420.000</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">$2.310.000</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">$3.810.000</td><td class="px-4 py-2.5 text-right font-mono font-bold tabular-nums text-status-green">$1.300.000 (18%)</td></tr>
+              <tr><td class="px-4 py-2.5 font-mono font-semibold">C-01 · Scania R450</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">24</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">$7.100.000</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">$2.220.000</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">$3.670.000</td><td class="px-4 py-2.5 text-right font-mono font-bold tabular-nums text-status-green">$1.210.000 (17%)</td></tr>
+              <tr><td class="px-4 py-2.5 font-mono font-semibold">C-08 · Scania R450</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">24</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">$6.980.000</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">$2.240.000</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">$3.610.000</td><td class="px-4 py-2.5 text-right font-mono font-bold tabular-nums text-status-green">$1.130.000 (16%)</td></tr>
+              <tr><td class="px-4 py-2.5 font-mono font-semibold">C-02 · Volvo FH 460</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">23</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">$6.840.000</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">$2.250.000</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">$3.500.000</td><td class="px-4 py-2.5 text-right font-mono font-bold tabular-nums text-status-green">$1.090.000 (16%)</td></tr>
+              <tr><td class="px-4 py-2.5 font-mono font-semibold">C-04 · Iveco Stralis</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">22</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">$6.520.000</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">$2.180.000</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">$3.340.000</td><td class="px-4 py-2.5 text-right font-mono font-bold tabular-nums text-status-green">$1.000.000 (15%)</td></tr>
+              <tr><td class="px-4 py-2.5 font-mono font-semibold">C-05 · Mercedes Actros</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">22</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">$6.480.000</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">$2.120.000</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">$3.320.000</td><td class="px-4 py-2.5 text-right font-mono font-bold tabular-nums text-status-green">$1.040.000 (16%)</td></tr>
+              <tr><td class="px-4 py-2.5 font-mono font-semibold">C-07 · Iveco Stralis</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">22</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">$6.460.000</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">$2.280.000</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">$3.270.000</td><td class="px-4 py-2.5 text-right font-mono font-bold tabular-nums text-status-green">$910.000 (14%)</td></tr>
+              <tr class="bg-status-amber-bg/50"><td class="px-4 py-2.5 font-mono font-semibold">C-03 · Scania R450 (desviado)</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">22</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">$6.500.000</td><td class="px-4 py-2.5 text-right font-mono font-semibold tabular-nums text-status-amber">$3.000.000</td><td class="px-4 py-2.5 text-right font-mono tabular-nums">$3.200.000</td><td class="px-4 py-2.5 text-right font-mono font-bold tabular-nums text-status-amber">$300.000 (5%)</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="../compartido/demo.js"></script>
+</body></html>

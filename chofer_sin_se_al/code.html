@@ -1,0 +1,144 @@
+<!DOCTYPE html><html lang="es-AR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Chofer: Sin Señal — El Quebracho</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#618BFF',
+        'on-primary': '#00174B',
+        'primary-container': '#2563EB',
+        'on-primary-container': '#FFFFFF',
+        'primary-tint': '#172240',
+        'on-primary-tint': '#DBE1FF',
+        'status-red': '#F87171',
+        'status-red-bg': '#3B1219',
+        'status-amber': '#FBBF24',
+        'status-amber-bg': '#36250B',
+        'status-green': '#34D399',
+        'status-green-bg': '#0D3326',
+        'gasoil-series': '#7C8BA1',
+        'dark-surface': '#11131B',
+        'dark-surface-card': '#191B23',
+        'dark-surface-subtle': '#282A32',
+        'dark-on-surface': '#E1E2ED',
+        'dark-on-surface-muted': '#A7AABB',
+        'dark-outline': '#32343D',
+        'dark-outline-strong': '#434655',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '28px',
+        'page-margin': '28px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Reddit Sans"', 'sans-serif'],
+        'label': ['"Reddit Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'mono-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Reddit+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+  <link rel="stylesheet" href="../compartido/demo.css">
+</head>
+<body data-pagina="chofer_sin_se_al" class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-dark-surface flex flex-col justify-between p-4 gap-5">
+    <div class="flex flex-col gap-5">
+      <!-- Aviso de sin señal -->
+      <section class="bg-status-amber-bg border-2 border-status-amber rounded p-5 flex flex-col gap-3">
+        <div class="flex items-center gap-3 text-status-amber">
+          <span class="material-symbols-outlined text-[32px]">wifi_off</span>
+          <h1 class="font-headline text-headline-lg-mobile text-dark-on-surface" data-design-text-token="headline-lg-mobile">Sin señal</h1>
+        </div>
+        <p class="text-body-lg font-medium text-dark-on-surface">
+          Los datos quedaron guardados en el teléfono y se envían automáticamente cuando vuelva la conexión.
+        </p>
+      </section>
+
+      <!-- Pendientes guardados en el teléfono -->
+      <section class="bg-dark-surface-card border-2 border-dark-on-surface rounded p-4 flex flex-col gap-3">
+        <h2 class="font-headline text-title-md text-dark-on-surface uppercase tracking-wide"><span id="cola-titulo">Guardado para enviar (2)</span></h2>
+        <div id="cola-lista" class="divide-y divide-dark-outline text-body-md">
+          <div class="py-2.5 flex items-center justify-between">
+            <div>
+              <div class="font-bold text-dark-on-surface">Nuevo viaje · Acopio El Ceibal</div>
+              <div class="text-body-sm text-dark-on-surface-muted">Soja · 30,20 t · C-06 / B-04</div>
+            </div>
+            <span class="px-2 py-1 rounded-sm bg-status-amber-bg text-status-amber text-label-sm font-bold">En cola</span>
+          </div>
+          <div class="py-2.5 flex items-center justify-between">
+            <div>
+              <div class="font-bold text-dark-on-surface">Carga de gasoil · 320 L</div>
+              <div class="text-body-sm text-dark-on-surface-muted">Cisterna propia · Tanque lleno</div>
+            </div>
+            <span class="px-2 py-1 rounded-sm bg-status-amber-bg text-status-amber text-label-sm font-bold">En cola</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <button type="button" data-accion="recuperar-senal" class="min-h-[56px] w-full rounded border-2 border-dark-on-surface bg-dark-surface-card text-dark-on-surface text-body-lg font-bold">Simular que vuelve la señal</button>
+    <a href="../chofer_inicio/code.html" class="min-h-[64px] w-full rounded bg-primary-container text-on-primary-container text-body-lg font-bold flex items-center justify-center gap-2">
+      <span class="material-symbols-outlined text-[24px]">home</span>
+      <span>Volver al inicio</span>
+    </a>
+  </div>
+  <script src="../compartido/demo.js"></script>
+</body></html>

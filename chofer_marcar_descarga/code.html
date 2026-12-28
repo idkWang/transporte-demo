@@ -1,0 +1,168 @@
+<!DOCTYPE html><html lang="es-AR" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Chofer: Marcar Descarga — El Quebracho</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#618BFF',
+        'on-primary': '#00174B',
+        'primary-container': '#2563EB',
+        'on-primary-container': '#FFFFFF',
+        'primary-tint': '#172240',
+        'on-primary-tint': '#DBE1FF',
+        'status-red': '#F87171',
+        'status-red-bg': '#3B1219',
+        'status-amber': '#FBBF24',
+        'status-amber-bg': '#36250B',
+        'status-green': '#34D399',
+        'status-green-bg': '#0D3326',
+        'gasoil-series': '#7C8BA1',
+        'dark-surface': '#11131B',
+        'dark-surface-card': '#191B23',
+        'dark-surface-subtle': '#282A32',
+        'dark-on-surface': '#E1E2ED',
+        'dark-on-surface-muted': '#A7AABB',
+        'dark-outline': '#32343D',
+        'dark-outline-strong': '#434655',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '28px',
+        'page-margin': '28px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Reddit Sans"', 'sans-serif'],
+        'label': ['"Reddit Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'mono-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Reddit+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+  <link rel="stylesheet" href="../compartido/demo.css">
+</head>
+<body data-pagina="chofer_marcar_descarga" class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="sol-surface min-h-screen max-w-[390px] mx-auto bg-dark-surface flex flex-col justify-between p-4 gap-5">
+    <div class="flex flex-col gap-4">
+      <header class="sol-border flex items-center justify-between gap-2 border-b-2 border-dark-on-surface pb-3">
+        <div class="flex items-center gap-3">
+          <a href="../chofer_inicio/code.html" aria-label="Volver" class="sol-card w-12 h-12 rounded border-2 border-dark-on-surface bg-dark-surface-card flex items-center justify-center text-dark-on-surface">
+            <span class="material-symbols-outlined text-[24px]">arrow_back</span>
+          </a>
+          <h1 class="font-headline text-headline-lg-mobile" data-design-text-token="headline-lg-mobile">Marcar descarga</h1>
+        </div>
+        <button type="button" id="btn-modo-sol" data-accion="modo-sol" class="sol-card min-h-[44px] px-3 rounded border-2 border-dark-on-surface bg-dark-surface-card text-label-sm font-bold flex items-center gap-1.5 shrink-0">
+          <span class="material-symbols-outlined text-[18px]" id="icon-modo-sol">wb_sunny</span>
+          <span id="label-modo-sol">Modo sol</span>
+        </button>
+      </header>
+
+      <!-- Resumen del viaje activo (sin importes) -->
+      <section class="sol-card bg-dark-surface-card border-2 border-dark-on-surface rounded p-4 flex flex-col gap-2">
+        <div class="flex items-center justify-between text-label-sm font-mono font-bold">
+          <span>VIAJE #1484 · C-06 / B-04</span>
+          <span>24/06</span>
+        </div>
+        <div class="font-headline text-headline-md">Acopio El Ceibal · Soja</div>
+        <div class="pt-2 border-t border-dark-outline flex items-center justify-between text-body-lg font-mono font-bold">
+          <span class="sol-muted text-dark-on-surface-muted font-body text-body-md">Peso en origen:</span>
+          <span>30,20 t</span>
+        </div>
+      </section>
+
+      <!-- Toneladas en destino + cálculo de diferencia -->
+      <form novalidate data-form="descarga" class="flex flex-col gap-4">
+        <label class="flex flex-col gap-1.5">
+          <span class="text-body-lg font-bold">Toneladas en destino (balanza)</span>
+          <input id="input-destino" type="text" inputmode="decimal" placeholder="30,16" class="sol-input min-h-14 rounded border-2 border-dark-on-surface bg-dark-surface-card font-mono text-headline-lg font-bold text-dark-on-surface px-3">
+        </label>
+
+        <!-- Resultado de diferencia en kg -->
+        <div id="box-diferencia" class="rounded border-2 border-status-green bg-status-green-bg p-3.5 flex items-center justify-between">
+          <div class="flex items-center gap-2.5 text-status-green">
+            <span id="icon-diferencia" class="material-symbols-outlined text-[24px]">check_circle</span>
+            <div>
+              <div id="titulo-diferencia" class="text-body-lg font-bold">Diferencia dentro de tolerancia</div>
+              <div id="sub-diferencia" class="text-body-sm font-medium">Merma normal de balanza</div>
+            </div>
+          </div>
+          <span id="valor-diferencia" class="font-mono text-headline-md font-bold tabular-nums text-status-green">-40 kg</span>
+        </div>
+
+        <!-- Foto del ticket de balanza -->
+        <button type="button" data-accion="foto" class="sol-card min-h-[60px] w-full rounded border-2 border-dashed border-dark-on-surface bg-dark-surface-card text-body-lg font-bold flex items-center justify-center gap-2.5">
+          <span class="material-symbols-outlined text-[24px] text-primary">photo_camera</span>
+          <span>Sacar foto del ticket de balanza</span>
+        </button>
+
+        <button type="submit" class="mt-1 min-h-[64px] w-full rounded bg-primary-container text-on-primary-container text-body-lg font-bold flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined text-[24px]">check_circle</span>
+          <span>Confirmar descarga</span>
+        </button>
+      </form>
+    </div>
+
+    <footer class="sol-border pt-3 border-t border-dark-outline flex items-center justify-between text-body-sm sol-muted text-dark-on-surface-muted">
+      <span>Transporte El Quebracho</span>
+      <button type="button" data-accion="simular-faltante" class="underline font-semibold">Simular faltante (-640 kg)</button>
+    </footer>
+  </div>
+  <script src="../compartido/demo.js"></script>
+</body></html>

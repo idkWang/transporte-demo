@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Transporte El Quebracho · Prototipo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700&amp;family=Reddit+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; margin: 0; }
+    body { background: #11131B; color: #E1E2ED; font: 400 16px/24px "Reddit Sans", sans-serif; }
+    main { max-width: 880px; margin: 0 auto; padding: 48px 20px; }
+    h1 { font: 700 30px/36px "Archivo", sans-serif; }
+    h2 { font: 700 18px/24px "Archivo", sans-serif; }
+    p { color: #A7AABB; margin-top: 8px; max-width: 62ch; }
+    .roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px; margin: 32px 0; }
+    section { background: #191B23; border: 1px solid #32343D; border-radius: 6px; padding: 20px; }
+    section p { font-size: 14px; line-height: 20px; }
+    a { color: #8FACFF; }
+    a:focus-visible { outline: 2px solid #618BFF; outline-offset: 2px; }
+    .entrar { display: block; margin: 16px 0 8px; padding: 12px 16px; border-radius: 6px; background: #2563EB; color: #FFF; font-weight: 600; text-align: center; text-decoration: none; }
+    ul { list-style: none; padding: 0; }
+    li a { display: block; padding: 8px 0; font-size: 14px; }
+    .nota { font-size: 14px; line-height: 20px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Transporte El Quebracho</h1>
+    <p>Prototipo del sistema de gestión de cargas. Elegí desde qué lugar querés recorrerlo.</p>
+    <div class="roles">
+      <section>
+        <h2>Dueño</h2>
+        <p>Qué hay que resolver hoy, cuánto se facturó y quién debe.</p>
+        <a class="entrar" id="panel" href="panel_escritorio/code.html">Abrir el panel</a>
+        <ul><li><a href="panel_celular_del_due_o/code.html">Versión para celular</a></li></ul>
+      </section>
+      <section>
+        <h2>Administración</h2>
+        <p>Viajes, cobranzas, liquidaciones y flota.</p>
+        <a class="entrar" href="viajes/code.html">Abrir viajes</a>
+        <ul>
+          <li><a href="cobranzas/code.html">Cobranzas</a></li>
+          <li><a href="liquidaci_n/code.html">Liquidación</a></li>
+          <li><a href="combustible/code.html">Combustible</a></li>
+          <li><a href="flota/code.html">Flota</a></li>
+          <li><a href="zafra/code.html">Zafra</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Chofer</h2>
+        <p>Pensado para el celular: descarga, viaje nuevo y gasoil.</p>
+        <a class="entrar" href="chofer_inicio/code.html">Abrir la app del chofer</a>
+      </section>
+    </div>
+    <p class="nota">Es una demostración con datos de ejemplo. Lo que cargues queda solo en tu navegador y no lo ve nadie más. <a href="panel_escritorio/code.html?reiniciar=1">Volver a los datos iniciales</a></p>
+  </main>
+  <script>
+    if (matchMedia('(max-width: 767px)').matches) document.getElementById('panel').href = 'panel_celular_del_due_o/code.html';
+  </script>
+</body>
+</html>

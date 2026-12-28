@@ -1,0 +1,360 @@
+<!DOCTYPE html><html lang="es-AR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Viajes — Transporte El Quebracho</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#618BFF',
+        'on-primary': '#00174B',
+        'primary-container': '#2563EB',
+        'on-primary-container': '#FFFFFF',
+        'primary-tint': '#172240',
+        'on-primary-tint': '#DBE1FF',
+        'status-red': '#F87171',
+        'status-red-bg': '#3B1219',
+        'status-amber': '#FBBF24',
+        'status-amber-bg': '#36250B',
+        'status-green': '#34D399',
+        'status-green-bg': '#0D3326',
+        'gasoil-series': '#7C8BA1',
+        'dark-surface': '#11131B',
+        'dark-surface-card': '#191B23',
+        'dark-surface-subtle': '#282A32',
+        'dark-on-surface': '#E1E2ED',
+        'dark-on-surface-muted': '#A7AABB',
+        'dark-outline': '#32343D',
+        'dark-outline-strong': '#434655',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '28px',
+        'page-margin': '28px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Reddit Sans"', 'sans-serif'],
+        'label': ['"Reddit Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'mono-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Reddit+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+  <link rel="stylesheet" href="../compartido/demo.css">
+</head>
+<body data-pagina="viajes" class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen flex">
+    <!-- Barra lateral fija compartida -->
+    <aside class="w-[236px] shrink-0 bg-dark-surface-card border-r border-dark-outline flex flex-col justify-between min-h-screen">
+      <div>
+        <div class="px-5 h-16 border-b border-dark-outline flex items-center gap-3">
+          <div class="w-8 h-8 rounded bg-primary-container text-on-primary-container flex items-center justify-center font-headline font-bold text-body-md">EQ</div>
+          <div class="leading-tight">
+            <div class="font-headline text-title-md text-dark-on-surface">El Quebracho</div>
+            <div class="text-label-sm text-dark-on-surface-muted font-normal">Gestión de Cargas</div>
+          </div>
+        </div>
+
+        <nav class="p-3 flex flex-col gap-5" aria-label="Menú principal">
+          <div>
+            <div class="px-3 mb-1.5 text-label-sm uppercase tracking-wider text-dark-on-surface-muted">Operación</div>
+            <div class="flex flex-col gap-0.5">
+              <a href="../panel_escritorio/code.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface hover:bg-dark-surface-subtle text-body-md font-medium">
+                <span class="material-symbols-outlined text-[18px] text-dark-on-surface-muted">dashboard</span>
+                <span>Panel</span>
+              </a>
+              <a href="../viajes/code.html" class="flex items-center gap-2.5 px-3 py-2 rounded bg-primary-container text-on-primary-container text-label-lg">
+                <span class="material-symbols-outlined text-[18px]">route</span>
+                <span>Viajes</span>
+              </a>
+              <a href="../zafra/code.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface hover:bg-dark-surface-subtle text-body-md font-medium">
+                <span class="material-symbols-outlined text-[18px] text-dark-on-surface-muted">agriculture</span>
+                <span>Zafra</span>
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <div class="px-3 mb-1.5 text-label-sm uppercase tracking-wider text-dark-on-surface-muted">Recursos</div>
+            <div class="flex flex-col gap-0.5">
+              <a href="../combustible/code.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface hover:bg-dark-surface-subtle text-body-md font-medium">
+                <span class="material-symbols-outlined text-[18px] text-dark-on-surface-muted">local_gas_station</span>
+                <span>Combustible</span>
+              </a>
+              <a href="../flota/code.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface hover:bg-dark-surface-subtle text-body-md font-medium">
+                <span class="material-symbols-outlined text-[18px] text-dark-on-surface-muted">local_shipping</span>
+                <span>Flota</span>
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <div class="px-3 mb-1.5 text-label-sm uppercase tracking-wider text-dark-on-surface-muted">Administración</div>
+            <div class="flex flex-col gap-0.5">
+              <a href="../cobranzas/code.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface hover:bg-dark-surface-subtle text-body-md font-medium">
+                <span class="material-symbols-outlined text-[18px] text-dark-on-surface-muted">payments</span>
+                <span>Cobranzas</span>
+              </a>
+              <a href="../liquidaci_n/code.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-dark-on-surface hover:bg-dark-surface-subtle text-body-md font-medium">
+                <span class="material-symbols-outlined text-[18px] text-dark-on-surface-muted">description</span>
+                <span>Liquidación</span>
+              </a>
+            </div>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-dark-outline bg-dark-surface-subtle">
+        <div class="flex items-center justify-between text-label-sm text-dark-on-surface">
+          <span>Cisterna propia</span>
+          <span class="inline-flex items-center gap-1 text-status-amber font-mono">
+            <span class="material-symbols-outlined text-[14px]">warning</span>
+            <span>22%</span>
+          </span>
+        </div>
+        <div class="mt-2 w-full h-2 rounded-full bg-dark-surface-card border border-dark-outline overflow-hidden">
+          <div class="h-full bg-status-amber" style="width: 22%;"></div>
+        </div>
+        <div class="mt-1.5 text-body-sm text-dark-on-surface-muted font-mono tabular-nums">2.200 / 10.000 L</div>
+      </div>
+    </aside>
+
+    <!-- Área principal -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-dark-surface-card border-b border-dark-outline px-7 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <h1 class="font-headline text-headline-md text-dark-on-surface">Viajes</h1>
+          <span class="text-dark-outline">|</span>
+          <span class="text-body-sm text-dark-on-surface-muted" id="viajes-titulo">184 viajes del 1 al 24 de junio</span>
+        </div>
+        <button type="button" data-accion="cargar-viaje" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-primary-container text-on-primary-container text-label-lg hover:bg-primary-container">
+          <span class="material-symbols-outlined text-[16px]">add</span>
+          <span>Cargar viaje</span>
+        </button>
+      </header>
+
+      <main class="p-7 flex flex-col gap-5 max-w-[1160px]">
+        <!-- Filtros por fecha, empresa, camión y estado -->
+        <section class="bg-dark-surface-card border border-dark-outline rounded p-4 grid grid-cols-4 gap-4" aria-label="Filtros de viajes">
+          <label class="flex flex-col gap-1">
+            <span class="text-label-sm text-dark-on-surface-muted">Fecha</span>
+            <select id="f-fecha" class="rounded border-dark-outline-strong bg-dark-surface-card text-body-sm text-dark-on-surface">
+              <option value="todos">1 al 24 de junio</option>
+              <option value="24/06">Hoy (24/06)</option>
+              <option value="23/06">Ayer (23/06)</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-label-sm text-dark-on-surface-muted">Empresa</span>
+            <select id="f-empresa" class="rounded border-dark-outline-strong bg-dark-surface-card text-body-sm text-dark-on-surface">
+              <option value="todos">Todas las empresas</option>
+              <option value="Acopio El Ceibal">Acopio El Ceibal</option>
+              <option value="Cereales Don Luis">Cereales Don Luis</option>
+              <option value="Ingenio Norte">Ingenio Norte</option>
+              <option value="Áridos del Valle">Áridos del Valle</option>
+              <option value="Agro Las Lomas">Agro Las Lomas</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-label-sm text-dark-on-surface-muted">Camión</span>
+            <select id="f-camion" class="rounded border-dark-outline-strong bg-dark-surface-card text-body-sm text-dark-on-surface">
+              <option value="todos">Todos (C-01 a C-08)</option>
+              <option value="C-01">C-01</option>
+              <option value="C-02">C-02</option>
+              <option value="C-03">C-03</option>
+              <option value="C-04">C-04</option>
+              <option value="C-05">C-05</option>
+              <option value="C-06">C-06</option>
+              <option value="C-07">C-07</option>
+              <option value="C-08">C-08</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-label-sm text-dark-on-surface-muted">Estado</span>
+            <select id="f-estado" class="rounded border-dark-outline-strong bg-dark-surface-card text-body-sm text-dark-on-surface">
+              <option value="todos">Todos los estados</option>
+              <option value="En viaje">En viaje</option>
+              <option value="Descargado">Descargado</option>
+              <option value="Revisar dif.">Revisar dif.</option>
+              <option value="Liquidado">Liquidado</option>
+              <option value="Cobrado">Cobrado</option>
+            </select>
+          </label>
+        </section>
+
+        <!-- Tabla de viajes -->
+        <section class="bg-dark-surface-card border border-dark-outline rounded overflow-hidden">
+          <table class="w-full text-left border-collapse text-body-sm">
+            <thead>
+              <tr class="border-b border-dark-outline bg-dark-surface-subtle text-label-sm uppercase tracking-wider text-dark-on-surface-muted">
+                <th class="px-3 py-2.5">N°</th>
+                <th class="px-3 py-2.5">Fecha</th>
+                <th class="px-3 py-2.5">Empresa</th>
+                <th class="px-3 py-2.5">Carga · Origen</th>
+                <th class="px-3 py-2.5">Equipo</th>
+                <th class="px-3 py-2.5">Chofer</th>
+                <th class="px-3 py-2.5 text-right">Orig. (t)</th>
+                <th class="px-3 py-2.5 text-right">Dest. (t)</th>
+                <th class="px-3 py-2.5 text-right">Dif. (kg)</th>
+                <th class="px-3 py-2.5 text-right">Importe</th>
+                <th class="px-3 py-2.5">Estado</th>
+              </tr>
+            </thead>
+            <tbody id="viajes-tbody" class="divide-y divide-dark-outline">
+              <tr data-fecha="24/06" data-empresa="Ingenio Norte" data-camion="C-01" data-estado="En viaje" class="hover:bg-dark-surface">
+                <td class="px-3 py-3 font-mono font-semibold text-primary"><a href="../detalle_de_viaje_1484/code.html" class="hover:underline">1485</a></td>
+                <td class="px-3 py-3 font-mono tabular-nums">24/06</td>
+                <td class="px-3 py-3 font-medium">Ingenio Norte</td>
+                <td class="px-3 py-3">Caña · Finca La Cruz</td>
+                <td class="px-3 py-3 font-mono">C-01 / B-01</td>
+                <td class="px-3 py-3">M. Gómez</td>
+                <td class="px-3 py-3 text-right font-mono tabular-nums">28,40</td>
+                <td class="px-3 py-3 text-right font-mono tabular-nums text-dark-on-surface-muted">—</td>
+                <td class="px-3 py-3 text-right font-mono tabular-nums text-dark-on-surface-muted">—</td>
+                <td class="px-3 py-3 text-right font-mono font-semibold tabular-nums">$255.600</td>
+                <td class="px-3 py-3"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-status-amber-bg text-status-amber text-label-sm">En viaje</span></td>
+              </tr>
+
+              <tr data-fecha="24/06" data-empresa="Acopio El Ceibal" data-camion="C-06" data-estado="Descargado" class="hover:bg-dark-surface">
+                <td class="px-3 py-3 font-mono font-semibold text-primary"><a href="../detalle_de_viaje_1484/code.html" class="hover:underline">1484</a></td>
+                <td class="px-3 py-3 font-mono tabular-nums">24/06</td>
+                <td class="px-3 py-3 font-medium">Acopio El Ceibal</td>
+                <td class="px-3 py-3">Soja · Campo San José</td>
+                <td class="px-3 py-3 font-mono">C-06 / B-04</td>
+                <td class="px-3 py-3">D. Rojas</td>
+                <td class="px-3 py-3 text-right font-mono tabular-nums">30,20</td>
+                <td class="px-3 py-3 text-right font-mono tabular-nums">30,16</td>
+                <td class="px-3 py-3 text-right font-mono tabular-nums text-dark-on-surface-muted">-40 kg</td>
+                <td class="px-3 py-3 text-right font-mono font-semibold tabular-nums">$965.120</td>
+                <td class="px-3 py-3"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-primary-tint text-primary text-label-sm">Descargado</span></td>
+              </tr>
+
+              <tr data-fecha="24/06" data-empresa="Áridos del Valle" data-camion="C-03" data-estado="Descargado" class="hover:bg-dark-surface">
+                <td class="px-3 py-3 font-mono font-semibold text-primary"><a href="../detalle_de_viaje_1484/code.html" class="hover:underline">1483</a></td>
+                <td class="px-3 py-3 font-mono tabular-nums">24/06</td>
+                <td class="px-3 py-3 font-medium">Áridos del Valle</td>
+                <td class="px-3 py-3">Ripio · Cantera Río Seco</td>
+                <td class="px-3 py-3 font-mono">C-03 / B-02</td>
+                <td class="px-3 py-3">L. Ferreyra</td>
+                <td class="px-3 py-3 text-right font-mono tabular-nums">29,80</td>
+                <td class="px-3 py-3 text-right font-mono tabular-nums">29,78</td>
+                <td class="px-3 py-3 text-right font-mono tabular-nums text-dark-on-surface-muted">-20 kg</td>
+                <td class="px-3 py-3 text-right font-mono font-semibold tabular-nums">$245.685</td>
+                <td class="px-3 py-3"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-primary-tint text-primary text-label-sm">Descargado</span></td>
+              </tr>
+
+              <tr data-fecha="23/06" data-empresa="Cereales Don Luis" data-camion="C-07" data-estado="Revisar dif." class="bg-status-red-bg/40 hover:bg-status-red-bg/60">
+                <td class="px-3 py-3 font-mono font-semibold text-primary"><a href="../detalle_de_viaje_1484/code.html" class="hover:underline">1482</a></td>
+                <td class="px-3 py-3 font-mono tabular-nums">23/06</td>
+                <td class="px-3 py-3 font-medium">Cereales Don Luis</td>
+                <td class="px-3 py-3">Soja · Lote Las Toscas</td>
+                <td class="px-3 py-3 font-mono">C-07 / B-06</td>
+                <td class="px-3 py-3">P. Nieva</td>
+                <td class="px-3 py-3 text-right font-mono tabular-nums">30,10</td>
+                <td class="px-3 py-3 text-right font-mono tabular-nums">29,46</td>
+                <td class="px-3 py-3 text-right font-mono font-semibold tabular-nums text-status-red">-640 kg</td>
+                <td class="px-3 py-3 text-right font-mono font-semibold tabular-nums">$942.720</td>
+                <td class="px-3 py-3"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-status-red-bg text-status-red text-label-sm">Revisar dif.</span></td>
+              </tr>
+
+              <tr data-fecha="23/06" data-empresa="Agro Las Lomas" data-camion="C-04" data-estado="Liquidado" class="hover:bg-dark-surface">
+                <td class="px-3 py-3 font-mono font-semibold text-primary"><a href="../detalle_de_viaje_1484/code.html" class="hover:underline">1481</a></td>
+                <td class="px-3 py-3 font-mono tabular-nums">23/06</td>
+                <td class="px-3 py-3 font-medium">Agro Las Lomas</td>
+                <td class="px-3 py-3">Soja · Estancia El Tala</td>
+                <td class="px-3 py-3 font-mono">C-04 / B-03</td>
+                <td class="px-3 py-3">R. Sosa</td>
+                <td class="px-3 py-3 text-right font-mono tabular-nums">30,00</td>
+                <td class="px-3 py-3 text-right font-mono tabular-nums">29,95</td>
+                <td class="px-3 py-3 text-right font-mono tabular-nums text-dark-on-surface-muted">-50 kg</td>
+                <td class="px-3 py-3 text-right font-mono font-semibold tabular-nums">$958.400</td>
+                <td class="px-3 py-3"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-dark-surface-subtle text-dark-on-surface text-label-sm">Liquidado</span></td>
+              </tr>
+
+              <tr data-fecha="15/06" data-empresa="Ingenio Norte" data-camion="C-02" data-estado="Cobrado" class="hover:bg-dark-surface">
+                <td class="px-3 py-3 font-mono font-semibold text-primary"><a href="../detalle_de_viaje_1484/code.html" class="hover:underline">1414</a></td>
+                <td class="px-3 py-3 font-mono tabular-nums">15/06</td>
+                <td class="px-3 py-3 font-medium">Ingenio Norte</td>
+                <td class="px-3 py-3">Caña · Finca Santa Rosa</td>
+                <td class="px-3 py-3 font-mono">C-02 / B-05</td>
+                <td class="px-3 py-3">J. Ibáñez</td>
+                <td class="px-3 py-3 text-right font-mono tabular-nums">28,02</td>
+                <td class="px-3 py-3 text-right font-mono tabular-nums">28,00</td>
+                <td class="px-3 py-3 text-right font-mono tabular-nums text-dark-on-surface-muted">-20 kg</td>
+                <td class="px-3 py-3 text-right font-mono font-semibold tabular-nums">$252.000</td>
+                <td class="px-3 py-3"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-status-green-bg text-status-green text-label-sm">Cobrado</span></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div id="viajes-pie" class="px-4 py-3 border-t border-dark-outline bg-dark-surface text-body-sm text-dark-on-surface-muted text-center"></div>
+
+          <!-- Estado vacío al filtrar -->
+          <div id="viajes-vacio" hidden class="p-10 text-center flex flex-col items-center gap-2">
+            <span class="material-symbols-outlined text-[32px] text-dark-on-surface-muted">search_off</span>
+            <div class="font-headline text-title-md text-dark-on-surface">No hay viajes con esos filtros</div>
+            <p class="text-body-sm text-dark-on-surface-muted">Probá limpiar los filtros para ver los 184 viajes del período.</p>
+            <button type="button" data-accion="limpiar-filtros" class="mt-2 px-3 py-1.5 rounded border border-dark-outline text-label-sm text-primary hover:bg-dark-surface-subtle">Limpiar filtros</button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="../compartido/demo.js"></script>
+</body></html>

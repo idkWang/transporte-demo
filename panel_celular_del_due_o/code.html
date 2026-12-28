@@ -1,0 +1,314 @@
+<!DOCTYPE html><html lang="es-AR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Panel (Celular del Dueño) — El Quebracho</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#618BFF',
+        'on-primary': '#00174B',
+        'primary-container': '#2563EB',
+        'on-primary-container': '#FFFFFF',
+        'primary-tint': '#172240',
+        'on-primary-tint': '#DBE1FF',
+        'status-red': '#F87171',
+        'status-red-bg': '#3B1219',
+        'status-amber': '#FBBF24',
+        'status-amber-bg': '#36250B',
+        'status-green': '#34D399',
+        'status-green-bg': '#0D3326',
+        'gasoil-series': '#7C8BA1',
+        'dark-surface': '#11131B',
+        'dark-surface-card': '#191B23',
+        'dark-surface-subtle': '#282A32',
+        'dark-on-surface': '#E1E2ED',
+        'dark-on-surface-muted': '#A7AABB',
+        'dark-outline': '#32343D',
+        'dark-outline-strong': '#434655',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '28px',
+        'page-margin': '28px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Reddit Sans"', 'sans-serif'],
+        'label': ['"Reddit Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'mono-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Reddit+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+  <link rel="stylesheet" href="../compartido/demo.css">
+</head>
+<body data-pagina="panel_celular_del_due_o" class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col max-w-[390px] mx-auto bg-dark-surface">
+    <!-- Topbar móvil del dueño -->
+    <header class="bg-dark-surface-card border-b border-dark-outline px-4 h-14 flex items-center justify-between sticky top-0 z-10">
+      <div class="flex items-center gap-2.5">
+        <div class="w-7 h-7 rounded bg-primary-container text-on-primary-container flex items-center justify-center font-headline font-bold text-label-sm">EQ</div>
+        <div>
+          <div class="font-headline text-title-md leading-tight text-dark-on-surface">Panel del dueño</div>
+          <div class="text-label-sm text-dark-on-surface-muted font-normal">1 al 24 de junio</div>
+        </div>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;mobile-nav&#39;).toggleAttribute(&#39;hidden&#39;)" aria-label="Abrir menú" class="w-9 h-9 rounded border border-dark-outline flex items-center justify-center text-dark-on-surface">
+        <span class="material-symbols-outlined text-[20px]">menu</span>
+      </button>
+    </header>
+
+    <!-- Menú desplegable móvil -->
+    <nav id="mobile-nav" hidden class="bg-dark-surface-card border-b border-dark-outline px-4 py-3 flex flex-col gap-1">
+      <a href="../panel_celular_del_due_o/code.html" class="px-3 py-2 rounded bg-primary-container text-on-primary-container text-label-lg">Panel</a>
+      <a href="../viajes/code.html" class="px-3 py-2 rounded text-dark-on-surface text-body-md">Viajes</a>
+      <a href="../combustible/code.html" class="px-3 py-2 rounded text-dark-on-surface text-body-md">Combustible</a>
+      <a href="../cobranzas/code.html" class="px-3 py-2 rounded text-dark-on-surface text-body-md">Cobranzas</a>
+      <a href="../liquidaci_n/code.html" class="px-3 py-2 rounded text-dark-on-surface text-body-md">Liquidación</a>
+      <a href="../zafra/code.html" class="px-3 py-2 rounded text-dark-on-surface text-body-md">Zafra</a>
+      <a href="../flota/code.html" class="px-3 py-2 rounded text-dark-on-surface text-body-md">Flota</a>
+    </nav>
+
+    <main class="p-4 flex flex-col gap-4">
+      <!-- Cierre del día -->
+      <section aria-label="Resumen de hoy" class="bg-primary-tint border border-primary/40 rounded p-3.5 flex flex-col gap-2">
+        <div class="flex items-center justify-between text-label-sm">
+          <span class="font-semibold text-on-primary-tint uppercase tracking-wide">Resumen de hoy · 24/06</span>
+          <span class="font-mono text-primary font-semibold">8 camiones</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-center pt-1">
+          <div>
+            <div class="font-mono font-bold text-title-md tabular-nums text-dark-on-surface">8</div>
+            <div class="text-label-sm text-dark-on-surface-muted">Viajes</div>
+          </div>
+          <div class="border-x border-dark-outline">
+            <div class="font-mono font-bold text-title-md tabular-nums text-dark-on-surface">242,4 t</div>
+            <div class="text-label-sm text-dark-on-surface-muted">Movidas</div>
+          </div>
+          <div>
+            <div class="font-mono font-bold text-title-md tabular-nums text-status-green">$2,1 M</div>
+            <div class="text-label-sm text-dark-on-surface-muted">Cobrados</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- KPIs 2x2 -->
+      <section aria-label="Resumen del mes" class="grid grid-cols-2 gap-3">
+        <div class="bg-dark-surface-card border border-dark-outline rounded p-3.5">
+          <div class="text-label-sm text-dark-on-surface-muted uppercase">Facturado</div>
+          <div class="mt-1 font-display text-display-lg-mobile tabular-nums text-dark-on-surface" data-design-text-token="display-lg-mobile">$54,3 M</div>
+          <div class="mt-1 text-body-sm text-dark-on-surface-muted tabular-nums">184 viajes</div>
+        </div>
+
+        <div class="bg-dark-surface-card border border-dark-outline rounded p-3.5">
+          <div class="text-label-sm text-dark-on-surface-muted uppercase">Gasoil</div>
+          <div class="mt-1 font-display text-display-lg-mobile tabular-nums text-dark-on-surface" data-design-text-token="display-lg-mobile">$18,6 M</div>
+          <div class="mt-1 text-body-sm text-dark-on-surface-muted tabular-nums">9.301 L</div>
+        </div>
+
+        <a href="../cobranzas/code.html" class="bg-dark-surface-card border border-dark-outline rounded p-3.5">
+          <div class="text-label-sm text-dark-on-surface-muted uppercase">Por cobrar</div>
+          <div data-kpi="porcobrar" class="mt-2 font-display text-display-lg-mobile tabular-nums text-dark-on-surface" data-design-text-token="display-lg-mobile">$59,7 M</div>
+          <div class="mt-1 text-body-sm text-primary font-semibold">5 clientes</div>
+        </a>
+
+        <a href="../cobranzas/code.html" class="bg-status-red-bg border border-status-red/30 rounded p-3.5">
+          <div class="flex items-center justify-between">
+            <span class="text-label-sm text-status-red uppercase">Vencido</span>
+            <span class="material-symbols-outlined text-[15px] text-status-red">error</span>
+          </div>
+          <div data-kpi="vencido" class="mt-2 font-display text-display-lg-mobile tabular-nums text-status-red" data-design-text-token="display-lg-mobile">$8,8 M</div>
+          <div class="mt-1 text-body-sm text-status-red font-medium"><span data-atrasadas>3</span> con atraso</div>
+        </a>
+      </section>
+
+      <!-- Para resolver hoy -->
+      <section class="bg-dark-surface-card border border-dark-outline rounded p-4">
+        <div class="flex items-center justify-between mb-2.5">
+          <h2 class="font-headline text-headline-lg-mobile text-dark-on-surface" data-design-text-token="headline-lg-mobile">Para resolver hoy</h2>
+          <span data-pendientes class="font-mono text-label-sm text-dark-on-surface-muted">7</span>
+        </div>
+
+        <div class="divide-y divide-dark-outline text-body-sm">
+          <a href="../cobranzas/code.html?cheques=rechazado" class="py-2.5 flex items-start justify-between gap-2">
+            <div class="flex flex-col gap-0.5">
+              <span class="text-label-sm text-status-red inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-[13px]">money_off</span>
+                <span>Cheque rechazado</span>
+              </span>
+              <span class="font-semibold text-dark-on-surface">Áridos del Valle</span>
+            </div>
+            <span class="font-mono font-semibold tabular-nums text-status-red">$1.150.000</span>
+          </a>
+
+          <a href="../flota/code.html" class="py-2.5 flex items-start justify-between gap-2">
+            <div class="flex flex-col gap-0.5">
+              <span class="text-label-sm text-status-amber inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-[13px]">event</span>
+                <span>Vence VTV</span>
+              </span>
+              <span class="font-semibold text-dark-on-surface">C-07 (28/06)</span>
+            </div>
+            <span class="font-mono font-semibold tabular-nums text-status-amber">4 días</span>
+          </a>
+
+          <a data-pendiente="Áridos del Valle" href="../cobranzas/code.html" class="py-2.5 flex items-start justify-between gap-2">
+            <div class="flex flex-col gap-0.5">
+              <span class="text-label-sm text-status-red inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-[13px]">schedule</span>
+                <span>Atraso · 18 días</span>
+              </span>
+              <span class="font-semibold text-dark-on-surface">Áridos del Valle</span>
+            </div>
+            <span data-monto class="font-mono font-semibold tabular-nums text-status-red">$4,1 M</span>
+          </a>
+
+          <a href="../viajes/code.html?viaje=1482" class="py-2.5 flex items-start justify-between gap-2">
+            <div class="flex flex-col gap-0.5">
+              <span class="text-label-sm text-status-red inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-[13px]">scale</span>
+                <span>Faltante balanza</span>
+              </span>
+              <span class="font-semibold text-dark-on-surface">Viaje 1482 · Don Luis</span>
+            </div>
+            <span class="font-mono font-semibold tabular-nums text-status-red">-640 kg</span>
+          </a>
+
+          <a href="../combustible/code.html" class="py-2.5 flex items-start justify-between gap-2">
+            <div class="flex flex-col gap-0.5">
+              <span class="text-label-sm text-status-amber inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-[13px]">local_gas_station</span>
+                <span>Gasta de más</span>
+              </span>
+              <span class="font-semibold text-dark-on-surface">C-03 (47 L/100 km)</span>
+            </div>
+            <span class="font-mono font-semibold tabular-nums text-status-amber">+$680.000</span>
+          </a>
+
+          <a href="../combustible/code.html" class="py-2.5 flex items-start justify-between gap-2">
+            <div class="flex flex-col gap-0.5">
+              <span class="text-label-sm text-status-amber inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-[13px]">propane_tank</span>
+                <span>Cisterna propia</span>
+              </span>
+              <span class="font-semibold text-dark-on-surface">2.200 de 10.000 L</span>
+            </div>
+            <span class="font-mono font-semibold tabular-nums text-status-amber">22%</span>
+          </a>
+
+          <a href="../liquidaci_n/code.html?cliente=Acopio El Ceibal&amp;periodo=2" class="pt-2.5 flex items-start justify-between gap-2">
+            <div class="flex flex-col gap-0.5">
+              <span class="text-label-sm text-status-green inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-[13px]">receipt_long</span>
+                <span>Sin liquidar</span>
+              </span>
+              <span class="font-semibold text-dark-on-surface">3 viajes descargados</span>
+            </div>
+            <span class="font-mono font-semibold tabular-nums text-dark-on-surface">$2.153.525</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Cobros próximos -->
+      <section class="bg-dark-surface-card border border-dark-outline rounded p-4">
+        <h2 class="font-headline text-title-md text-dark-on-surface mb-2">Cobros próximos</h2>
+        <div class="divide-y divide-dark-outline text-body-sm">
+          <div class="py-2 flex items-center justify-between">
+            <span>24 al 30 jun</span>
+            <span class="font-mono font-semibold tabular-nums">$16,3 M</span>
+          </div>
+          <div class="py-2 flex items-center justify-between">
+            <span>1 al 7 jul</span>
+            <span class="font-mono font-semibold tabular-nums">$13,8 M</span>
+          </div>
+          <div class="py-2 flex items-center justify-between">
+            <span>8 al 14 jul</span>
+            <span class="font-mono font-semibold tabular-nums">$9,6 M</span>
+          </div>
+          <div class="pt-2 flex items-center justify-between">
+            <span>15 al 24 jul</span>
+            <span class="font-mono font-semibold tabular-nums">$11,2 M</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Facturado vs Gasoil resumido -->
+      <section class="bg-dark-surface-card border border-dark-outline rounded p-4">
+        <h2 class="font-headline text-title-md text-dark-on-surface mb-3">Facturado / Gasoil por mes ($ M)</h2>
+        <div class="flex flex-col gap-2 text-body-sm">
+          <div class="flex items-center justify-between">
+            <span class="w-12 font-medium">May</span>
+            <div class="flex-1 mx-3 h-2.5 bg-dark-surface-subtle rounded overflow-hidden">
+              <div class="h-full bg-primary" style="width: 100%"></div>
+            </div>
+            <span class="font-mono tabular-nums text-label-sm">61,5 / 20,9</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="w-12 font-semibold text-primary">Jun*</span>
+            <div class="flex-1 mx-3 h-2.5 bg-dark-surface-subtle rounded overflow-hidden">
+              <div class="h-full bg-primary-container" style="width: 88.3%"></div>
+            </div>
+            <span class="font-mono tabular-nums text-label-sm font-semibold text-primary">54,3 / 18,6</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="../compartido/demo.js"></script>
+</body></html>

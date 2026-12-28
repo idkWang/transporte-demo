@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 308" font-family="'Source Code Pro',Consolas,monospace" font-size="13" fill="#18181B">
+<rect width="480" height="308" fill="#282A32"/>
+<rect x="92" y="10" width="296" height="292" rx="3" fill="#FAFAF5"/>
+<text x="240" y="36" text-anchor="middle" font-size="15" font-weight="700">TICKET DE BALANZA</text>
+<path d="M112 52H368" stroke="#71717A" stroke-dasharray="4 3"/>
+<text x="112" y="78">N°</text><text x="368" y="78" text-anchor="end" font-weight="700">0041-88219</text>
+<text x="112" y="98">Fecha</text><text x="368" y="98" text-anchor="end" font-weight="700">24/06 14:40</text>
+<text x="112" y="118">Destino</text><text x="368" y="118" text-anchor="end" font-weight="700">Acopio El Ceibal</text>
+<text x="112" y="138">Equipo</text><text x="368" y="138" text-anchor="end" font-weight="700">C-06 / B-04</text>
+<text x="112" y="158">Chofer</text><text x="368" y="158" text-anchor="end" font-weight="700">D. Rojas</text>
+<text x="112" y="178">Carga</text><text x="368" y="178" text-anchor="end" font-weight="700">Soja</text>
+<text x="112" y="198">Bruto</text><text x="368" y="198" text-anchor="end" font-weight="700">45.360 kg</text>
+<text x="112" y="218">Tara</text><text x="368" y="218" text-anchor="end" font-weight="700">15.200 kg</text>
+<text x="112" y="238">NETO</text><text x="368" y="238" text-anchor="end" font-weight="700">30.160 kg</text>
+<path d="M112 250H368" stroke="#71717A" stroke-dasharray="4 3"/>
+<text x="240" y="272" text-anchor="middle" font-size="11" fill="#52525B">EJEMPLO DE DEMOSTRACIÓN</text>
+</svg>

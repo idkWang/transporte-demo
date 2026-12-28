@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="es-AR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Estados del Sistema — Transporte El Quebracho</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#618BFF',
+        'on-primary': '#00174B',
+        'primary-container': '#2563EB',
+        'on-primary-container': '#FFFFFF',
+        'primary-tint': '#172240',
+        'on-primary-tint': '#DBE1FF',
+        'status-red': '#F87171',
+        'status-red-bg': '#3B1219',
+        'status-amber': '#FBBF24',
+        'status-amber-bg': '#36250B',
+        'status-green': '#34D399',
+        'status-green-bg': '#0D3326',
+        'gasoil-series': '#7C8BA1',
+        'dark-surface': '#11131B',
+        'dark-surface-card': '#191B23',
+        'dark-surface-subtle': '#282A32',
+        'dark-on-surface': '#E1E2ED',
+        'dark-on-surface-muted': '#A7AABB',
+        'dark-outline': '#32343D',
+        'dark-outline-strong': '#434655',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '28px',
+        'page-margin': '28px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Reddit Sans"', 'sans-serif'],
+        'label': ['"Reddit Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'mono-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Reddit+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+  <link rel="stylesheet" href="../compartido/demo.css">
+</head>
+<body data-pagina="estados_vac_o_carga_y_error" class="bg-dark-surface text-dark-on-surface font-body antialiased p-8">
+  <div class="max-w-[1160px] mx-auto flex flex-col gap-6">
+    <header class="flex items-center justify-between border-b border-dark-outline pb-4">
+      <div>
+        <h1 class="font-headline text-headline-lg text-dark-on-surface">Estados del sistema</h1>
+        <p class="text-body-sm text-dark-on-surface-muted">Patrones de estado vacío, carga y error para todas las pantallas de Torre de Control</p>
+      </div>
+      <a href="../panel_escritorio/code.html" class="px-3.5 py-1.5 rounded border border-dark-outline bg-dark-surface-card text-label-lg text-primary hover:bg-dark-surface-subtle">Volver al Panel</a>
+    </header>
+
+    <div class="grid grid-cols-3 gap-6">
+      <!-- Estado Vacío -->
+      <section class="bg-dark-surface-card border border-dark-outline rounded p-6 flex flex-col items-center text-center justify-center min-h-[280px] gap-3">
+        <span class="w-12 h-12 rounded-full bg-dark-surface-subtle flex items-center justify-center text-dark-on-surface-muted">
+          <span class="material-symbols-outlined text-[24px]">inbox</span>
+        </span>
+        <h2 class="font-headline text-title-md text-dark-on-surface">Todavía no hay viajes en este período</h2>
+        <p class="text-body-sm text-dark-on-surface-muted">Cuando un chofer cargue un viaje desde el celular o lo registres desde administración, va a aparecer acá.</p>
+        <a href="../viajes/code.html?nuevo=1" class="mt-2 px-4 py-2 rounded bg-primary-container text-on-primary-container text-label-sm">Cargar primer viaje</a>
+      </section>
+
+      <!-- Estado de Carga -->
+      <section class="bg-dark-surface-card border border-dark-outline rounded p-6 flex flex-col justify-between min-h-[280px]">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-label-sm text-dark-on-surface-muted uppercase">Cargando liquidación...</span>
+            <span class="material-symbols-outlined text-[18px] text-primary">hourglass_top</span>
+          </div>
+          <div class="flex flex-col gap-3">
+            <div class="h-5 w-2/3 rounded bg-dark-surface-subtle"></div>
+            <div class="h-4 w-full rounded bg-dark-surface-subtle"></div>
+            <div class="h-4 w-5/6 rounded bg-dark-surface-subtle"></div>
+            <div class="h-10 w-full rounded bg-dark-surface-subtle mt-2"></div>
+            <div class="h-10 w-full rounded bg-dark-surface-subtle"></div>
+          </div>
+        </div>
+        <p class="text-body-sm text-dark-on-surface-muted">Calculando toneladas y tarifas del período...</p>
+      </section>
+
+      <!-- Estado de Error -->
+      <section class="bg-status-red-bg border border-status-red/30 rounded p-6 flex flex-col items-center text-center justify-center min-h-[280px] gap-3">
+        <span class="w-12 h-12 rounded-full bg-dark-surface-card border border-status-red/30 flex items-center justify-center text-status-red">
+          <span class="material-symbols-outlined text-[24px]">cloud_off</span>
+        </span>
+        <h2 class="font-headline text-title-md text-status-red">No pudimos cargar los datos</h2>
+        <p class="text-body-sm text-dark-on-surface">Revisá tu conexión a internet e intentá de nuevo. Los cambios que ya guardaste están seguros.</p>
+        <button type="button" data-accion="reintentar" class="mt-2 px-4 py-2 rounded bg-status-red text-on-primary text-label-sm">Reintentar</button>
+      </section>
+    </div>
+  </div>
+  <script src="../compartido/demo.js"></script>
+</body></html>
