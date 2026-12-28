@@ -119,74 +119,10 @@
     while (w.nextNode()) if (w.currentNode.parentNode.nodeName !== 'SCRIPT') w.currentNode.data = w.currentNode.data.replace(re, m => cambios[m]);
   })();
 
-  (() => {                                              // cisterna: menú lateral, panel y Combustible
-    const { stock, capacidad } = GRAL, pct = Math.round(stock / capacidad * 100), bajo = pct <= GRAL.avisoStock, color = bajo ? 'amber' : 'green';
-    const caja = $('aside > div:last-child');
-    if (caja) caja.innerHTML = `<div class="flex items-center justify-between text-label-sm text-dark-on-surface"><span>Cisterna propia</span><span class="inline-flex items-center gap-1 text-status-${color} font-mono">${bajo ? '<span class="material-symbols-outlined text-[14px]">warning</span>' : ''}<span>${pct}%</span></span></div>
-      <div class="mt-2 w-full h-2 rounded-full bg-dark-surface-card border border-dark-outline overflow-hidden"><div class="h-full bg-status-${color}" style="width: ${pct}%;"></div></div>
-      <div class="mt-1.5 text-body-sm text-dark-on-surface-muted font-mono tabular-nums">${nf(stock)} / ${nf(capacidad)} L</div>`;
-    const dias = Math.floor(stock / 440);               // consumo promedio de la cisterna, en litros por día
-    const txt = { pct: pct + '%', litros: `${nf(stock)} de ${nf(capacidad)} L`, resumen: `Cisterna al ${pct}% (${nf(stock)} de ${nf(capacidad)} L)`, grande: `${nf(stock)} / ${nf(capacidad)} litros`, estado: `${bajo ? 'Stock bajo' : 'Stock normal'} (${pct}%)`, autonomia: `Autonomía estimada: ${dias} día${dias === 1 ? '' : 's'}`, pedido: `Copiar pedido ${nf(GRAL.pedido)} L` };
-    $$('[data-cist]').forEach(el => { el.textContent = txt[el.dataset.cist]; });
-    $$('[data-cist-fila]').forEach(el => { el.hidden = !bajo; });
-    $$('[data-cist-barra]').forEach(el => { el.style.width = pct + '%'; el.className = 'h-full bg-status-' + color; });
-    $$('[data-cist-chip]').forEach(el => { el.classList.toggle('text-status-amber', bajo); el.classList.toggle('text-status-green', !bajo); el.firstElementChild.hidden = !bajo; });
-  })();
-
-  // ---------- cobranzas y KPIs (también se ven en los paneles) ----------
-  const DEUDA = {
-    'Ingenio Norte': { alDia: 18.4e6, vencido: 0 },
-    'Acopio El Ceibal': { alDia: 14.2e6, vencido: 0 },
-    'Áridos del Valle': { alDia: 9.5e6, vencido: 4.1e6 },
-    'Agro Las Lomas': { alDia: 5.2e6, vencido: 1.9e6 },
-    'Cereales Don Luis': { alDia: 3.6e6, vencido: 2.8e6 },
-  };
-  function deudaActual() {
-    const d = JSON.parse(JSON.stringify(DEUDA));
-    for (const c of leer('cobros', [])) {           // primero se cancela lo vencido
-      const e = d[c.empresa], v = Math.min(e.vencido, c.importe);
-      e.vencido -= v; e.alDia -= c.importe - v;
-    }
-    return d;
-  }
-  if (pagina === 'cobranzas') {                         // plazos de Ajustes y empresas nuevas, que arrancan sin deuda
-    const cuerpo = $('[data-deuda]').parentElement;
-    CAT.empresas.forEach(e => {
-      let tr = $$('[data-deuda]').find(x => x.dataset.deuda === e.id);
-      if (!tr) {
-        if (e.baja) return;
-        tr = $('[data-deuda="Ingenio Norte"]').cloneNode(true);
-        tr.dataset.deuda = e.id; tr.cells[0].textContent = e.nombre; tr.cells[2].textContent = '—';
-        cuerpo.append(tr);
-      }
-      tr.cells[1].textContent = `${e.plazo} días`;
-    });
-  }
-  function pintarDeuda() {
-    const d = deudaActual(), suma = k => Object.values(d).reduce((a, e) => a + e[k], 0);
-    const kpi = { aldia: suma('alDia'), vencido: suma('vencido') };
-    kpi.porcobrar = kpi.aldia + kpi.vencido;
-    $$('[data-kpi]').forEach(el => { el.textContent = millones(kpi[el.dataset.kpi]); });
-    $$('[data-barra]').forEach(el => { el.style.width = (kpi.porcobrar ? kpi[el.dataset.barra] / kpi.porcobrar * 100 : 0) + '%'; });
-    $$('[data-deuda]').forEach(tr => {
-      const e = d[tr.dataset.deuda] || { alDia: 0, vencido: 0 }, td = tr.cells;
-      td[3].textContent = millones(e.alDia); td[4].textContent = millones(e.vencido); td[5].textContent = millones(e.alDia + e.vencido);
-      const b = $('button', tr); if (b && !e.vencido) b.closest('td').innerHTML = '<span class="text-label-sm text-dark-on-surface-muted">Al día</span>';
-      const at = $('[data-atraso]', tr); if (at) at.hidden = !e.vencido;
-      if (!e.vencido) tr.className = '';
-    });
-    $$('[data-atrasadas]').forEach(el => { el.textContent = Object.values(d).filter(e => e.vencido > 0).length; });
-    $$('[data-pendiente]').forEach(el => {
-      const v = d[el.dataset.pendiente].vencido;
-      el.hidden = !v; $('[data-monto]', el).textContent = millones(v);
-    });
-  }
-  pintarDeuda();
-
   // ---------- viajes: en viaje hasta que el chofer confirma la descarga ----------
   // Nada se pisa: una corrección se agrega al final y vale la última versión. Así, mientras una corrección
   // espera señal en el teléfono, la oficina sigue viendo la anterior. conCola: incluir lo que falta enviar.
-  const idDe = { viajes: x => x.n, descargas: x => x.n ?? 1484, gasoil: (x, i) => x.id ?? 'g' + i };
+  const idDe = { viajes: x => x.n, descargas: x => x.n ?? 1484, gasoil: (x, i) => x.id ?? 'g' + i, cobros: (x, i) => x.id ?? 'c' + i, entregas: x => x.id };
   const ultimas = (k, conCola) => {
     const m = new Map();
     leer(k, []).forEach((x, i) => { if (conCola || !x.enCola) m.set(idDe[k](x, i), { ...x, id: idDe[k](x, i) }); });
@@ -217,13 +153,176 @@
   const periodoDe = v => parseInt(v.fecha, 10) <= 15 ? '1' : '2';
   const TOLERANCIA = GRAL.tolerancia, VALOR_KG = GRAL.valorKg;   // $ por kg faltante
   const kilos = n => (n > 0 ? '+' : '') + nf(n) + ' kg';
-  const liquidados = () => new Set(Object.values(leer('emitidas', {})).flatMap(e => e.viajes));
+  const liquidados = () => new Set(Object.values(leer('emitidas', {})).filter(e => !e.anulada).flatMap(e => e.viajes));
   const estadoDe = n => { const d = descargaDe(n); return liquidados().has(n) ? 'Liquidado' : !d ? 'En viaje' : d.kg < -TOLERANCIA ? 'Revisar dif.' : 'Descargado'; };
   const CHIP = { 'En viaje': 'bg-status-amber-bg text-status-amber', 'Descargado': 'bg-primary-tint text-primary', 'Revisar dif.': 'bg-status-red-bg text-status-red', 'Liquidado': 'bg-dark-surface-subtle text-dark-on-surface', 'Anulado': 'bg-dark-surface-subtle text-dark-on-surface-muted' };
-  const pendientesDeLiquidar = () => {
-    const ya = liquidados();
-    return viajes().reverse().map(v => ({ n: v.n, cliente: v.empresa, periodo: periodoDe(v), importe: Math.round((descargaDe(v.n)?.destino || 0) * (v.tarifa || 0)) })).filter(v => v.importe && !ya.has(v.n));
+  // ---------- liquidaciones: datos ----------
+  // Lotes de caña: viajes que promedian exactamente 28 t (suman 1.176 t y 784 t, igual que en Zafra).
+  function lote(cant, dias, n0, n1, fijos = []) {
+    const libres = cant - fijos.length, out = fijos.slice();
+    for (let i = 0; i < libres; i++) {
+      const p = libres === 1 ? 0 : i / (libres - 1);
+      let n = Math.round(n1 - p * (n1 - n0));
+      while (out.some(v => v.n === n)) n--;
+      const par = i - (i % 2), delta = ((par * 7) % 9) / 10;       // cada par se compensa: +d y -d
+      out.push({ n, dia: Math.round(dias[1] - p * (dias[1] - dias[0])), t: 28 + (i % 2 ? -delta : delta) });
+    }
+    return out.sort((a, b) => b.n - a.n);
+  }
+  // Viajes ya cargados, con la tarifa que tenían al cargarse.
+  const LOTES = {
+    'Ingenio Norte': { carga: 'Caña', tarifa: 9000, concepto: 'Flete de caña a ingenio', viajes: {
+      1: lote(42, [1, 15], 1303, 1413, [{ n: 1414, dia: 15, t: 28 }, { n: 1407, dia: 14, t: 28.4 }, { n: 1392, dia: 12, t: 27.6 }, { n: 1376, dia: 10, t: 28 }]),
+      2: lote(28, [16, 23], 1418, 1478) } },
+    'Acopio El Ceibal': { carga: 'Soja', tarifa: 32000, concepto: 'Flete de soja a acopio', viajes: { 1: [], 2: [] } },
+    'Áridos del Valle': { carga: 'Ripio', tarifa: 8250, concepto: 'Flete de áridos', viajes: { 1: [], 2: [] } },
+    'Cereales Don Luis': { carga: 'Soja', tarifa: 32000, concepto: 'Flete de soja a acopio', viajes: { 1: [], 2: [] } },
   };
+  // Un viaje se puede liquidar cuando está descargado y tiene tarifa.
+  const descargados = id => viajes().filter(v => v.empresa === id && descargaDe(v.n));
+  const CLIENTES = Object.fromEntries(CAT.empresas.filter(e => LOTES[e.id] || !e.baja || descargados(e.id).length).map(e => {
+    const l = LOTES[e.id] || { carga: e.carga, tarifa: e.tarifa, viajes: { 1: [], 2: [] } };
+    const sueltos = descargados(e.id).filter(v => v.tarifa).reverse().map(v => ({ n: v.n, dia: parseInt(v.fecha, 10), t: descargaDe(v.n).destino, tarifa: v.tarifa, carga: v.carga, per: periodoDe(v) }));
+    const de = per => [...sueltos.filter(v => v.per === per), ...l.viajes[per]];
+    return [e.id, { ...l, razon: e.razon, plazo: e.plazo, viajes: { 1: de('1'), 2: de('2') } }];
+  }));
+  const sumarDias = (iso, n) => { const d = fecha(iso); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+  const vencePagoIso = (per, plazo) => sumarDias(per === '1' ? '2026-06-15' : HOY_ISO, plazo), vencePago = (per, plazo) => fechaCorta(vencePagoIso(per, plazo));
+  const YA_EMITIDAS = { 'Ingenio Norte|1': { numero: '0014-00089', fecha: '16/06', viajes: LOTES['Ingenio Norte'].viajes[1].map(v => v.n) } };
+  // Una liquidación anulada no cuenta para nada, pero su número no se vuelve a usar
+  const emitidas = () => Object.fromEntries(Object.entries({ ...YA_EMITIDAS, ...leer('emitidas', {}) }).filter(([, e]) => !e.anulada));
+  function deCliente(cli, per) {                        // lo emitido y lo pendiente de un cliente en un período
+    const k = cli + '|' + per, todas = emitidas(), del = CLIENTES[cli].viajes[per];
+    const hechas = Object.keys(todas).filter(x => x === k || x.startsWith(k + '|')), ya = new Set(Object.values(todas).flatMap(e => e.viajes));
+    const suyos = viajes().filter(v => v.empresa === cli && periodoDe(v) === per);
+    return { k, todas, del, hechas, pend: del.filter(v => !ya.has(v.n)), sinTarifa: suyos.filter(v => !v.tarifa && descargaDe(v.n)), enCamino: suyos.filter(v => !descargaDe(v.n)) };
+  }
+  const plural = n => `${n} viaje${n === 1 ? '' : 's'}`;
+  const tarifaEn = c => v => v.tarifa || c.tarifa, importeEn = c => v => Math.round(v.t * tarifaEn(c)(v));
+  const sumar = (l, f) => l.reduce((a, v) => a + f(v), 0), sumarT = l => Math.round(sumar(l, v => v.t) * 1000) / 1000;
+  // Todo lo que falta liquidar, de mayor a menor importe
+  const porLiquidar = () => Object.keys(CLIENTES).flatMap(cli => ['1', '2'].map(per => { const x = deCliente(cli, per); return { cli, per, ...x, total: sumar(x.pend, importeEn(CLIENTES[cli])) }; }))
+    .filter(x => x.pend.length || x.sinTarifa.length).sort((a, b) => b.total - a.total);
+
+  // ---------- cisterna: menú lateral, panel y Combustible ----------
+  // Stock = última medición de Ajustes, más las entregas y menos las cargas posteriores a esa medición.
+  const TANQUE = 'Cisterna propia', delTanque = () => vigentes('gasoil').filter(g => g.lugar === TANQUE), entregas = () => vigentes('entregas');
+  const idsTanque = () => [...delTanque(), ...entregas()].map(x => x.id);
+  function stockActual() {
+    const g = catalogo().general, ya = new Set(g.medidos || []), suma = l => l.filter(x => !ya.has(x.id)).reduce((a, x) => a + x.litros, 0);
+    return Math.max(0, Math.round(g.stock + suma(entregas()) - suma(delTanque())));
+  }
+  GRAL.stock = stockActual();
+  (() => {
+    const { stock, capacidad } = GRAL, pct = Math.min(100, Math.round(stock / capacidad * 100)), bajo = pct <= GRAL.avisoStock, color = bajo ? 'amber' : 'green';
+    const caja = $('aside > div:last-child');
+    if (caja) caja.innerHTML = `<div class="flex items-center justify-between text-label-sm text-dark-on-surface"><span>Cisterna propia</span><span class="inline-flex items-center gap-1 text-status-${color} font-mono">${bajo ? '<span class="material-symbols-outlined text-[14px]">warning</span>' : ''}<span>${pct}%</span></span></div>
+      <div class="mt-2 w-full h-2 rounded-full bg-dark-surface-card border border-dark-outline overflow-hidden"><div class="h-full bg-status-${color}" style="width: ${pct}%;"></div></div>
+      <div class="mt-1.5 text-body-sm text-dark-on-surface-muted font-mono tabular-nums">${nf(stock)} / ${nf(capacidad)} L</div>`;
+    const dias = Math.floor(stock / 440);               // consumo promedio de la cisterna, en litros por día
+    const txt = { pct: pct + '%', litros: `${nf(stock)} de ${nf(capacidad)} L`, resumen: `Cisterna al ${pct}% (${nf(stock)} de ${nf(capacidad)} L)`, grande: `${nf(stock)} / ${nf(capacidad)} litros`, estado: `${bajo ? 'Stock bajo' : 'Stock normal'} (${pct}%)`, autonomia: `Autonomía estimada: ${dias} día${dias === 1 ? '' : 's'}`, pedido: `Copiar pedido ${nf(GRAL.pedido)} L` };
+    $$('[data-cist]').forEach(el => { el.textContent = txt[el.dataset.cist]; });
+    $$('[data-cist-fila]').forEach(el => { el.hidden = !bajo; });
+    $$('[data-cist-barra]').forEach(el => { el.style.width = pct + '%'; el.className = 'h-full bg-status-' + color; });
+    $$('[data-cist-chip]').forEach(el => { el.classList.toggle('text-status-amber', bajo); el.classList.toggle('text-status-green', !bajo); el.firstElementChild.hidden = !bajo; });
+  })();
+
+  // ---------- cobranzas y KPIs (también se ven en los paneles) ----------
+  const DEUDA = {
+    'Ingenio Norte': { alDia: 18.4e6, vencido: 0 },
+    'Acopio El Ceibal': { alDia: 14.2e6, vencido: 0 },
+    'Áridos del Valle': { alDia: 9.5e6, vencido: 4.1e6 },
+    'Agro Las Lomas': { alDia: 5.2e6, vencido: 1.9e6 },
+    'Cereales Don Luis': { alDia: 3.6e6, vencido: 2.8e6 },
+  };
+  const CHEQUES = [
+    { id: 'q1', vence: '2026-06-26', tipo: 'eCheq', banco: 'Macro', numero: '8841209', empresa: 'Ingenio Norte', importe: 6.4e6, estado: 'cartera' },
+    { id: 'q2', vence: '2026-06-30', tipo: 'Cheque físico', banco: 'Nación', numero: '4109283', empresa: 'Acopio El Ceibal', importe: 5.12e6, estado: 'cartera' },
+    { id: 'q3', vence: '2026-07-05', tipo: 'eCheq', banco: 'Galicia', numero: '9920144', empresa: 'Agro Las Lomas', importe: 4.32e6, estado: 'cartera' },
+    { id: 'q4', vence: '2026-06-21', tipo: 'eCheq', banco: 'Santander', numero: '7721004', empresa: 'Ingenio Norte', importe: 4.85e6, estado: 'depositado' },
+    { id: 'q5', vence: '2026-06-18', tipo: 'Cheque físico', banco: 'Macro', numero: '5501928', empresa: 'Áridos del Valle', importe: 1.15e6, estado: 'rechazado' },
+  ];
+  // Los de ejemplo más los que entraron por Registrar cobro, con su estado actual
+  function cheques() {
+    const est = Object.fromEntries(leer('cheques', []).map(x => [x.id, x.estado]));
+    return [...CHEQUES, ...vigentes('cobros').filter(c => c.numero).map(c => ({ id: c.id, vence: c.vence, tipo: c.medio, banco: c.banco, numero: c.numero, empresa: c.empresa, importe: c.importe, estado: 'cartera' }))]
+      .map(q => ({ ...q, inicial: q.estado, estado: est[q.id] || q.estado }));
+  }
+  // Deuda = saldo inicial + liquidaciones emitidas - cobros + cheques rechazados
+  function cuentas() {
+    const d = JSON.parse(JSON.stringify(DEUDA)), de = e => d[e] ||= { alDia: 0, vencido: 0 };
+    let usado = 0;                                      // parte de los cobros que canceló deuda todavía no vencida
+    const nuevas = Object.entries(leer('emitidas', {})).filter(([, e]) => !e.anulada).map(([k, e]) => {
+      const [cli, per] = k.split('|'), c = CLIENTES[cli] || { tarifa: 0 };
+      return { cli, vence: vencePagoIso(per, e.plazo ?? c.plazo ?? 0), total: sumar(e.detalle || CLIENTES[cli]?.viajes[per].filter(v => e.viajes.includes(v.n)) || [], importeEn(c)) };
+    });
+    nuevas.forEach(x => { de(x.cli)[x.vence < HOY_ISO ? 'vencido' : 'alDia'] += x.total; });
+    vigentes('cobros').forEach(c => {                   // primero se cancela lo vencido
+      const e = de(c.empresa), v = Math.min(e.vencido, c.importe);
+      e.vencido -= v; e.alDia -= c.importe - v; usado += c.importe - v;
+    });
+    cheques().forEach(q => {                            // un cheque rechazado vuelve a deberse, ya vencido
+      const cambio = (q.estado === 'rechazado') - (q.inicial === 'rechazado');
+      if (cambio) de(q.empresa).vencido = Math.max(0, de(q.empresa).vencido + cambio * q.importe);
+    });
+    return { d, usado, nuevas };
+  }
+  const deudaActual = () => cuentas().d;
+  const deudaDe = emp => { const e = deudaActual()[emp] || { alDia: 0, vencido: 0 }; return { ...e, total: Math.round(e.alDia + e.vencido) }; };
+  // Ingresos previstos: lo que ya estaba, más lo que se liquida y los cheques a cobrar, menos lo que ya se cobró
+  const SEMANAS = ['2026-06-30', '2026-07-07', '2026-07-14', '2026-07-24'], EGRESOS = [8.9e6, 7.4e6, 6.8e6, 7.2e6];
+  function pintarFlujo() {
+    const s = [16.3e6, 13.8e6, 9.6e6, 11.2e6], { usado, nuevas } = cuentas(), en = iso => SEMANAS.findIndex(x => iso <= x);
+    nuevas.filter(x => x.vence >= HOY_ISO && en(x.vence) >= 0).forEach(x => { s[en(x.vence)] += x.total; });
+    let queda = usado;
+    s.forEach((v, i) => { const x = Math.min(v, queda); s[i] -= x; queda -= x; });
+    cheques().filter(q => q.numero && q.estado === 'cartera' && !CHEQUES.some(x => x.id === q.id)).forEach(q => { const i = q.vence < HOY_ISO ? 0 : en(q.vence); if (i >= 0) s[i] += q.importe; });
+    const max = Math.max(...s, ...EGRESOS);
+    $$('[data-flujo]').forEach(el => {
+      const k = el.dataset.flujo, v = k === 'total' ? s.reduce((a, x) => a + x, 0) : s[k];
+      if (!el.children.length) { el.textContent = millones(v); return; }
+      const eg = EGRESOS[k], saldo = v - eg, [b1, b2] = $$('.h-2\\.5', el);
+      b1.style.width = v / max * 100 + '%'; b2.style.width = eg / max * 100 + '%';
+      $('[data-ingreso]', el).textContent = '+' + millones(v);
+      const x = $('[data-saldo]', el);
+      x.textContent = `Saldo: ${saldo < 0 ? '-' : '+'}${millones(Math.abs(saldo))}`; x.classList.toggle('text-status-red', saldo < 0); x.classList.toggle('text-status-green', saldo >= 0);
+    });
+    $$('[data-cobrado-hoy]').forEach(el => { el.textContent = millones(vigentes('cobros').filter(c => c.fecha === HOY).reduce((a, c) => a + c.importe, 2.1e6)); });
+  }
+  if (pagina === 'cobranzas') {                         // plazos de Ajustes y empresas nuevas, que arrancan sin deuda
+    const cuerpo = $('[data-deuda]').parentElement;
+    CAT.empresas.forEach(e => {
+      let tr = $$('[data-deuda]').find(x => x.dataset.deuda === e.id);
+      if (!tr) {
+        if (e.baja && !deudaDe(e.id).total) return;
+        tr = $('[data-deuda="Ingenio Norte"]').cloneNode(true);
+        tr.dataset.deuda = e.id; tr.cells[0].textContent = e.nombre; tr.cells[2].textContent = '—';
+        cuerpo.append(tr);
+      }
+      tr.cells[1].textContent = `${e.plazo} días`;
+    });
+  }
+  function pintarDeuda() {
+    const d = deudaActual(), suma = k => Object.values(d).reduce((a, e) => a + e[k], 0);
+    const kpi = { aldia: suma('alDia'), vencido: suma('vencido') };
+    kpi.porcobrar = kpi.aldia + kpi.vencido;
+    $$('[data-kpi]').forEach(el => { el.textContent = millones(kpi[el.dataset.kpi]); });
+    $$('[data-barra]').forEach(el => { el.style.width = (kpi.porcobrar ? kpi[el.dataset.barra] / kpi.porcobrar * 100 : 0) + '%'; });
+    $$('[data-deuda]').forEach(tr => {
+      const e = d[tr.dataset.deuda] || { alDia: 0, vencido: 0 }, td = tr.cells;
+      td[3].textContent = millones(e.alDia); td[4].textContent = millones(e.vencido); td[5].textContent = millones(e.alDia + e.vencido);
+      td[6].innerHTML = e.vencido ? `<button type="button" data-accion="whatsapp" data-empresa="${esc(tr.dataset.deuda)}" class="px-2.5 py-1 rounded border border-dark-outline bg-dark-surface-card text-label-sm text-primary hover:border-primary">Copiar WhatsApp</button>` : `<span class="text-label-sm text-dark-on-surface-muted">${e.alDia ? 'Al día' : 'Sin deuda'}</span>`;
+      td[4].classList.toggle('text-status-red', !!e.vencido); td[4].classList.toggle('font-bold', !!e.vencido); td[4].classList.toggle('text-dark-on-surface-muted', !e.vencido);
+      const at = $('[data-atraso]', tr); if (at) at.hidden = !e.vencido;
+      if (!e.vencido) tr.className = ''; else if (!tr.className) tr.className = 'bg-status-red-bg/40';
+    });
+    $$('[data-atrasadas]').forEach(el => { el.textContent = Object.values(d).filter(e => e.vencido > 0).length; });
+    $$('[data-pendiente]').forEach(el => {
+      const v = d[el.dataset.pendiente].vencido;
+      el.hidden = !v; $('[data-monto]', el).textContent = millones(v);
+    });
+  }
+  pintarDeuda(); pintarFlujo();
 
   function pintarVencimientos() {                       // VTV, RTO y licencias por vencer, un renglón por cada una
     const base = $('[data-venc]');
@@ -234,21 +333,70 @@
       const f = base.cloneNode(true), verbo = v.dias < 0 ? 'Venció' : 'Vence', cuando = v.dias > 0 ? 'en ' + v.texto : v.texto;
       const txt = { doc: v.doc, titulo: `${verbo} ${v.doc}`, frase: `${verbo} ${v.art} de ${v.quien} ${cuando} (${v.dia})`, quien: `${v.quien} (${v.dia})`, dias: v.texto };
       $$('[data-v]', f).forEach(el => { el.textContent = txt[el.dataset.v]; });
+      Object.assign(f.dataset, { clave: `venc|${v.doc}|${v.quien}|${v.dia}`, titulo: txt.frase, tope: sumarDias(HOY_ISO, Math.max(v.dias, 0)) });
       base.before(f);
     });
     base.remove();
   }
+  // ---------- "Para resolver hoy": resolver o posponer ----------
+  // La clave incluye el dato (kilos, importe, fecha): si la situación cambia, el tema vuelve a aparecer.
+  const SOLO = { venc: 'Se cierra solo cuando cargás la fecha nueva en Ajustes.', atraso: 'Se cierra solo cuando registrás el cobro.', cisterna: 'Se cierra solo cuando cargás la entrega de gasoil.', liquidar: 'Se cierra solo cuando emitís las liquidaciones.' };
+  const PLAZOS = [['2026-06-25', 'Hasta mañana (25/06)'], ['2026-06-29', 'Hasta el lunes (29/06)'], ['2026-07-01', 'Una semana (01/07)']];
+  function pintarTemas(lista) {
+    const temas = leer('temas', {}), apartados = [];
+    let n = 0;
+    [...lista.children].filter(el => !el.hidden).forEach(el => {
+      const { clave, titulo } = el.dataset, x = temas[clave], caja = document.createElement('div');
+      caja.className = 'tema'; el.replaceWith(caja); caja.append(el);
+      if (x && (x.resuelto || x.hasta > HOY_ISO)) { caja.hidden = true; apartados.push({ clave, titulo, ...x }); return; }
+      n++;
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'tema-boton'; b.title = 'Resolver o posponer'; b.setAttribute('aria-label', `Resolver o posponer: ${titulo}`);
+      b.innerHTML = '<span class="material-symbols-outlined" aria-hidden="true">task_alt</span>'; b.onclick = () => apartar(el.dataset);
+      caja.append(b);
+    });
+    $('[data-pendientes]').textContent = n;
+    if (!n) lista.insertAdjacentHTML('beforeend', '<p class="tema-vacio">No queda nada para resolver hoy.</p>');
+    if (!apartados.length) return;
+    const v = document.createElement('button');
+    v.type = 'button'; v.className = 'tema-apartados'; v.textContent = `Ver ${apartados.length} ${apartados.length === 1 ? 'tema apartado' : 'temas apartados'}`;
+    v.onclick = () => {
+      const d = ventana('Temas apartados', `<div class="tema-lista">${apartados.map(x => `<div><span><b>${esc(x.titulo)}</b><small>${x.resuelto ? `Resuelto el ${esc(x.fecha)}` : `Pospuesto hasta el ${fechaCorta(x.hasta)}`}${x.nota ? `. ${esc(x.nota)}` : ''}</small></span><button type="button" data-volver="${esc(x.clave)}">Volver a mostrar</button></div>`).join('')}</div>`);
+      $$('[data-volver]', d).forEach(b => { b.onclick = () => { const { [b.dataset.volver]: _, ...resto } = leer('temas', {}); if (guardar('temas', resto)) location.reload(); }; });
+    };
+    lista.after(v);
+  }
+  function apartar({ clave, titulo, tope }) {
+    const solo = SOLO[clave.split('|')[0]], ops = PLAZOS.filter(([iso], i) => !i || !tope || iso <= tope);
+    ventana(titulo, (solo ? `<p>${solo} Mientras tanto lo podés posponer.</p>` : '') + lista('que', 'Qué hacemos', [...(solo ? [] : [['resuelto', 'Ya está resuelto']]), ...ops.map(([iso, x]) => [iso, 'Posponer: ' + x.toLowerCase()])]) + campo('nota', 'Nota (opcional)', 'maxlength="120" autocomplete="off"'), f => {
+      const x = { fecha: HOY, nota: f.nota.trim(), ...(f.que === 'resuelto' ? { resuelto: true } : { hasta: f.que }) };
+      if (!guardar('temas', { ...leer('temas', {}), [clave]: x })) return 'No se pudo guardar.';
+      avisarLuego(x.resuelto ? 'Tema resuelto' : `Tema pospuesto hasta el ${fechaCorta(x.hasta)}`); location.reload();
+    }, 'Guardar');
+  }
   function pintarPanel() {
     pintarVencimientos();
     $$('[data-camiones]').forEach(el => { const n = activos('camiones').length; el.textContent = `${n} ${n === 1 ? 'camión' : 'camiones'}`; });
-    const pend = pendientesDeLiquidar(), monto = pend.reduce((a, v) => a + v.importe, 0);
+    const falta = porLiquidar().filter(x => x.pend.length), pend = falta.flatMap(x => x.pend), monto = sumar(falta, x => x.total);
     $$('[data-liq="viajes"]').forEach(el => { el.textContent = `${pend.length} viaje${pend.length === 1 ? '' : 's'}`; });
+    $$('[data-liq="clientes"]').forEach(el => { el.textContent = `${falta.length} cliente${falta.length === 1 ? '' : 's'}`; });
     $$('[data-liq="monto"]').forEach(el => { el.textContent = pesos(monto); });
     $$('[data-liq-link]').forEach(a => {
-      if (pend.length) a.href = `../liquidaci_n/code.html?cliente=${encodeURIComponent(pend[0].cliente)}&periodo=${pend[0].periodo}`;
+      if (pend.length) a.href = `../liquidaci_n/code.html?cliente=${encodeURIComponent(falta[0].cli)}&periodo=${falta[0].per}`;
     });
     const lista = $('[data-pendientes]').closest('section').querySelector('.divide-y');
+    const marcar = (el, clave, titulo, tope) => Object.assign(el.dataset, { clave, titulo, ...(tope && { tope }) });
     lista.lastElementChild.hidden = !pend.length;
+    marcar(lista.lastElementChild, `liquidar|${pend.length}|${monto}`, `${plural(pend.length)} sin liquidar`);
+    const moldeCheque = $('[data-cheque]', lista);
+    cheques().filter(q => q.estado === 'rechazado').forEach(q => {
+      const f = moldeCheque.cloneNode(true), txt = { frase: `Cheque rechazado · ${nom(q.empresa)} (${pesos(q.importe)})`, cliente: nom(q.empresa), importe: pesos(q.importe) };
+      $$('[data-q]', f).forEach(el => { el.textContent = txt[el.dataset.q]; });
+      marcar(f, `cheque|${q.id}`, `Cheque rechazado de ${nom(q.empresa)}`); moldeCheque.before(f);
+    });
+    moldeCheque.remove();
+    $$('[data-pendiente]', lista).forEach(el => { const e = el.dataset.pendiente; marcar(el, `atraso|${e}|${Math.round(deudaDe(e).vencido)}`, `Atraso de ${nom(e)}`); });
+    marcar($('[data-cist-fila]', lista), `cisterna|${entregas().length}`, `Cisterna con ${nf(GRAL.stock)} L`, sumarDias(HOY_ISO, Math.floor(GRAL.stock / 440)));
     const conFaltante = viajes().map(v => ({ ...v, d: descargaDe(v.n) })).filter(v => v.d && v.d.kg < -TOLERANCIA);
     const base = [...lista.children].find(x => x.textContent.includes('1482'));
     const molde = base.cloneNode(true);
@@ -261,15 +409,16 @@
       });
       cambiar(fila);
       (fila.matches('a') ? fila : $('a', fila)).href = v.n === 1484 ? '../detalle_de_viaje_1484/code.html' : `../viajes/code.html?viaje=${v.n}`;
+      marcar(fila, `faltante|${v.n}|${v.d.kg}`, `Faltan ${nf(-v.d.kg)} kg en el viaje ${v.n}`);
       if (fila !== base) lista.prepend(fila);
     });
-    $('[data-pendientes]').textContent = [...lista.children].filter(x => !x.hidden).length;
+    pintarTemas(lista);
     if (!$('[data-fugas]')) return;
     const pon = (k, v) => { $(k).textContent = v; }, merma = 57600 + conFaltante.reduce((a, v) => a - v.d.kg * VALOR_KG, 0);
     // Dos faltantes ya cerrados del mes ($57.600) más los que siguen abiertos
     pon('[data-fugas="faltantes"]', `${2 + conFaltante.length} viajes con merma anormal${conFaltante.length ? ' · incluye ' + conFaltante.slice(-2).reverse().map(v => `#${v.n} (${kilos(v.d.kg)})`).join(' y ') : ''}`);
     pon('[data-fugas="faltantes-monto"]', pesos(merma));
-    pon('[data-fugas="total"]', pesos(680000 + merma + monto));
+    pon('[data-fugas="total"]', pesos(680000 + merma));
     const donde = { 'C-02': 'viaje', 'C-05': 'viaje', 'C-08': 'viaje', 'C-04': 'descarga', 'C-07': 'descarga' };
     const enTaller = 'C-03';                             // el taller no depende de los viajes
     viajes().forEach((v, i, todos) => { if (v.camion !== enTaller) donde[v.camion] = todos.some(x => x.camion === v.camion && !descargaDe(x.n)) ? 'viaje' : 'descarga'; });
@@ -306,7 +455,7 @@
 
   // Si el chofer carga algo en otra pestaña del mismo navegador, la oficina se actualiza sola.
   if (!esChofer) addEventListener('storage', e => {
-    if (!['viajes', 'gasoil', 'descargas', 'cobros', 'emitidas', 'ajustes'].some(k => e.key === PRE + k) || $('dialog[open]')) return;
+    if (!['viajes', 'gasoil', 'descargas', 'cobros', 'cheques', 'entregas', 'temas', 'emitidas', 'ajustes'].some(k => e.key === PRE + k) || $('dialog[open]')) return;
     if (pagina === 'ajustes' && e.key !== PRE + 'ajustes') return;   // no perder lo que se está escribiendo
     let ult = null;
     try { ult = JSON.parse(e.newValue)?.pop(); } catch { /* sin detalle */ }
@@ -334,16 +483,49 @@
         `Pedido copiado. Pegalo en WhatsApp o en un mail a ${p ? p.nombre : 'tu proveedor'}.`);
     },
     'registrar-cobro'() {
-      ventana('Registrar cobro',
-        lista('empresa', 'Empresa', Object.keys(DEUDA).map(e => [e, nom(e)])) + campo('importe', 'Importe ($)', 'inputmode="decimal" placeholder="1.500.000" autofocus') +
-        lista('medio', 'Medio de pago', ['Transferencia', 'eCheq', 'Cheque físico', 'Efectivo']),
+      const con = Object.entries(deudaActual()).filter(([, e]) => e.alDia + e.vencido >= 1).sort((a, b) => b[1].vencido - a[1].vencido);
+      if (!con.length) return avisar('Nadie te debe nada');
+      const d = ventana('Registrar cobro',
+        lista('empresa', 'Empresa', con.map(([e]) => [e, nom(e)])) + '<p class="demo-nota" id="cobro-debe"></p>' + campo('importe', 'Importe ($)', 'inputmode="decimal" placeholder="1.500.000" autocomplete="off"') +
+        lista('medio', 'Medio de pago', ['Transferencia', 'eCheq', 'Cheque físico', 'Efectivo']) +
+        `<div class="demo-dos" id="cobro-cheque" hidden>${campo('banco', 'Banco', 'autocomplete="off"')}${campo('numero', 'Número', 'inputmode="numeric" autocomplete="off"')}${campo('vence', 'Fecha de cobro', 'type="date" min="2026-05-25" max="2027-06-24"')}</div>`,
         f => {
-          const importe = numero(f.importe), e = deudaActual()[f.empresa], total = Math.round(e.alDia + e.vencido);
+          const importe = numero(f.importe), total = deudaDe(f.empresa).total, esCheque = /cheq/i.test(f.medio);
           if (!(importe > 0)) return 'Escribí un importe válido, por ejemplo 1.500.000.';
           if (importe > total) return `El importe supera lo que debe ${nom(f.empresa)} (${pesos(total)}).`;
-          if (agregar('cobros', { empresa: f.empresa, importe, medio: f.medio, fecha: HOY })) { pintarDeuda(); avisar(`Cobro de ${pesos(importe)} registrado a ${nom(f.empresa)}`); }
+          const dato = { id: 'c' + Date.now(), empresa: f.empresa, importe, medio: f.medio, fecha: HOY };
+          if (esCheque) {
+            Object.assign(dato, { banco: f.banco.trim(), numero: f.numero.replace(/\D/g, ''), vence: f.vence });
+            if (!dato.banco) return 'Falta el banco del cheque.';
+            if (!dato.numero) return 'Falta el número del cheque.';
+            if (!(f.vence >= '2026-05-25' && f.vence <= '2027-06-24')) return 'Falta la fecha de cobro del cheque, o no es válida.';
+            if (cheques().some(q => q.numero === dato.numero && sinTildes(q.banco) === sinTildes(dato.banco))) return `El cheque ${dato.banco} ${dato.numero} ya está cargado.`;
+          }
+          if (!agregar('cobros', dato)) return 'No se pudo guardar.';
+          refrescarCobranzas(); avisar(esCheque ? `Cobro registrado. El cheque de ${nom(f.empresa)} ya está en cartera.` : `Cobro de ${pesos(importe)} registrado a ${nom(f.empresa)}`);
         }, 'Registrar cobro');
+      const e = $('form', d).elements;
+      const debe = () => {
+        const x = deudaDe(e.empresa.value), monto = Math.round(x.vencido) || x.total;
+        $('#cobro-debe', d).innerHTML = `Debe ${pesos(x.total)}${x.vencido ? `, ${pesos(x.vencido)} vencido` : ''}. <button type="button">Usar ${pesos(monto)}</button>`;
+        $('#cobro-debe button', d).onclick = () => { e.importe.value = nf(monto); };
+      };
+      e.empresa.onchange = debe; debe();
+      e.medio.onchange = () => { $('#cobro-cheque', d).hidden = !/cheq/i.test(e.medio.value); };
+      e.importe.focus();
     },
+    'recibir-gasoil'() {
+      const lugar = GRAL.capacidad - GRAL.stock;
+      ventana('Cargar entrega de gasoil', nota(`Hay ${nf(GRAL.stock)} L en la cisterna y entran ${nf(lugar)} L más.`) + campo('litros', 'Litros recibidos', `inputmode="decimal" autocomplete="off" placeholder="${nf(GRAL.pedido)}"`) +
+        lista('proveedor', 'Proveedor', CAT.proveedores.filter(p => p.rubro === 'Gasoil' && !p.baja).map(p => [p.id, p.nombre]), GRAL.proveedor), f => {
+        const litros = numero(f.litros);
+        if (!(litros > 0)) return `Escribí los litros, por ejemplo ${nf(GRAL.pedido)}.`;
+        if (litros > lugar) return `No entran ${nf(litros)} L: hay lugar para ${nf(lugar)} L. Si el stock no es el real, corregilo en Ajustes.`;
+        if (!agregar('entregas', { id: 'e' + Date.now(), litros, proveedor: f.proveedor, fecha: HOY })) return 'No se pudo guardar.';
+        avisarLuego(`Entrega de ${nf(litros)} L cargada`); location.reload();
+      }, 'Cargar entrega');
+    },
+    'anular-liquidacion': () => anularLiquidacion(),
     'cargar-viaje': () => cargarViaje(),
     'limpiar-filtros': () => limpiarFiltros(),
     'exportar-cierre': () => exportarCierre(),
@@ -411,7 +593,7 @@
     const de = (k, alta, corregido, baja) => leer(k, []).filter(x => !x.enCola && idDe[k](x) === n).map(x => `${x.anulado ? baja : x.corrige ? corregido : x.recupera ? 'Recuperado' : alta} por ${x.por === 'chofer' ? 'el chofer' : 'la oficina'}`);
     return [...de('viajes', 'Viaje cargado', 'Datos corregidos', 'Viaje anulado'), ...de('descargas', 'Descarga cargada', 'Descarga corregida', 'Descarga borrada')].filter((x, i, l) => x !== l[i - 1]);
   }
-  const numeroLiquidacion = n => Object.values(leer('emitidas', {})).find(e => e.viajes.includes(n))?.numero;
+  const numeroLiquidacion = n => Object.values(leer('emitidas', {})).find(e => !e.anulada && e.viajes.includes(n))?.numero;
   const limpio = ({ id, anulado, corrige, recupera, enCola: _, ...v }) => v;
   const nota = x => `<p class="demo-nota">${esc(x)}</p>`;
   function verViaje(n) {
@@ -530,73 +712,58 @@
     if (params.has('nuevo')) cargarViaje();
   }
 
-  // ---------- cheques ----------
+  // ---------- cheques y cobros ----------
+  let filtroCheques = 'todos';
+  function pintarCheques() {
+    const ROT = { todos: 'en cartera', cartera: 'en cartera', depositado: 'depositado', rechazado: 'rechazado' }, orden = Object.keys(ROT), est = filtroCheques;
+    const todos = cheques().sort((a, b) => orden.indexOf(a.estado) - orden.indexOf(b.estado) || a.vence.localeCompare(b.vence)), ver = todos.filter(q => est === 'todos' || q.estado === est);
+    const chip = q => { const x = Math.round((fecha(q.vence) - fecha(HOY_ISO)) / 864e5); return q.estado === 'depositado' ? ['green', 'Depositado'] : q.estado === 'rechazado' ? ['red', 'Rechazado'] : x <= 3 ? ['amber', 'Por depositar'] : ['', 'En cartera']; };
+    const c = 'px-4 py-3', boton = (q, a, txt) => `<button type="button" data-cheque="${esc(q.id)}" data-a="${a}" aria-label="${txt}: ${esc(q.banco)} ${esc(q.numero)}">${txt}</button>`;
+    $('#tabla-cheques').innerHTML = ver.map(q => {
+      const [col, txt] = chip(q);
+      return `<tr class="${q.estado === 'rechazado' ? 'bg-status-red-bg/40' : ''}"><td class="px-5 py-3 font-mono font-semibold">${fechaCorta(q.vence)}</td><td class="${c}">${esc(q.tipo)}</td><td class="${c} font-mono">${esc(q.banco)} · ${esc(q.numero)}</td><td class="${c}">${esc(nom(q.empresa))}</td>
+        <td class="${c} text-right font-mono font-semibold tabular-nums ${q.estado === 'rechazado' ? 'text-status-red' : ''}">${pesos(q.importe)}</td><td class="${c}"><span class="px-2 py-0.5 rounded-sm text-label-sm whitespace-nowrap ${col ? `bg-status-${col}-bg text-status-${col}` : 'bg-dark-surface-subtle text-dark-on-surface'}">${txt}</span></td>
+        <td class="px-5 py-3"><div class="cheque-botones">${q.estado === 'cartera' ? boton(q, 'depositado', 'Depositar') + boton(q, 'rechazado', 'Rechazado') : (q.estado === 'depositado' ? boton(q, 'rechazado', 'Rechazado') : '') + boton(q, 'cartera', 'Volver a cartera')}</div></td></tr>`;
+    }).join('') || `<tr><td class="px-5 py-6 text-center text-dark-on-surface-muted" colspan="7">No hay cheques ${est === 'cartera' ? 'en cartera' : est + 's'}</td></tr>`;
+    $('#cheques-total').textContent = pesos(todos.filter(q => q.estado === (est === 'todos' ? 'cartera' : est)).reduce((a, q) => a + q.importe, 0)); $('#cheques-rotulo').textContent = ROT[est];
+    $$('[data-cheques]').forEach(b => {
+      const a = b.dataset.cheques === est;
+      b.setAttribute('aria-pressed', a);
+      b.className = 'px-2.5 py-1 rounded border ' + (a ? 'border-primary-container bg-primary-container text-on-primary-container' : 'border-dark-outline text-dark-on-surface hover:bg-dark-surface-subtle');
+    });
+  }
+  function pintarCobros() {
+    const l = vigentes('cobros').reverse(), estado = Object.fromEntries(cheques().map(q => [q.id, q.estado]));
+    $('#cobros').hidden = !l.length;
+    $('#cobros-lista').innerHTML = l.map(c => `<div><span><b>${esc(nom(c.empresa))}</b><small>${esc(c.fecha)}, ${esc(c.medio)}${c.numero ? ` ${esc(c.banco)} ${esc(c.numero)}${estado[c.id] === 'rechazado' ? ' (rechazado)' : ''}` : ''}</small></span><b class="font-mono tabular-nums">${pesos(c.importe)}</b><button type="button" data-cobro="${esc(c.id)}">Anular</button></div>`).join('');
+  }
+  function refrescarCobranzas() { pintarDeuda(); pintarFlujo(); pintarCheques(); pintarCobros(); }
   if (pagina === 'cobranzas') {
-    const ROT = { todos: 'en cartera', cartera: 'en cartera', depositado: 'depositado', rechazado: 'rechazado' };
-    const filtrar = est => {
-      let total = 0;
-      $$('#tabla-cheques tr').forEach(tr => {
-        tr.hidden = est !== 'todos' && tr.dataset.estado !== est;
-        if (tr.dataset.estado === (est === 'todos' ? 'cartera' : est)) total += numero(tr.cells[4].textContent.replace('$', ''));
-      });
-      $('#cheques-total').textContent = pesos(total); $('#cheques-rotulo').textContent = ROT[est];
-      $$('[data-cheques]').forEach(b => {
-        const a = b.dataset.cheques === est;
-        b.setAttribute('aria-pressed', a);
-        b.className = 'px-2.5 py-1 rounded border ' + (a ? 'border-primary-container bg-primary-container text-on-primary-container' : 'border-dark-outline text-dark-on-surface hover:bg-dark-surface-subtle');
-      });
-    };
-    $$('[data-cheques]').forEach(b => { b.onclick = () => filtrar(b.dataset.cheques); });
     const ini = params.get('cheques');
-    filtrar(ini in ROT ? ini : 'todos');
-    if (ini in ROT) $('#tabla-cheques').closest('section').scrollIntoView();
+    if (['cartera', 'depositado', 'rechazado'].includes(ini)) filtroCheques = ini;
+    $$('[data-cheques]').forEach(b => { b.onclick = () => { filtroCheques = b.dataset.cheques; pintarCheques(); }; });
+    $('#tabla-cheques').onclick = e => {
+      const b = e.target.closest('[data-cheque]');
+      if (!b) return;
+      const q = cheques().find(x => x.id === b.dataset.cheque), a = b.dataset.a, quien = `${q.banco} ${q.numero}`;
+      const pasar = () => { if (agregar('cheques', { id: q.id, estado: a, fecha: HOY })) { refrescarCobranzas(); avisar(`Cheque ${quien}: ${{ depositado: 'depositado', rechazado: 'rechazado', cartera: 'de vuelta en cartera' }[a]}`); } };
+      if (a !== 'rechazado') return pasar();
+      ventana('Marcar cheque rechazado', ficha([['Cheque', quien], ['Cliente', nom(q.empresa)], ['Importe', pesos(q.importe)]]) + nota('El importe vuelve a la deuda vencida del cliente y aparece en el panel para resolver.'), pasar, 'Marcar rechazado');
+    };
+    $('#cobros-lista').onclick = e => {
+      const b = e.target.closest('[data-cobro]'), c = b && vigentes('cobros').find(x => x.id === b.dataset.cobro);
+      if (c) ventana('Anular cobro', ficha([['Cliente', nom(c.empresa)], ['Importe', pesos(c.importe)], ['Medio', c.medio]]) + nota(`El importe vuelve a la deuda del cliente${c.numero ? ' y el cheque sale de la cartera' : ''}.`), () => {
+        if (agregar('cobros', { ...c, anulado: true })) { refrescarCobranzas(); avisar('Cobro anulado'); }
+      }, 'Anular cobro');
+    };
+    refrescarCobranzas();
+    if (ini) $('#tabla-cheques').closest('section').scrollIntoView();
   }
 
   // ---------- liquidación ----------
-  // Lotes de caña: viajes que promedian exactamente 28 t (suman 1.176 t y 784 t, igual que en Zafra).
-  function lote(cant, dias, n0, n1, fijos = []) {
-    const libres = cant - fijos.length, out = fijos.slice();
-    for (let i = 0; i < libres; i++) {
-      const p = libres === 1 ? 0 : i / (libres - 1);
-      let n = Math.round(n1 - p * (n1 - n0));
-      while (out.some(v => v.n === n)) n--;
-      const par = i - (i % 2), delta = ((par * 7) % 9) / 10;       // cada par se compensa: +d y -d
-      out.push({ n, dia: Math.round(dias[1] - p * (dias[1] - dias[0])), t: 28 + (i % 2 ? -delta : delta) });
-    }
-    return out.sort((a, b) => b.n - a.n);
-  }
-  // Viajes ya cargados, con la tarifa que tenían al cargarse.
-  const LOTES = {
-    'Ingenio Norte': { carga: 'Caña', tarifa: 9000, concepto: 'Flete de caña a ingenio', viajes: {
-      1: lote(42, [1, 15], 1303, 1413, [{ n: 1414, dia: 15, t: 28 }, { n: 1407, dia: 14, t: 28.4 }, { n: 1392, dia: 12, t: 27.6 }, { n: 1376, dia: 10, t: 28 }]),
-      2: lote(28, [16, 23], 1418, 1478) } },
-    'Acopio El Ceibal': { carga: 'Soja', tarifa: 32000, concepto: 'Flete de soja a acopio', viajes: { 1: [], 2: [] } },
-    'Áridos del Valle': { carga: 'Ripio', tarifa: 8250, concepto: 'Flete de áridos', viajes: { 1: [], 2: [] } },
-    'Cereales Don Luis': { carga: 'Soja', tarifa: 32000, concepto: 'Flete de soja a acopio', viajes: { 1: [], 2: [] } },
-  };
-  // Un viaje se puede liquidar cuando está descargado y tiene tarifa.
-  const descargados = id => viajes().filter(v => v.empresa === id && descargaDe(v.n));
-  const CLIENTES = Object.fromEntries(CAT.empresas.filter(e => LOTES[e.id] || !e.baja || descargados(e.id).length).map(e => {
-    const l = LOTES[e.id] || { carga: e.carga, tarifa: e.tarifa, viajes: { 1: [], 2: [] } };
-    const sueltos = descargados(e.id).filter(v => v.tarifa).reverse().map(v => ({ n: v.n, dia: parseInt(v.fecha, 10), t: descargaDe(v.n).destino, tarifa: v.tarifa, carga: v.carga, per: periodoDe(v) }));
-    const de = per => [...sueltos.filter(v => v.per === per), ...l.viajes[per]];
-    return [e.id, { ...l, razon: e.razon, plazo: e.plazo, viajes: { 1: de('1'), 2: de('2') } }];
-  }));
-  const vencePago = (per, plazo) => { const d = new Date(2026, 5, per === '1' ? 15 : 24); d.setDate(d.getDate() + plazo); return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`; };
-  const YA_EMITIDAS = { 'Ingenio Norte|1': { numero: '0014-00089', fecha: '16/06', viajes: LOTES['Ingenio Norte'].viajes[1].map(v => v.n) } };
-  const emitidas = () => ({ ...YA_EMITIDAS, ...leer('emitidas', {}) });
   const liqProximo = () => '0014-' + String(90 + Object.keys(leer('emitidas', {})).length).padStart(5, '0');
   // Un período puede tener más de una liquidación: lo que se descarga después de emitir entra en la siguiente.
   let viendo = null;                                    // liquidación emitida que se está mirando
-  function deCliente(cli, per) {                        // lo emitido y lo pendiente de un cliente en un período
-    const k = cli + '|' + per, todas = emitidas(), del = CLIENTES[cli].viajes[per];
-    const hechas = Object.keys(todas).filter(x => x === k || x.startsWith(k + '|')), ya = new Set(Object.values(todas).flatMap(e => e.viajes));
-    const suyos = viajes().filter(v => v.empresa === cli && periodoDe(v) === per);
-    return { k, todas, del, hechas, pend: del.filter(v => !ya.has(v.n)), sinTarifa: suyos.filter(v => !v.tarifa && descargaDe(v.n)), enCamino: suyos.filter(v => !descargaDe(v.n)) };
-  }
-  const plural = n => `${n} viaje${n === 1 ? '' : 's'}`;
-  const tarifaEn = c => v => v.tarifa || c.tarifa, importeEn = c => v => Math.round(v.t * tarifaEn(c)(v));
-  const sumar = (l, f) => l.reduce((a, v) => a + f(v), 0), sumarT = l => Math.round(sumar(l, v => v.t) * 1000) / 1000;
   function liqEstado() {
     const cli = $('#liq-cliente').value, per = $('#liq-periodo').value, c = CLIENTES[cli], x = deCliente(cli, per);
     const ver = viendo || (!x.pend.length && x.hechas.at(-1)) || null, emi = ver && x.todas[ver];
@@ -605,9 +772,6 @@
     const marcados = new Set($$('#liq-tbody input:checked').map(i => +i.value)), sel = filas.filter(v => marcados.has(v.n));
     return { ...x, cli, per, c, ver, emi, filas, sel, t: sumarT(sel), tar: tarifaEn(c), imp: importeEn(c), total: sumar(sel, importeEn(c)) };
   }
-  // Todo lo que falta liquidar, de mayor a menor importe
-  const porLiquidar = () => Object.keys(CLIENTES).flatMap(cli => ['1', '2'].map(per => { const x = deCliente(cli, per); return { cli, per, ...x, total: sumar(x.pend, importeEn(CLIENTES[cli])) }; }))
-    .filter(x => x.pend.length || x.sinTarifa.length).sort((a, b) => b.total - a.total);
   function pintarPorLiquidar() {
     const l = porLiquidar(), cli = $('#liq-cliente').value, per = $('#liq-periodo').value;
     $('#liq-faltan-total').textContent = l.length ? pesos(sumar(l, x => x.total)) : '';
@@ -627,7 +791,7 @@
     history.replaceState(null, '', '?' + new URLSearchParams({ cliente: $('#liq-cliente').value, periodo: $('#liq-periodo').value }));
   }
   function pintarTotales() {
-    const { cli, per, c, hechas, todas, pend, ver, emi, filas, sel, t, tar, imp, total, sinTarifa, enCamino } = liqEstado(), todos = filas.length;
+    const { cli, per, c, k, hechas, todas, pend, ver, emi, filas, sel, t, tar, imp, total, sinTarifa, enCamino } = liqEstado(), todos = filas.length;
     const tarifas = [...new Set((sel.length ? sel : filas).map(tar))], precio = x => '$' + nf(x, Number.isInteger(x) ? 0 : 2);
     const perTxt = $('#liq-periodo').selectedOptions[0].textContent;
     const pon = (id, v) => { $('#liq-' + id).textContent = v; };
@@ -642,6 +806,7 @@
       sinTarifa.length && `<a href="../viajes/code.html?${sinTarifa.length === 1 ? 'editar=' + sinTarifa[0].n : 'buscar=a+tarifar'}" class="font-semibold text-status-amber hover:underline">${plural(sinTarifa.length)} sin tarifa: ${sinTarifa.length === 1 ? 'cargala' : 'cargalas'} desde Viajes</a>`,
       emi && pend.length && enlace('', `Liquidar ${pend.length === 1 ? 'el viaje que falta' : `los ${pend.length} que faltan`}`),
       ...hechas.filter(x => x !== ver).map(x => enlace(x, `Ver ${todas[x].numero}, ya emitida`)),
+      ...Object.entries(leer('emitidas', {})).filter(([x, e]) => e.anulada && (x === k || x.startsWith(k + '|'))).map(([, e]) => `${e.numero}, anulada el ${e.fechaAnulada}: ${esc(e.motivo)}`),
     ].filter(Boolean).map(x => `<div>${x}</div>`).join('');
     pon('archivo', `LIQ-2026-06${per === '1' ? '15' : '24'}.pdf`);
     pon('quincena', `Liquidación de fletes · Quincena ${per}`);
@@ -649,7 +814,7 @@
     pon('fecha', 'Fecha: ' + (emi ? emi.fecha : HOY));
     pon('doc-cliente', emi?.razon ?? c.razon); pon('doc-periodo', perTxt);
     const renglones = new Map();                        // un renglón por cada carga y tarifa
-    sel.forEach(v => { const carga = v.carga || c.carga, k = carga + '|' + tar(v); renglones.set(k, [...(renglones.get(k) || []), { ...v, carga }]); });
+    sel.forEach(v => { const carga = v.carga || c.carga, x = carga + '|' + tar(v); renglones.set(x, [...(renglones.get(x) || []), { ...v, carga }]); });
     $('#liq-renglones').innerHTML = [...renglones.values()].map(l => {
       const tt = sumarT(l), concepto = c.concepto && l[0].carga === c.carga ? c.concepto : 'Flete de ' + nom(l[0].carga).toLowerCase();
       return `<tr><td class="py-3">${esc(concepto)} (${plural(l.length)})</td><td class="py-3 text-right font-mono tabular-nums">${nf(tt, Number.isInteger(tt) ? 0 : 2)} t</td><td class="py-3 text-right font-mono tabular-nums">${precio(tar(l[0]))}</td><td class="py-3 text-right font-mono font-semibold tabular-nums">${pesos(sumar(l, imp))}</td></tr>`;
@@ -659,18 +824,32 @@
     pon('vencimiento', `Vencimiento pactado: ${plazo} días (${vencePago(per, plazo)})`);
     const tod = $('#liq-todos');
     tod.checked = todos > 0 && sel.length === todos; tod.indeterminate = sel.length > 0 && sel.length < todos; tod.disabled = !!emi || !todos;
+    $('#btn-anular').hidden = !emi || !leer('emitidas', {})[ver];
     const b = $('#btn-emitir');
     b.disabled = !sel.length; $('[data-accion="exportar-cierre"]').disabled = !sel.length;
     b.firstElementChild.textContent = emi ? 'print' : 'check'; b.lastElementChild.textContent = emi ? 'Imprimir o guardar PDF' : 'Emitir liquidación';
   }
   function emitir() {
-    const { cli, c, k, hechas, sel, total, emi } = liqEstado();
+    const { cli, c, k, sel, total, emi } = liqEstado();
     if (emi) return window.print();
-    const clave = hechas.length ? `${k}|${hechas.length + 1}` : k;
-    ventana('Emitir liquidación', ficha([['Cliente', nom(cli)], ['Viajes', sel.length], ['Total', pesos(total)], ['Número', liqProximo()]]), () => {
+    const clave = `${k}|${liqProximo()}`;
+    ventana('Emitir liquidación', ficha([['Cliente', nom(cli)], ['Viajes', sel.length], ['Total', pesos(total)], ['Número', liqProximo()]]) + nota('El total se suma a lo que debe el cliente en Cobranzas.'), () => {
       const num = liqProximo();
       if (guardar('emitidas', { ...leer('emitidas', {}), [clave]: { numero: num, fecha: HOY, razon: c.razon, plazo: c.plazo, viajes: sel.map(v => v.n), detalle: sel } })) { viendo = clave; pintarLote(); avisar(`Liquidación ${num} emitida. Ya podés imprimirla.`); }
     }, 'Emitir');
+  }
+  function anularLiquidacion() {
+    const { cli, ver, emi, total } = liqEstado();
+    if (!emi || !leer('emitidas', {})[ver]) return;
+    ventana(`Anular liquidación ${emi.numero}`, ficha([['Cliente', nom(cli)], ['Viajes', emi.viajes.length], ['Total', pesos(total)]]) + campo('motivo', 'Motivo', 'maxlength="120" autocomplete="off"') + nota('Los viajes quedan de nuevo sin liquidar y se pueden corregir. El importe se descuenta de la deuda. El número no se vuelve a usar.'), f => {
+      if (!f.motivo.trim()) return 'Escribí el motivo, así queda registrado.';
+      const e = leer('emitidas', {}), debe = deudaDe(cli).total;
+      if (!e[ver] || e[ver].anulada) return 'Esta liquidación ya estaba anulada.';
+      if (debe < total) return `${nom(cli)} ya pagó parte: debe ${pesos(debe)}. Primero anulá el cobro en Cobranzas.`;
+      e[ver] = { ...e[ver], anulada: true, motivo: f.motivo.trim(), fechaAnulada: HOY };
+      if (!guardar('emitidas', e)) return 'No se pudo guardar.';
+      viendo = null; pintarLote(); avisar(`Liquidación ${emi.numero} anulada. Los viajes vuelven a estar pendientes.`);
+    }, 'Anular liquidación');
   }
   function exportarCierre() {
     const { cli, per, c, sel, t, tar, imp, total } = liqEstado(), dec = n => nf(n, 2).replace(/\./g, '');
@@ -710,6 +889,16 @@
         <td class="py-2.5 text-center font-semibold ${g.lleno ? 'text-status-green' : 'text-dark-on-surface-muted'}">${g.lleno ? 'Sí' : 'No'}</td>`;
       $('#cargas-tbody').prepend(tr);
     });
+  }
+
+  if (pagina === 'combustible') {
+    const l = [...entregas().map(x => ({ ...x, quien: nom(x.proveedor), signo: '+' })), ...delTanque().map(x => ({ ...x, quien: x.camion, signo: '-' }))].sort((a, b) => parseInt(b.id.slice(1), 10) - parseInt(a.id.slice(1), 10)).slice(0, 5);
+    $('#cist-movs').hidden = !l.length;
+    $('#cist-movs div').innerHTML = l.map(x => `<div><span><b>${x.signo === '+' ? 'Entrega de' : 'Carga de'} ${esc(x.quien)}</b><small>${esc(x.fecha)}</small></span><b class="font-mono tabular-nums">${x.signo}${nf(x.litros)} L</b>${x.signo === '+' && !(GRAL.medidos || []).includes(x.id) ? `<button type="button" data-entrega="${esc(x.id)}">Anular</button>` : ''}</div>`).join('');
+    $('#cist-movs').onclick = e => {
+      const b = e.target.closest('[data-entrega]'), x = b && entregas().find(y => y.id === b.dataset.entrega);
+      if (x) ventana('Anular entrega', `<p>Se descuentan ${nf(x.litros)} L de la cisterna.</p>`, () => { if (agregar('entregas', { ...x, anulado: true })) { avisarLuego('Entrega anulada'); location.reload(); } }, 'Anular entrega');
+    };
   }
 
   // ---------- flota ----------
@@ -949,7 +1138,7 @@
     };
   });
 
-  if (pagina === 'ajustes') window.Demo = { $, $$, esc, nf, pesos, numero, avisar, avisarLuego, ventana, campo, lista, leer, catalogo, guardarCatalogo, nom, venceEn, fechaCorta };
+  if (pagina === 'ajustes') window.Demo = { stockActual, idsTanque, $, $$, esc, nf, pesos, numero, avisar, avisarLuego, ventana, campo, lista, leer, catalogo, guardarCatalogo, nom, venceEn, fechaCorta };
 
   // ---------- menú lateral en pantallas chicas ----------
   const menu = $('aside'), cab = $('aside + div > header');

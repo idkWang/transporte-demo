@@ -1,7 +1,7 @@
 /* Pantalla de Ajustes: alta, edición y baja de los datos maestros. Usa las herramientas de demo.js. */
 (() => {
   if (!window.Demo) return;
-  const { $, $$, esc, nf, pesos, numero, avisar, avisarLuego, ventana, campo, lista, leer, catalogo, guardarCatalogo, nom, venceEn, fechaCorta } = window.Demo;
+  const { stockActual, idsTanque, $, $$, esc, nf, pesos, numero, avisar, avisarLuego, ventana, campo, lista, leer, catalogo, guardarCatalogo, nom, venceEn, fechaCorta } = window.Demo;
   const activos = s => catalogo()[s].filter(x => !x.baja);
   const opciones = s => activos(s).map(x => [x.id, x.nombre || x.id]);
   const guion = v => v ? esc(v) : '<span class="aj-vacio">Sin cargar</span>';
@@ -64,7 +64,7 @@
     ['Datos de Transporte Arellano', 'Salen en el encabezado de cada liquidación.', [CUIT, { k: 'domicilio', rotulo: 'Domicilio' }, TELEFONO, { k: 'mail', rotulo: 'Correo', tipo: 'mail', extra: 'inputmode="email"' }]],
     ['Control de balanza', 'Cuándo una diferencia de peso se marca para revisar.', [{ k: 'tolerancia', rotulo: 'Faltante permitido (kg)', tipo: 'numero', min: 0, max: 5000 }, { k: 'valorKg', rotulo: 'Valor de cada kg faltante ($)', tipo: 'numero', min: 0, max: 1000000 }]],
     ['Avisos de vencimiento', 'Para VTV, RTO y licencias.', [{ k: 'diasAviso', rotulo: 'Marcar en amarillo (días antes)', tipo: 'numero', min: 1, max: 365 }, { k: 'diasUrgente', rotulo: 'Pasar a "Para resolver hoy" (días antes)', tipo: 'numero', min: 0, max: 365 }]],
-    ['Cisterna propia', 'Se ve en el menú, el panel y Combustible.', [{ k: 'capacidad', rotulo: 'Capacidad (litros)', tipo: 'numero', min: 1, max: 1000000 }, { k: 'stock', rotulo: 'Stock actual (litros)', tipo: 'numero', min: 0, max: 1000000 }, { k: 'avisoStock', rotulo: 'Avisar cuando baje de (%)', tipo: 'numero', min: 0, max: 100 },
+    ['Cisterna propia', 'Las cargas y las entregas se descuentan y se suman solas. Cambiá el stock solo si mediste el tanque.', [{ k: 'capacidad', rotulo: 'Capacidad (litros)', tipo: 'numero', min: 1, max: 1000000 }, { k: 'stock', rotulo: 'Stock actual (litros)', tipo: 'numero', min: 0, max: 1000000 }, { k: 'avisoStock', rotulo: 'Avisar cuando baje de (%)', tipo: 'numero', min: 0, max: 100 },
       { k: 'pedido', rotulo: 'Pedido habitual (litros)', tipo: 'numero', min: 1, max: 1000000 }, { k: 'proveedor', rotulo: 'Proveedor al que se le pide', ops: () => activos('proveedores').filter(p => p.rubro === 'Gasoil').map(p => [p.id, p.nombre]) }]],
   ];
 
@@ -168,7 +168,7 @@
       `<a href="#${k}" data-tema="${S.tema}" ${k === s ? 'aria-current="true"' : ''}><span class="material-symbols-outlined" aria-hidden="true">${S.icono}</span><span>${S.titulo}</span>${k === 'general' ? '' : `<b>${activos(k).length}</b>`}</a>`).join('');
     const menu = $('#aj-menu'), marcado = $('[aria-current]', menu);
     menu.scrollLeft = marcado.offsetLeft - menu.offsetLeft - 16;
-    if (s === 'general') return pintarGeneral(cat.general);
+    if (s === 'general') return pintarGeneral({ ...cat.general, stock: stockActual() });
     const S = SECCIONES[s];
     panel.dataset.tema = S.tema;
     const orden = [...cat[s]].sort((a, b) => !!a.baja - !!b.baja);
@@ -195,7 +195,8 @@
       const error = r.error || (d.stock > d.capacidad && 'El stock no puede ser mayor que la capacidad de la cisterna.') || (d.diasUrgente > d.diasAviso && 'Los días para "Para resolver hoy" no pueden ser más que los del aviso amarillo.') || '';
       $('.demo-error', e.target).textContent = error;
       if (error) return;
-      const cat = catalogo(); cat.general = d;
+      const cat = catalogo(); const medido = d.stock !== stockActual();   // si se cambia el stock, es una medición nueva: se descuenta desde ahí
+      cat.general = { ...d, ...(medido ? { medidos: idsTanque() } : { stock: cat.general.stock, medidos: cat.general.medidos }) };
       if (guardarCatalogo(cat)) { avisarLuego('Cambios guardados'); location.reload(); }   // se actualiza también la cisterna del menú
     };
     $('#aj-reiniciar').onclick = () => ventana('Volver a los datos iniciales', '<p>Se borra todo lo que cargaste en este navegador: ajustes, viajes, cobros, gasoil y liquidaciones. No se puede deshacer.</p>', () => { location.href = '?reiniciar=1'; }, 'Borrar todo');

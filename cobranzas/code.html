@@ -96,7 +96,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     [hidden] { display: none !important; }
   </style>
-  <link rel="stylesheet" href="../compartido/demo.css?v=6">
+  <link rel="stylesheet" href="../compartido/demo.css?v=7">
   <link rel="stylesheet" href="../compartido/tema.css?v=5">
   <link rel="icon" href="../compartido/marca.svg">
 </head>
@@ -256,8 +256,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <h2 class="font-headline text-headline-md text-dark-on-surface"><span class="material-symbols-outlined" aria-hidden="true">account_balance_wallet</span><span class="titulo">Cartera de cheques y eCheqs</span></h2>
               <p class="text-body-sm text-dark-on-surface-muted">Valores en mano con fecha de cobro y estado</p>
             </div>
-            <div class="flex items-center gap-3">
-              <div class="flex items-center gap-1.5 text-label-sm">
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="flex flex-wrap items-center gap-1.5 text-label-sm">
                 <button type="button" data-cheques="todos" class="px-2.5 py-1 rounded bg-primary-container text-on-primary-container">Todos</button>
                 <button type="button" data-cheques="cartera" class="px-2.5 py-1 rounded border border-dark-outline text-dark-on-surface hover:bg-dark-surface-subtle">En cartera</button>
                 <button type="button" data-cheques="depositado" class="px-2.5 py-1 rounded border border-dark-outline text-dark-on-surface hover:bg-dark-surface-subtle">Depositado</button>
@@ -274,51 +274,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <th class="px-4 py-2.5">Banco · Número</th>
                 <th class="px-4 py-2.5">Cliente</th>
                 <th class="px-4 py-2.5 text-right">Importe</th>
-                <th class="px-5 py-2.5">Estado</th>
+                <th class="px-4 py-2.5">Estado</th>
+                <th class="relative px-5 py-2.5"><span class="sr-only">Acciones</span></th>
               </tr>
             </thead>
-            <tbody id="tabla-cheques" class="divide-y divide-dark-outline">
-              <tr data-estado="cartera">
-                <td class="px-5 py-3 font-mono font-semibold">26/06</td>
-                <td class="px-4 py-3">eCheq</td>
-                <td class="px-4 py-3 font-mono">Macro · 8841209</td>
-                <td class="px-4 py-3">Ingenio Norte</td>
-                <td class="px-4 py-3 text-right font-mono font-semibold tabular-nums">$6.400.000</td>
-                <td class="px-5 py-3"><span class="px-2 py-0.5 rounded-sm bg-status-amber-bg text-status-amber text-label-sm">Por depositar</span></td>
-              </tr>
-              <tr data-estado="cartera">
-                <td class="px-5 py-3 font-mono font-semibold">30/06</td>
-                <td class="px-4 py-3">Cheque físico</td>
-                <td class="px-4 py-3 font-mono">Nación · 4109283</td>
-                <td class="px-4 py-3">Acopio El Ceibal</td>
-                <td class="px-4 py-3 text-right font-mono font-semibold tabular-nums">$5.120.000</td>
-                <td class="px-5 py-3"><span class="px-2 py-0.5 rounded-sm bg-dark-surface-subtle text-dark-on-surface text-label-sm">En cartera</span></td>
-              </tr>
-              <tr data-estado="cartera">
-                <td class="px-5 py-3 font-mono font-semibold">05/07</td>
-                <td class="px-4 py-3">eCheq</td>
-                <td class="px-4 py-3 font-mono">Galicia · 9920144</td>
-                <td class="px-4 py-3">Agro Las Lomas</td>
-                <td class="px-4 py-3 text-right font-mono font-semibold tabular-nums">$4.320.000</td>
-                <td class="px-5 py-3"><span class="px-2 py-0.5 rounded-sm bg-dark-surface-subtle text-dark-on-surface text-label-sm">En cartera</span></td>
-              </tr>
-              <tr data-estado="depositado">
-                <td class="px-5 py-3 font-mono font-semibold">21/06</td>
-                <td class="px-4 py-3">eCheq</td>
-                <td class="px-4 py-3 font-mono">Santander · 7721004</td>
-                <td class="px-4 py-3">Ingenio Norte</td>
-                <td class="px-4 py-3 text-right font-mono font-semibold tabular-nums">$4.850.000</td>
-                <td class="px-5 py-3"><span class="px-2 py-0.5 rounded-sm bg-status-green-bg text-status-green text-label-sm">Depositado</span></td>
-              </tr>
-              <tr data-estado="rechazado" class="bg-status-red-bg/40">
-                <td class="px-5 py-3 font-mono font-semibold">18/06</td>
-                <td class="px-4 py-3">Cheque físico</td>
-                <td class="px-4 py-3 font-mono">Macro · 5501928</td>
-                <td class="px-4 py-3">Áridos del Valle</td>
-                <td class="px-4 py-3 text-right font-mono font-semibold tabular-nums text-status-red">$1.150.000</td>
-                <td class="px-5 py-3"><span class="px-2 py-0.5 rounded-sm bg-status-red-bg text-status-red text-label-sm">Rechazado</span></td>
-              </tr>
-            </tbody>
+            <tbody id="tabla-cheques" class="divide-y divide-dark-outline"></tbody>
           </table>
         </section>
 
@@ -335,47 +295,53 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           </div>
           <div class="grid grid-cols-4 gap-4 text-body-sm">
-            <div class="border border-dark-outline rounded p-3.5 bg-dark-surface">
+            <div data-flujo="0" class="border border-dark-outline rounded p-3.5 bg-dark-surface">
               <div class="text-label-sm text-dark-on-surface-muted mb-2">24 al 30 jun</div>
               <div class="flex flex-col gap-1.5 mb-2">
                 <div class="h-2.5 rounded-full bg-primary" style="width: 100%;"></div>
                 <div class="h-2.5 rounded-full bg-gasoil-series" style="width: 55%;"></div>
               </div>
-              <div class="flex justify-between font-mono tabular-nums"><span>+$16,3 M</span><span class="text-dark-on-surface-muted">-$8,9 M</span></div>
-              <div class="mt-1.5 pt-1.5 border-t border-dark-outline font-mono font-bold tabular-nums text-status-green text-right">Saldo: +$7,4 M</div>
+              <div class="flex justify-between font-mono tabular-nums"><span data-ingreso>+$16,3 M</span><span class="text-dark-on-surface-muted">-$8,9 M</span></div>
+              <div data-saldo class="mt-1.5 pt-1.5 border-t border-dark-outline font-mono font-bold tabular-nums text-status-green text-right">Saldo: +$7,4 M</div>
             </div>
-            <div class="border border-dark-outline rounded p-3.5 bg-dark-surface">
+            <div data-flujo="1" class="border border-dark-outline rounded p-3.5 bg-dark-surface">
               <div class="text-label-sm text-dark-on-surface-muted mb-2">1 al 7 jul</div>
               <div class="flex flex-col gap-1.5 mb-2">
                 <div class="h-2.5 rounded-full bg-primary" style="width: 85%;"></div>
                 <div class="h-2.5 rounded-full bg-gasoil-series" style="width: 45%;"></div>
               </div>
-              <div class="flex justify-between font-mono tabular-nums"><span>+$13,8 M</span><span class="text-dark-on-surface-muted">-$7,4 M</span></div>
-              <div class="mt-1.5 pt-1.5 border-t border-dark-outline font-mono font-bold tabular-nums text-status-green text-right">Saldo: +$6,4 M</div>
+              <div class="flex justify-between font-mono tabular-nums"><span data-ingreso>+$13,8 M</span><span class="text-dark-on-surface-muted">-$7,4 M</span></div>
+              <div data-saldo class="mt-1.5 pt-1.5 border-t border-dark-outline font-mono font-bold tabular-nums text-status-green text-right">Saldo: +$6,4 M</div>
             </div>
-            <div class="border border-dark-outline rounded p-3.5 bg-dark-surface">
+            <div data-flujo="2" class="border border-dark-outline rounded p-3.5 bg-dark-surface">
               <div class="text-label-sm text-dark-on-surface-muted mb-2">8 al 14 jul</div>
               <div class="flex flex-col gap-1.5 mb-2">
                 <div class="h-2.5 rounded-full bg-primary" style="width: 59%;"></div>
                 <div class="h-2.5 rounded-full bg-gasoil-series" style="width: 42%;"></div>
               </div>
-              <div class="flex justify-between font-mono tabular-nums"><span>+$9,6 M</span><span class="text-dark-on-surface-muted">-$6,8 M</span></div>
-              <div class="mt-1.5 pt-1.5 border-t border-dark-outline font-mono font-bold tabular-nums text-status-green text-right">Saldo: +$2,8 M</div>
+              <div class="flex justify-between font-mono tabular-nums"><span data-ingreso>+$9,6 M</span><span class="text-dark-on-surface-muted">-$6,8 M</span></div>
+              <div data-saldo class="mt-1.5 pt-1.5 border-t border-dark-outline font-mono font-bold tabular-nums text-status-green text-right">Saldo: +$2,8 M</div>
             </div>
-            <div class="border border-dark-outline rounded p-3.5 bg-dark-surface">
+            <div data-flujo="3" class="border border-dark-outline rounded p-3.5 bg-dark-surface">
               <div class="text-label-sm text-dark-on-surface-muted mb-2">15 al 24 jul</div>
               <div class="flex flex-col gap-1.5 mb-2">
                 <div class="h-2.5 rounded-full bg-primary" style="width: 69%;"></div>
                 <div class="h-2.5 rounded-full bg-gasoil-series" style="width: 44%;"></div>
               </div>
-              <div class="flex justify-between font-mono tabular-nums"><span>+$11,2 M</span><span class="text-dark-on-surface-muted">-$7,2 M</span></div>
-              <div class="mt-1.5 pt-1.5 border-t border-dark-outline font-mono font-bold tabular-nums text-status-green text-right">Saldo: +$4,0 M</div>
+              <div class="flex justify-between font-mono tabular-nums"><span data-ingreso>+$11,2 M</span><span class="text-dark-on-surface-muted">-$7,2 M</span></div>
+              <div data-saldo class="mt-1.5 pt-1.5 border-t border-dark-outline font-mono font-bold tabular-nums text-status-green text-right">Saldo: +$4,0 M</div>
             </div>
           </div>
+        </section>
+
+        <!-- Cobros cargados desde acá, por si hay que anular alguno -->
+        <section id="cobros" hidden class="bloque bg-dark-surface-card border border-dark-outline rounded p-5" data-tema="plata">
+          <div class="cabecera"><h2 class="font-headline text-headline-md text-dark-on-surface"><span class="material-symbols-outlined" aria-hidden="true">payments</span><span class="titulo">Últimos cobros registrados</span></h2></div>
+          <div id="cobros-lista" class="movs"></div>
         </section>
       </main>
     </div>
   </div>
   <script src="../compartido/datos.js?v=5"></script>
-  <script src="../compartido/demo.js?v=7"></script>
+  <script src="../compartido/demo.js?v=8"></script>
 </body></html>

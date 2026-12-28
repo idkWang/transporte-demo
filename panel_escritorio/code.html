@@ -96,7 +96,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     [hidden] { display: none !important; }
   </style>
-  <link rel="stylesheet" href="../compartido/demo.css?v=6">
+  <link rel="stylesheet" href="../compartido/demo.css?v=7">
   <link rel="stylesheet" href="../compartido/tema.css?v=5">
   <link rel="icon" href="../compartido/marca.svg">
 </head>
@@ -254,13 +254,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
 
             <div class="divide-y divide-dark-outline text-body-sm">
-              <div class="py-2.5 flex items-center justify-between gap-2">
+              <div data-cheque class="py-2.5 flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2 min-w-0">
                   <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-status-red-bg text-status-red text-label-sm shrink-0">
                     <span class="material-symbols-outlined text-[13px]">money_off</span>
                     <span>Cheque</span>
                   </span>
-                  <span class="font-semibold text-dark-on-surface truncate">Cheque rechazado · Áridos del Valle ($1.150.000)</span>
+                  <span class="font-semibold text-dark-on-surface truncate" data-q="frase">Cheque rechazado · Áridos del Valle ($1.150.000)</span>
                 </div>
                 <a href="../cobranzas/code.html?cheques=rechazado" class="px-2.5 py-1 rounded border border-dark-outline bg-dark-surface-subtle text-label-sm text-dark-on-surface hover:border-primary shrink-0">Ver cheque</a>
               </div>
@@ -298,7 +298,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <a href="../viajes/code.html?viaje=1482" class="px-2.5 py-1 rounded border border-dark-outline bg-dark-surface-subtle text-label-sm text-dark-on-surface hover:border-primary shrink-0">Ver viaje</a>
               </div>
 
-              <div class="py-2.5 flex items-center justify-between gap-2">
+              <div data-clave="consumo|C-03" data-titulo="C-03 gasta de más" class="py-2.5 flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2 min-w-0">
                   <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-status-amber-bg text-status-amber text-label-sm shrink-0">
                     <span class="material-symbols-outlined text-[13px]">local_gas_station</span>
@@ -326,7 +326,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     <span class="material-symbols-outlined text-[13px]">receipt_long</span>
                     <span>Liquidar</span>
                   </span>
-                  <span class="font-semibold text-dark-on-surface truncate"><span data-liq="viajes">2 viajes</span> sin liquidar (<span data-liq="monto">$1.188.405</span>)</span>
+                  <span class="font-semibold text-dark-on-surface truncate"><span data-liq="viajes">30 viajes</span> sin liquidar (<span data-liq="monto">$8.244.405</span>)</span>
                 </div>
                 <a data-liq-link href="../liquidaci_n/code.html?cliente=Áridos del Valle&amp;periodo=2" class="px-2.5 py-1 rounded bg-primary-container text-on-primary-container text-label-sm shrink-0">Liquidar</a>
               </div>
@@ -405,19 +405,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <tbody class="divide-y divide-dark-outline">
                   <tr>
                     <td class="py-3 font-medium text-dark-on-surface">24 al 30 jun</td>
-                    <td class="py-3 text-right font-mono font-semibold tabular-nums text-dark-on-surface">$16,3 M</td>
+                    <td class="py-3 text-right font-mono font-semibold tabular-nums text-dark-on-surface" data-flujo="0">$16,3 M</td>
                   </tr>
                   <tr>
                     <td class="py-3 font-medium text-dark-on-surface">1 al 7 jul</td>
-                    <td class="py-3 text-right font-mono font-semibold tabular-nums text-dark-on-surface">$13,8 M</td>
+                    <td class="py-3 text-right font-mono font-semibold tabular-nums text-dark-on-surface" data-flujo="1">$13,8 M</td>
                   </tr>
                   <tr>
                     <td class="py-3 font-medium text-dark-on-surface">8 al 14 jul</td>
-                    <td class="py-3 text-right font-mono font-semibold tabular-nums text-dark-on-surface">$9,6 M</td>
+                    <td class="py-3 text-right font-mono font-semibold tabular-nums text-dark-on-surface" data-flujo="2">$9,6 M</td>
                   </tr>
                   <tr>
                     <td class="py-3 font-medium text-dark-on-surface">15 al 24 jul</td>
-                    <td class="py-3 text-right font-mono font-semibold tabular-nums text-dark-on-surface">$11,2 M</td>
+                    <td class="py-3 text-right font-mono font-semibold tabular-nums text-dark-on-surface" data-flujo="3">$11,2 M</td>
                   </tr>
                 </tbody>
               </table>
@@ -425,7 +425,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <div class="mt-4 pt-3 border-t border-dark-outline flex items-center justify-between text-body-sm">
               <span class="font-semibold text-dark-on-surface-muted">Total próximas 4 semanas</span>
-              <span class="font-mono font-bold text-mono-lg tabular-nums text-primary">$50,9 M</span>
+              <span class="font-mono font-bold text-mono-lg tabular-nums text-primary" data-flujo="total">$50,9 M</span>
             </div>
           </section>
 
@@ -434,11 +434,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="cabecera flex items-start justify-between gap-4 mb-4">
                 <div>
                   <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md"><span class="material-symbols-outlined" aria-hidden="true">water_drop</span><span class="titulo">Fugas detectadas en el mes</span></h2>
-                  <p class="text-label-sm text-dark-on-surface-muted font-normal mt-0.5">Desvíos operativos y plata parada para recuperar hoy</p>
+                  <p class="text-label-sm text-dark-on-surface-muted font-normal mt-0.5">Pérdidas del mes y, aparte, lo que falta facturar</p>
                 </div>
                 <div class="text-right shrink-0">
-                  <div class="font-mono text-mono-lg font-bold tabular-nums text-status-red" data-fugas="total">$1.983.605</div>
-                  <div class="text-label-sm text-dark-on-surface-muted">total detectable</div>
+                  <div class="font-mono text-mono-lg font-bold tabular-nums text-status-red" data-fugas="total">$795.200</div>
+                  <div class="text-label-sm text-dark-on-surface-muted">en pérdidas</div>
                 </div>
               </div>
 
@@ -476,11 +476,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     <span class="w-2 h-2 rounded-full bg-primary shrink-0"></span>
                     <div class="min-w-0">
                       <div class="text-body-sm font-semibold text-dark-on-surface truncate">Viajes descargados sin liquidar</div>
-                      <div class="text-label-sm text-dark-on-surface-muted"><span data-liq="viajes">2 viajes</span> de soja y áridos para facturar</div>
+                      <div class="text-label-sm text-dark-on-surface-muted"><span data-liq="viajes">30 viajes</span> para facturar a <span data-liq="clientes">3 clientes</span></div>
                     </div>
                   </div>
                   <div class="text-right shrink-0">
-                    <div class="font-mono text-body-sm font-bold tabular-nums text-dark-on-surface" data-liq="monto">$1.188.405</div>
+                    <div class="font-mono text-body-sm font-bold tabular-nums text-dark-on-surface" data-liq="monto">$8.244.405</div>
                     <div class="text-label-sm text-primary font-medium">Liquidar</div>
                   </div>
                 </a>
@@ -554,5 +554,5 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
   </div>
   <script src="../compartido/datos.js?v=5"></script>
-  <script src="../compartido/demo.js?v=7"></script>
+  <script src="../compartido/demo.js?v=8"></script>
 </body></html>

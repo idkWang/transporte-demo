@@ -39,6 +39,22 @@ main section.grid-cols-4:has(> .buscador) { grid-template-columns: minmax(0, 1.6
 .liq-cliente .monto { font-weight: 600; font-variant-numeric: tabular-nums; }
 .liq-cliente .nota { grid-column: 1 / -1; font-size: 13px; line-height: 18px; color: #A8B5CB; }
 .liq-cliente .nota.falta { color: #FBBF24; font-weight: 600; }
+.demo-nota button { color: #8FAEFF; font-weight: 600; text-decoration: underline; }
+.tema { display: flex; align-items: center; gap: 8px; }
+.tema > :first-child { flex: 1; min-width: 0; }
+.tema-boton { flex: none; width: 32px; height: 32px; border-radius: 6px; color: #A8B5CB; }
+.tema-boton:hover { background: #1F2B41; color: #34D399; }
+.tema-boton .material-symbols-outlined { font-size: 20px; line-height: 32px; }
+.tema-vacio { padding: 16px 0; color: #A8B5CB; }
+.tema-apartados { align-self: flex-start; margin-top: 10px; color: #8FAEFF; font-weight: 600; font-size: 13px; text-align: left; }
+.tema-apartados:hover { text-decoration: underline; }
+:is(.movs, .tema-lista) > div { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid #2A3850; font-size: 14px; }
+:is(.movs, .tema-lista) > div:last-child { border-bottom: 0; }
+:is(.movs, .tema-lista) > div > span { flex: 1; min-width: 0; }
+:is(.movs, .tema-lista) small { display: block; font-weight: 400; font-size: 13px; line-height: 18px; color: #A8B5CB; }
+:is(.movs, .tema-lista, .cheque-botones) button { flex: none; padding: 4px 10px; border: 1px solid #43546F; border-radius: 6px; font-weight: 600; font-size: 13px; white-space: nowrap; }
+:is(.movs, .tema-lista, .cheque-botones) button:hover { border-color: #618BFF; }
+.cheque-botones { display: flex; justify-content: flex-end; gap: 6px; }
 .liq-scroll { max-height: 460px; overflow: auto; }
 .liq-scroll thead { position: sticky; top: 0; z-index: 1; }
 #demo-menu { display: none; }
@@ -74,6 +90,8 @@ body.modo-sol .border-status-red { border-color: #991B1B !important; }
   main .grid-cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 }
 @media (max-width: 767px) {
+  .tema-boton { width: 44px; height: 44px; } .tema-boton .material-symbols-outlined { line-height: 44px; }
+  :is(.movs, .tema-lista, .cheque-botones) button, .tema-apartados { min-height: 44px; }
   .buscador { grid-column: 1 / -1; }
   .demo-ventana :is(input, select) { min-height: 44px; font-size: 16px; }
   .demo-acciones button { min-height: 44px; }
@@ -102,3 +120,6 @@ body.modo-sol .border-status-red { border-color: #991B1B !important; }
   [data-pagina="liquidaci_n"] main { display: block !important; max-width: none; padding: 0 !important; }
   [data-pagina="liquidaci_n"] main > section { border: 0; }
 }
+main th:has(> .sr-only) { position: relative; }
+
+@media (max-width: 767px) { [data-flujo] .font-mono { font-size: 12px; white-space: nowrap; } }
